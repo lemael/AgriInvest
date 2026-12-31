@@ -26,6 +26,10 @@ Le backend est un monolithe modulaire : une seule application, découpée en mod
 
 Le frontend n'accède jamais directement à la base : tout passe par le backend.
 
+## Première version
+
+Un investisseur découvre une entreprise en vidéo, demande à investir, puis suit le résultat. Priorité aux éleveurs, financement par prêt seul, paiements en dehors de la plateforme. Détails : [ADR-0003](../decisions/ADR-0003-first-version-scope.md).
+
 ## Structure cible
 
 Les dossiers sont créés au fur et à mesure du développement.
@@ -91,7 +95,6 @@ Le backend et le frontend ont chacun leur fichier `.env`. Aucune valeur sensible
 - Espace des entreprises : application séparée ou espace dans la même application
 - Support de l'application investisseurs : web mobile, PWA ou application native
 - Stockage, conversion et diffusion des vidéos
-- Circuit des paiements : dans la plateforme ou en dehors
 - Pays visés et cadre légal du financement participatif
 - Hébergement et déploiement
 

@@ -308,12 +308,14 @@ Déduits de la description du produit, à valider avant de créer des tables :
 - Abonnement d'un investisseur à une entreprise
 - Résultat financier d'une entreprise
 - Demande d'investissement sur un projet
-- Investissement et son suivi
+- Investissement et son suivi : prêt remboursé par l'entreprise
+- Versement ou remboursement, déclaré par l'entreprise et confirmé par l'investisseur
+- Vérification d'une entreprise par un administrateur
 
 ## À décider
 
 - Données d'entreprise visibles par les investisseurs et données privées (numéro fiscal, clients, coûts)
-- Données agricoles utiles à la première version
+- Données agricoles à suivre (reportées après la première version)
 - Vérification de l'identité des investisseurs et des entreprises
 - Modèle de données
 - Outil de migration (proposé : Flyway)

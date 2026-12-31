@@ -11,10 +11,10 @@
 ## Décisions à prendre
 
 - [x] Décrire le but, les utilisateurs et les fonctionnalités d'AgriInvest
-- [ ] D-01 Périmètre de la première version
-- [ ] D-02 Modèle de financement : prêt, parts ou les deux
+- [x] D-01 Périmètre de la première version : [ADR-0003](../decisions/ADR-0003-first-version-scope.md)
+- [x] D-02 Modèle de financement : prêt seul, [ADR-0003](../decisions/ADR-0003-first-version-scope.md)
 - [ ] D-03 Pays de lancement, devise et cadre légal
-- [ ] D-04 Paiements dans la plateforme ou en dehors
+- [x] D-04 Paiements : en dehors de la plateforme, [ADR-0003](../decisions/ADR-0003-first-version-scope.md)
 - [ ] D-05 Modules du fil vidéo, du profil d'investisseur, des abonnements, des résultats financiers et du code commun
 - [ ] D-06 Authentification : session ou jeton
 - [ ] D-07 Outils backend proposés dans la fiche backend, tests compris
@@ -46,6 +46,7 @@
 - [ ] BE-09 Créer, modifier et consulter le profil d'entreprise
 - [ ] BE-10 Photos et vidéos du profil **(D-11)**
 - [ ] BE-11 Chiffres de vente et historique financier **(D-05, D-13)**
+- [ ] BE-33 Vérification manuelle d'une entreprise par un administrateur avant publication
 
 ### `livestock`
 
@@ -59,28 +60,28 @@
 
 ### `agriculture`
 
-- [ ] BE-19 Définir les données agricoles de la première version **(D-01)**
-- [ ] BE-20 Terrains, cultures, production et ventes, selon BE-19
+- [ ] BE-19 Définir les données agricoles. Reportée après la première version
+- [ ] BE-20 Terrains, cultures, production et ventes, selon BE-19. Reportée après la première version
 
 ### `project`
 
 - [ ] BE-21 Créer, modifier et publier un projet
-- [ ] BE-22 Besoin de financement : montant, utilisation des fonds, conditions **(D-02, D-03)**
+- [ ] BE-22 Besoin de financement : montant, utilisation des fonds, conditions **(D-03)**
 - [ ] BE-23 Catalogue des besoins de financement, avec filtres
 
 ### Fil vidéo et abonnements (module à définir)
 
 - [ ] BE-24 Profil d'investisseur **(D-05)**
 - [ ] BE-25 S'abonner à une entreprise et se désabonner **(D-05)**
-- [ ] BE-26 Envoi et traitement des vidéos **(D-05, D-11)**
+- [ ] BE-26 Envoi et traitement des vidéos, 60 secondes maximum **(D-05, D-11)**
 - [ ] BE-27 Fil de découverte, paginé par curseur **(D-05)**
 
 ### `investment`
 
-- [ ] BE-28 Demander à investir dans un projet **(D-02)**
+- [ ] BE-28 Demander à investir dans un projet
 - [ ] BE-29 Accepter ou refuser une demande
-- [ ] BE-30 Suivi des investissements et historique des transactions **(D-02, D-04)**
-- [ ] BE-31 Remboursements et résultats **(D-02, D-04)**
+- [ ] BE-30 Suivi des investissements et historique des versements déclarés par l'entreprise et confirmés par l'investisseur
+- [ ] BE-31 Remboursements déclarés par l'entreprise et confirmés par l'investisseur, et résultats
 - [ ] BE-32 Portefeuille : entreprises suivies, investissements et résultats
 
 ## Frontend
@@ -111,14 +112,14 @@
 
 - [ ] FE-14 Liste des besoins, avec filtres
 - [ ] FE-15 Détail : montant recherché, utilisation des fonds, conditions de financement
-- [ ] FE-16 Formulaire de demande d'investissement **(D-02)**
+- [ ] FE-16 Formulaire de demande d'investissement
 
 ### 4. Mon portefeuille
 
 - [ ] FE-17 Entreprises suivies
 - [ ] FE-18 Investissements réalisés
-- [ ] FE-19 Historique des transactions **(D-04)**
-- [ ] FE-20 Remboursements et résultats **(D-02, D-04)**
+- [ ] FE-19 Historique des transactions et confirmation des versements et remboursements
+- [ ] FE-20 Remboursements et résultats
 
 ### Espace des entreprises
 
@@ -126,8 +127,13 @@
 - [ ] FE-22 Gérer les projets et les besoins de financement **(D-10)**
 - [ ] FE-23 Publier des vidéos **(D-10, D-11)**
 - [ ] FE-24 Saisir les données d'élevage **(D-10)**
-- [ ] FE-25 Saisir les données agricoles, selon BE-19 **(D-10)**
+- [ ] FE-25 Saisir les données agricoles, selon BE-19. Reportée après la première version **(D-10)**
 - [ ] FE-26 Traiter les demandes d'investissement **(D-10)**
+- [ ] FE-28 Déclarer les versements et les remboursements **(D-10)**
+
+### Administration
+
+- [ ] FE-29 Vérifier les entreprises : accepter ou refuser leur publication
 
 ### Qualité
 

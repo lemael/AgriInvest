@@ -9,6 +9,7 @@ Dernière mise à jour : 2026-12-31
 - Description du produit et des parcours utilisateurs
 - Méthode de développement (TDD) et structure cible
 - Dépôt Git local, branche `main` (DO-01)
+- Périmètre de la première version, modèle de financement et circuit des paiements (D-01, D-02, D-04)
 
 ## État actuel
 

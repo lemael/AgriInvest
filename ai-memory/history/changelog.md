@@ -20,3 +20,5 @@
 - Règle Git : une branche par tâche complexe, aucun travail poussé directement sur `main`
 - DO-01 : dépôt Git local initialisé avec `.gitignore`
 - Règles des variables d'environnement (`.env`) dans `architecture/skill.md`
+- D-01, D-02 et D-04 : périmètre de la première version, prêt seul, paiements hors plateforme (ADR-0003)
+- Nouvelles tâches BE-33, FE-28 et FE-29 ; tâches agricoles BE-19, BE-20 et FE-25 reportées

@@ -29,7 +29,7 @@ Package racine : `com.agriinvest`. Un package par module. Les modules sont valid
 | `auth` | Comptes, connexion, rôles | — |
 | `company` | Profil d'entreprise | `auth` |
 | `livestock` | Élevages, lots, mortalité, production, ventes, espèces et races | `company` |
-| `agriculture` | Terrains, cultures, production et ventes agricoles | `company` |
+| `agriculture` (après la première version) | Terrains, cultures, production et ventes agricoles | `company` |
 | `project` | Projets et besoins de financement (catalogue) | `company` |
 | `investment` | Demandes, investissements, suivi et portefeuille | `auth`, `project` |
 
