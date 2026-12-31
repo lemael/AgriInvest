@@ -29,3 +29,4 @@
 - BE-01 et BE-02 : projet Spring Boot 4.2.1, tests unitaires et tests d'intégration sur PostgreSQL
 - Gestion des erreurs centralisée dans `shared/exception/` (architecture)
 - BE-03 : migrations Flyway, avec une première migration sans table métier
+- DO-06 : tests et build du backend sur chaque pull request avec GitHub Actions
