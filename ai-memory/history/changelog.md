@@ -26,3 +26,5 @@
 - D-03 : lancement au Cameroun (ADR-0005) ; nouvelles tâches juridiques JU-01 à JU-03
 - Dépôt GitHub privé créé
 - DO-02 : PostgreSQL 18 en local avec `docker-compose.yml`
+- BE-01 et BE-02 : projet Spring Boot 4.2.1, tests unitaires et tests d'intégration sur PostgreSQL
+- Gestion des erreurs centralisée dans `shared/exception/` (architecture)

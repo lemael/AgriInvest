@@ -46,6 +46,7 @@ AgriInvest/
 │   │   ├── investor/
 │   │   ├── feed/
 │   │   ├── shared/
+│   │   │   └── exception/               gestion des erreurs
 │   │   └── investment/
 │   ├── src/main/resources/
 │   ├── src/test/java/com/agriinvest/    mêmes modules que main
@@ -69,6 +70,22 @@ AgriInvest/
 ├── docker-compose.yml
 └── README.md
 ```
+
+## Gestion des erreurs
+
+Le backend centralise la gestion des erreurs dans `com.agriinvest.shared.exception`.
+
+| Élément | Emplacement |
+|---|---|
+| Exceptions communes : ressource introuvable, conflit, accès refusé, règle métier non respectée | `shared/exception/` |
+| Gestionnaire global, qui transforme les exceptions en réponses HTTP | `shared/exception/` |
+| Exceptions propres à un métier, par exemple un projet déjà financé | Module concerné, en étendant une exception commune |
+
+- Toutes les erreurs de l'API ont le même format : Problem Details (RFC 9457).
+- Les contrôleurs ne traitent pas les erreurs eux-mêmes : ils laissent le gestionnaire global répondre.
+- Une réponse ne contient jamais de trace technique, de requête SQL ni de donnée sensible. Le détail va dans les journaux du serveur.
+- Une erreur inattendue renvoie un code 500 avec un message générique.
+- Chaque type d'erreur a son test, écrit en premier (TDD).
 
 ## Variables d'environnement
 
