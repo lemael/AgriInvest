@@ -54,7 +54,7 @@ Package racine : `com.agriinvest`. Un package par module. Les modules sont valid
 | `feed` | Annonces vidéo et fil de découverte | `company`, `project` |
 | `investment` | Demandes, investissements, suivi et portefeuille | `investor`, `project` |
 
-Tous les modules peuvent utiliser `shared`.
+Tous les modules peuvent utiliser `shared`, y compris ses sous-packages comme `shared.exception` : le déclarer comme module ouvert dans Spring Modulith (BE-04).
 
 ## Structure d'un module
 
@@ -83,7 +83,7 @@ Seules les classes à la racine du package sont utilisables par les autres modul
 - Le contrôleur traite le HTTP, le service porte les transactions, le domaine porte les règles métier.
 - Ne jamais renvoyer une entité JPA dans l'API : utiliser des `record`.
 - Toutes les routes commencent par `/api/v1`. Les listes sont paginées, par curseur pour le fil vidéo.
-- Erreurs au format Problem Details (RFC 9457).
+- Erreurs au format Problem Details (RFC 9457), gérées dans `shared/exception/`. Règles dans [architecture](../architecture/skill.md).
 - Montants en `BigDecimal` avec leur devise, jamais en `double`. Devise de lancement : XAF, sans décimales.
 - Dates et heures enregistrées en UTC.
 - Schéma modifié uniquement par des migrations ; Hibernate le valide sans le modifier.

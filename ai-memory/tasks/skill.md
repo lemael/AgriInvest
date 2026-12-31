@@ -41,7 +41,7 @@
 - [x] BE-02 Configurer les tests unitaires et les tests d'intégration sur PostgreSQL
 - [ ] BE-03 Configurer les migrations de base de données
 - [ ] BE-04 Ajouter le test qui vérifie les limites entre modules
-- [ ] BE-05 Mettre en place le format d'erreur, la pagination et la documentation de l'API
+- [ ] BE-05 Mettre en place la gestion des erreurs (`shared/exception/`), la pagination et la documentation de l'API
 
 ### `auth`
 
