@@ -13,7 +13,8 @@ Dernière mise à jour : 2026-12-31
 - Choix techniques et pays de lancement (D-03, D-05 à D-10)
 - Dépôt GitHub privé `lemael/AgriInvest`
 - PostgreSQL local avec Docker Compose (DO-02)
+- Projet Spring Boot et tests configurés (BE-01, BE-02)
 
 ## État actuel
 
-Aucun code applicatif. `backend/` contient seulement `.env.example` ; `frontend/` et `infrastructure/` sont vides.
+Le backend démarre et expose `/actuator/health`, sans fonctionnalité métier. `frontend/` et `infrastructure/` sont vides.

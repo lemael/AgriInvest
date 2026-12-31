@@ -2,7 +2,7 @@
 
 Monolithe modulaire : une seule application Spring Boot, un seul déploiement et une seule base PostgreSQL, avec un code découpé en modules métier. Raisons : [ADR-0002](../decisions/ADR-0002-modular-monolith.md).
 
-Code : `backend/` (vide pour l'instant).
+Code : `backend/`.
 
 Choix techniques : [ADR-0004](../decisions/ADR-0004-technical-choices.md).
 
@@ -11,7 +11,7 @@ Choix techniques : [ADR-0004](../decisions/ADR-0004-technical-choices.md).
 | Besoin | Choix | Statut |
 |---|---|---|
 | Langage | Java 21 | Validé |
-| Framework | Spring Boot, dernière version stable compatible avec Java 21 | Validé, version à fixer |
+| Framework | Spring Boot 4.2.1 | Validé |
 | Base de données | PostgreSQL | Validé |
 | Build | Maven (`pom.xml`) | Validé |
 | API | REST + JSON, documentée avec OpenAPI | Validé |
@@ -21,6 +21,22 @@ Choix techniques : [ADR-0004](../decisions/ADR-0004-technical-choices.md).
 | Validation | Jakarta Validation | Validé |
 | Limites entre modules | Spring Modulith | Validé |
 | Tests | JUnit, Testcontainers avec PostgreSQL | Validé |
+
+Flyway, Spring Security, Jakarta Validation, Spring Modulith et OpenAPI ne sont pas encore dans `pom.xml` : chaque dépendance est ajoutée avec la tâche qui l'utilise.
+
+## Commandes
+
+Depuis `backend/`, avec Docker démarré :
+
+| Commande | Effet |
+|---|---|
+| `./mvnw test` | Tests unitaires (`*Test`), rapides et sans Docker |
+| `./mvnw verify` | Tous les tests, y compris l'intégration (`*IT`) sur un PostgreSQL jetable |
+| `./mvnw spring-boot:run -Dspring-boot.run.profiles=dev` | Lance l'application sur le port 8081 avec la base locale |
+
+- Port 8081, car 8080 est souvent déjà occupé sur la machine de développement.
+- Le profil `dev` lit `backend/.env`. Sans ce profil, la connexion vient des variables `SPRING_DATASOURCE_URL`, `SPRING_DATASOURCE_USERNAME` et `SPRING_DATASOURCE_PASSWORD`.
+- Un test d'intégration importe `PostgresTestConfiguration`. Garder la même version de PostgreSQL que `docker-compose.yml`.
 
 ## Modules
 
