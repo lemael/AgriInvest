@@ -1,0 +1,319 @@
+# Base de données
+
+- SGBD : PostgreSQL (version à décider)
+- Accès : uniquement par le backend
+
+## Schéma
+
+Aucune table définie.
+
+## Conventions de nommage
+
+- Code et base de données : anglais (`Company`, `AnimalBatch`).
+- Colonnes : `snake_case` (`legal_form`).
+- Interface utilisateur : français.
+
+## Entités
+
+Description métier. Les noms de champs et les types sont des propositions, à valider avant la première migration.
+
+### Entreprise (`Company`)
+
+Entreprise agricole ou d'élevage qui présente ses activités et cherche des financements.
+
+| Information | Champ | Type | Exemple |
+|---|---|---|---|
+| Identifiant | `id` | UUID | |
+| Nom | `name` | texte | AgroPlus SARL |
+| Forme juridique | `legal_form` | liste | SARL, SA, entreprise individuelle |
+| Secteur d'activité | `sector` | liste | Agriculture, élevage |
+| Sous-secteur | `sub_sector` | texte | Culture du maïs, élevage de poulets |
+| Date de création | `founded_on` | date | 2022 |
+| Numéro d'enregistrement | `registration_number` | texte | RCCM ou autre registre |
+| Numéro fiscal | `tax_number` | texte | |
+| Adresse | `city`, `region`, `country` | texte | |
+| Téléphone | `phone` | texte | +237... |
+| E-mail | `email` | texte | contact@agroplus.com |
+| Site web | `website` | texte | www.agroplus.com |
+| Responsable | `manager_name` | texte | Nom du directeur |
+| Nombre d'employés | `employee_count` | entier | 15 |
+| Superficie totale | `total_area_ha` | décimal | 20 hectares |
+
+#### Données agricoles
+
+Une entreprise peut avoir plusieurs éléments dans chaque catégorie : ce sont des données liées, pas des champs de l'entreprise.
+
+| Catégorie | Informations |
+|---|---|
+| Terrains | Nombre de parcelles, superficie, localisation |
+| Cultures | Maïs, cacao, manioc, riz, tomates |
+| Production | Quantité produite en kg ou tonnes |
+| Semences | Type, fournisseur, quantité |
+| Engrais | Type, quantité, coût |
+| Irrigation | Type de système, consommation d'eau |
+| Récoltes | Date, quantité, qualité |
+| Stockage | Quantité disponible, entrepôt |
+| Vente | Prix de vente, clients, chiffre d'affaires |
+| Machines | Tracteurs, équipements, maintenance |
+
+#### Données d'élevage
+
+Le modèle doit convenir à un petit élevage familial comme à une exploitation professionnelle, et gérer plusieurs espèces sans application différente pour chaque activité.
+
+##### 1. Identification de l'exploitation
+
+| Information | Exemple |
+|---|---|
+| Type d'élevage | Aviculture, bovin, porcin, caprin, ovin, pisciculture |
+| Espèces élevées | Poulets, poules pondeuses, bovins, porcs |
+| Races | Cobb 500, Ross 308, Holstein |
+| Nombre de bâtiments | 4 |
+| Superficie de l'exploitation | 2 hectares |
+| Capacité totale | 5 000 animaux |
+| Responsable de l'élevage | Nom du responsable |
+| Mode d'élevage | Intensif, extensif, semi-intensif |
+| Date de démarrage | 2024 |
+
+##### 2. Gestion des animaux
+
+| Information | Exemple |
+|---|---|
+| Espèce | Poulet |
+| Race | Cobb 500 |
+| Catégorie | Poulet de chair |
+| Nombre initial | 1 000 |
+| Nombre actuel | 950 |
+| Sexe | Mâle, femelle, mixte |
+| Date d'arrivée | 10/01/2027 |
+| Âge | 3 semaines |
+| Poids moyen | 1,2 kg |
+| Origine | Fournisseur de poussins |
+| Prix d'achat unitaire | 500 FCFA |
+| Statut | En croissance, reproducteur, vendu, mort |
+
+Les animaux sont regroupés en lots lorsque l'identification individuelle n'est pas nécessaire, par exemple 1 000 poussins achetés le même jour.
+
+##### 3. Alimentation
+
+| Information | Exemple |
+|---|---|
+| Type d'aliment | Démarrage, croissance, finition |
+| Fournisseur | Agro Feed |
+| Quantité achetée | 500 kg |
+| Prix d'achat | 250 000 FCFA |
+| Quantité consommée | 350 kg |
+| Consommation moyenne | 100 g / animal / jour |
+| Date de distribution | 15/01/2027 |
+| Stock restant | 150 kg |
+
+##### 4. Santé et suivi vétérinaire
+
+| Information | Exemple |
+|---|---|
+| Maladie | Newcastle |
+| Symptômes | Difficultés respiratoires |
+| Nombre d'animaux concernés | 30 |
+| Date de détection | 20/01/2027 |
+| Diagnostic | Diagnostic vétérinaire |
+| Traitement | Traitement prescrit |
+| Médicament | Produit vétérinaire |
+| Quantité utilisée | 2 litres |
+| Coût du traitement | 35 000 FCFA |
+| Responsable | Vétérinaire |
+| Résultat | Guérison, mortalité, suivi |
+
+Suivre aussi les vaccinations, les traitements préventifs et les visites vétérinaires.
+
+##### 5. Reproduction
+
+Concerne principalement les élevages reproducteurs.
+
+| Information | Exemple |
+|---|---|
+| Nombre de reproducteurs | 100 |
+| Nombre de femelles | 80 |
+| Nombre de mâles | 20 |
+| Date de reproduction | 15/01/2027 |
+| Type de reproduction | Naturelle, insémination artificielle |
+| Nombre d'œufs pondus | 500 |
+| Nombre d'œufs fécondés | 420 |
+| Nombre d'œufs éclos | 380 |
+| Nombre de naissances | 380 |
+| Taux d'éclosion | 90,5 % (œufs éclos / œufs fécondés) |
+
+##### 6. Production
+
+| Type d'élevage | Informations à collecter |
+|---|---|
+| Poulets de chair | Nombre de poulets prêts, poids moyen, rendement |
+| Poules pondeuses | Nombre d'œufs, taux de ponte, œufs cassés |
+| Bovins laitiers | Litres de lait, quantité vendue, qualité |
+| Bovins de viande | Poids moyen, croissance, animaux prêts à vendre |
+| Porcs | Portées, porcelets, poids, croissance |
+| Pisciculture | Quantité de poissons, poids moyen, mortalité, récolte |
+| Caprins et ovins | Naissances, poids, croissance, animaux commercialisables |
+
+##### 7. Mortalité et pertes
+
+| Information | Exemple |
+|---|---|
+| Lot concerné | LOT-001 |
+| Date | 22/01/2027 |
+| Nombre de morts | 15 |
+| Cause présumée | Maladie |
+| Cause confirmée | À déterminer |
+| Nombre restant | 935 |
+| Coût estimé des pertes | 7 500 FCFA |
+
+Information particulièrement importante pour évaluer la performance réelle d'une exploitation.
+
+##### 8. Infrastructures et équipements
+
+| Information | Exemple |
+|---|---|
+| Type d'infrastructure | Poulailler |
+| Nombre | 4 |
+| Capacité | 1 250 poulets |
+| Surface | 200 m² |
+| Système d'alimentation | Automatique |
+| Système d'abreuvement | Automatique |
+| Ventilation | Naturelle |
+| Équipements | Mangeoires, abreuvoirs, incubateurs |
+| Valeur estimée | 2 000 000 FCFA |
+| État | Bon, moyen, mauvais |
+
+##### 9. Commercialisation
+
+| Information | Exemple |
+|---|---|
+| Produit vendu | Poulet de chair |
+| Quantité disponible | 800 |
+| Quantité vendue | 500 |
+| Prix unitaire | 4 000 FCFA |
+| Client | Marché / distributeur |
+| Date de vente | 15/03/2027 |
+| Chiffre d'affaires | 2 000 000 FCFA |
+| Coût de production | À calculer |
+| Marge estimée | À calculer |
+
+##### Indicateurs de performance
+
+À calculer automatiquement par AgriInvest.
+
+| Indicateur | Utilité |
+|---|---|
+| Taux de mortalité | Mesurer les pertes animales |
+| Taux de croissance | Suivre l'évolution du poids |
+| Consommation alimentaire | Mesurer les besoins alimentaires |
+| Indice de consommation | Évaluer l'efficacité alimentaire |
+| Taux de reproduction | Évaluer la reproduction |
+| Taux de ponte | Mesurer la productivité des pondeuses |
+| Coût de production unitaire | Connaître le coût réel d'un animal ou d'un produit |
+| Marge brute | Évaluer la rentabilité |
+| Taux d'occupation | Mesurer l'utilisation des infrastructures |
+
+##### Organisation des entités
+
+Ne pas créer une seule table `Animal` contenant toutes les informations.
+
+```text
+Company
+   |
+   +---- LivestockFarm (0 à plusieurs)
+               |
+               +---- LivestockBuilding
+               |
+               +---- AnimalBatch
+               |         |
+               |         +---- Animal
+               |         |
+               |         +---- AnimalMovement
+               |         |
+               |         +---- MortalityRecord
+               |
+               +---- FeedingRecord
+               |
+               +---- VeterinaryRecord
+               |
+               +---- ReproductionRecord
+               |
+               +---- ProductionRecord
+               |
+               +---- LivestockSale
+               |
+               +---- Equipment
+
+Listes communes à toute la plateforme :
+
+AnimalSpecies
+   |
+   +---- AnimalBreed
+```
+
+- Une entreprise peut avoir plusieurs élevages ; un élevage appartient à une seule entreprise.
+- `AnimalSpecies` et `AnimalBreed` sont partagées par tous les élevages. Chaque race est liée à une seule espèce.
+- Chaque `AnimalBatch` référence une espèce et, si elle est connue, une race.
+
+`Animal` et `AnimalBatch` s'adaptent au type d'élevage : suivi individuel pour certains, par lots pour d'autres.
+
+##### Première version
+
+À créer d'abord : `LivestockFarm`, `AnimalBatch`, `MortalityRecord`, `ProductionRecord`, `LivestockSale`, `AnimalSpecies` et `AnimalBreed`.
+
+Les autres entités d'élevage viendront ensuite.
+
+##### Niveaux d'information
+
+1. **Données opérationnelles** : animaux, alimentation, traitements, production et ventes.
+2. **Données financières** : dépenses, revenus, coûts de production, bénéfices et dettes.
+3. **Données d'investissement** : capacité de production, besoins de financement, utilisation des fonds et résultats des projets.
+
+Un investisseur consulte les performances d'une exploitation sans accéder à toutes ses données opérationnelles.
+
+### Investisseur (`Investor`)
+
+Personne ou organisation qui découvre des entreprises et demande à investir dans leurs projets.
+
+Champs proposés, déduits des parcours de l'application :
+
+| Information | Champ | Type | Remarque |
+|---|---|---|---|
+| Identifiant | `id` | UUID | |
+| Type | `type` | liste | Particulier, organisation |
+| Nom | `name` | texte | Nom de famille ou raison sociale |
+| Prénom | `first_name` | texte | Particulier uniquement |
+| E-mail | `email` | texte | |
+| Téléphone | `phone` | texte | |
+| Adresse | `city`, `country` | texte | |
+| Date d'inscription | `registered_at` | date et heure | |
+
+### Relations
+
+- Un investisseur peut s'abonner à plusieurs entreprises, et une entreprise peut avoir plusieurs abonnés.
+- Une entreprise peut avoir plusieurs élevages.
+- Une entreprise peut proposer plusieurs projets.
+- Un investisseur peut envoyer plusieurs demandes d'investissement, chacune sur un projet.
+
+Le portefeuille n'est pas une entité : il s'obtient à partir des abonnements, des investissements et des transactions.
+
+## Concepts métier à modéliser
+
+Déduits de la description du produit, à valider avant de créer des tables :
+
+- Utilisateur (entreprise ou investisseur)
+- Entreprise
+- Projet
+- Annonce vidéo
+- Besoin de financement (affiché dans le catalogue), lié à un projet
+- Abonnement d'un investisseur à une entreprise
+- Résultat financier d'une entreprise
+- Demande d'investissement sur un projet
+- Investissement et son suivi
+
+## À décider
+
+- Données d'entreprise visibles par les investisseurs et données privées (numéro fiscal, clients, coûts)
+- Données agricoles utiles à la première version
+- Vérification de l'identité des investisseurs et des entreprises
+- Modèle de données
+- Outil de migration (proposé : Flyway)

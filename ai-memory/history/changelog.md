@@ -1,0 +1,21 @@
+# Historique
+
+## 2026-12-31
+
+- Création de la structure du projet et de la mémoire IA
+- Ajout de `AGENTS.md` et de l'index `ai-memory/README.md`
+- Choix de la stack : Vue 3 + TypeScript, Spring Boot + Java 21, PostgreSQL (ADR-0001)
+- Description du produit dans le `README.md` du projet
+- Précisions : application destinée aux investisseurs, fil vidéo vertical, catalogue des besoins de financement
+- Définition des quatre écrans de l'application investisseurs dans `frontend/skill.md`
+- Description des entités Entreprise et Investisseur dans `database/skill.md`
+- Ajout des données d'élevage (proposition) dans `database/skill.md`
+- Remplacement de cette proposition par la structure d'élevage détaillée : informations, indicateurs, entités et niveaux d'information
+- Validation du modèle d'élevage : rattachement à l'entreprise, listes communes d'espèces et de races, périmètre de la première version
+- Convention : anglais dans le code et la base, français dans l'interface
+- Backend défini comme monolithe modulaire (ADR-0002) ; fiche backend complétée
+- Adoption du TDD pour tout le projet
+- Structure cible définie ; modules backend : `auth`, `company`, `livestock`, `agriculture`, `project`, `investment`
+- Liste des tâches backend, frontend et DevOps dans `tasks/skill.md`
+- Règle Git : une branche par tâche complexe, aucun travail poussé directement sur `main`
+- DO-01 : dépôt Git local initialisé avec `.gitignore`

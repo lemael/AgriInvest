@@ -1,0 +1,15 @@
+# Avancement
+
+Dernière mise à jour : 2026-12-31
+
+## Fait
+
+- Structure des dossiers et mémoire IA
+- Choix de la stack technique
+- Description du produit et des parcours utilisateurs
+- Méthode de développement (TDD) et structure cible
+- Dépôt Git local, branche `main` (DO-01)
+
+## État actuel
+
+Aucun code applicatif : `frontend/`, `backend/` et `infrastructure/` sont vides.
