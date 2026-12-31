@@ -22,7 +22,7 @@ Choix techniques : [ADR-0004](../decisions/ADR-0004-technical-choices.md).
 | Limites entre modules | Spring Modulith | Validé |
 | Tests | JUnit, Testcontainers avec PostgreSQL | Validé |
 
-Spring Security, Jakarta Validation, Spring Modulith et OpenAPI ne sont pas encore dans `pom.xml` : chaque dépendance est ajoutée avec la tâche qui l'utilise.
+Spring Security, Jakarta Validation et OpenAPI ne sont pas encore dans `pom.xml` : chaque dépendance est ajoutée avec la tâche qui l'utilise.
 
 ## Commandes
 
@@ -59,7 +59,7 @@ Package racine : `com.agriinvest`. Un package par module. Les modules sont valid
 | `feed` | Annonces vidéo et fil de découverte | `company`, `project` |
 | `investment` | Demandes, investissements, suivi et portefeuille | `investor`, `project` |
 
-Tous les modules peuvent utiliser `shared`, y compris ses sous-packages comme `shared.exception` : le déclarer comme module ouvert dans Spring Modulith (BE-04).
+Tous les modules peuvent utiliser `shared`, y compris ses sous-packages comme `shared.exception` : c'est un module ouvert de Spring Modulith.
 
 ## Structure d'un module
 
@@ -81,7 +81,13 @@ Seules les classes à la racine du package sont utilisables par les autres modul
 - Chaque table appartient à un seul module, qui est le seul à la lire et à l'écrire.
 - Référencer une entité d'un autre module par son identifiant (`companyId`), sans relation JPA.
 - Les clés étrangères entre tables de modules différents restent autorisées dans PostgreSQL.
-- Un test automatique vérifie ces limites à chaque build.
+- `ModuleBoundariesTest` vérifie à chaque build les cycles, l'accès aux classes internes et les dépendances non autorisées. Il ne vérifie pas la propriété des tables.
+- Chaque nouveau module a un `package-info.java` qui déclare ses dépendances autorisées, selon le tableau des modules :
+
+```java
+@ApplicationModule(allowedDependencies = {"company", "shared"})
+package com.agriinvest.project;
+```
 
 ## Règles de code
 
