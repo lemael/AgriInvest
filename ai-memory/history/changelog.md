@@ -31,3 +31,4 @@
 - BE-03 : migrations Flyway, avec une première migration sans table métier
 - DO-06 : tests et build du backend sur chaque pull request avec GitHub Actions
 - BE-04 : module `shared` et test des limites entre modules avec Spring Modulith
+- BE-05 : gestion des erreurs dans `shared/exception/` ; documentation de l'API et pagination séparées en BE-34 et BE-35
