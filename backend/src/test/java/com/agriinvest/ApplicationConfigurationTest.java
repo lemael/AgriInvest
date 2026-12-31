@@ -27,6 +27,11 @@ class ApplicationConfigurationTest {
 		assertThat(configuration.get("spring.jpa.properties.hibernate.jdbc.time_zone")).isEqualTo("UTC");
 	}
 
+	@Test
+	void refusesMisnamedMigrationsInsteadOfIgnoringThem() {
+		assertThat(configuration.get("spring.flyway.validate-migration-naming")).isEqualTo(true);
+	}
+
 	private static Properties load(String file) {
 		var factory = new YamlPropertiesFactoryBean();
 		factory.setResources(new ClassPathResource(file));

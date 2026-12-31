@@ -14,6 +14,7 @@ Dernière mise à jour : 2026-12-31
 - Dépôt GitHub privé `lemael/AgriInvest`
 - PostgreSQL local avec Docker Compose (DO-02)
 - Projet Spring Boot et tests configurés (BE-01, BE-02)
+- Migrations Flyway (BE-03)
 
 ## État actuel
 

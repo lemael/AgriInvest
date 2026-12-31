@@ -22,7 +22,7 @@ Choix techniques : [ADR-0004](../decisions/ADR-0004-technical-choices.md).
 | Limites entre modules | Spring Modulith | Validé |
 | Tests | JUnit, Testcontainers avec PostgreSQL | Validé |
 
-Flyway, Spring Security, Jakarta Validation, Spring Modulith et OpenAPI ne sont pas encore dans `pom.xml` : chaque dépendance est ajoutée avec la tâche qui l'utilise.
+Spring Security, Jakarta Validation, Spring Modulith et OpenAPI ne sont pas encore dans `pom.xml` : chaque dépendance est ajoutée avec la tâche qui l'utilise.
 
 ## Commandes
 
@@ -36,7 +36,8 @@ Depuis `backend/`, avec Docker démarré :
 
 - Port 8081, car 8080 est souvent déjà occupé sur la machine de développement.
 - Le profil `dev` lit `backend/.env`. Sans ce profil, la connexion vient des variables `SPRING_DATASOURCE_URL`, `SPRING_DATASOURCE_USERNAME` et `SPRING_DATASOURCE_PASSWORD`.
-- Un test d'intégration importe `PostgresTestConfiguration`. Garder la même version de PostgreSQL que `docker-compose.yml`.
+- Un test d'intégration porte l'annotation `@IntegrationTest` : application complète et PostgreSQL jetable, partagés entre les classes de test. Un test ne doit donc pas dépendre des données laissées par un autre.
+- Dans `PostgresTestConfiguration`, garder la même version de PostgreSQL que `docker-compose.yml`.
 
 ## Modules
 

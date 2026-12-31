@@ -9,6 +9,8 @@ spring:
       hibernate:
         jdbc:
           time_zone: UTC
+  flyway:
+    validate-migration-naming: true
 
 server:
   port: 8081
