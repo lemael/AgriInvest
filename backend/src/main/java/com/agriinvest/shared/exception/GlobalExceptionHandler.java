@@ -9,6 +9,11 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.HttpStatusCode;
 import org.springframework.http.ProblemDetail;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.AccessDeniedException;
+import org.springframework.security.authentication.AuthenticationServiceException;
+import org.springframework.security.authentication.BadCredentialsException;
+import org.springframework.security.core.AuthenticationException;
+import org.springframework.security.web.csrf.CsrfException;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
@@ -39,6 +44,24 @@ class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
 	@ExceptionHandler
 	ProblemDetail handle(BusinessRuleException exception) {
 		return problem(HttpStatus.UNPROCESSABLE_CONTENT, exception);
+	}
+
+	@ExceptionHandler
+	ProblemDetail handle(AuthenticationException exception) {
+		return switch (exception) {
+			case AuthenticationServiceException failure -> handleUnexpected(failure);
+			case BadCredentialsException refused ->
+				problem(HttpStatus.UNAUTHORIZED, "invalid-credentials", "Adresse e-mail ou mot de passe incorrect.");
+			default -> problem(HttpStatus.UNAUTHORIZED, "not-authenticated", "Vous devez être connecté.");
+		};
+	}
+
+	@ExceptionHandler
+	ProblemDetail handle(AccessDeniedException exception) {
+		if (exception instanceof CsrfException) {
+			return problem(HttpStatus.FORBIDDEN, "invalid-csrf-token", "La page a expiré. Rechargez-la puis réessayez.");
+		}
+		return problem(HttpStatus.FORBIDDEN, "access-denied", "Vous n'avez pas accès à cette ressource.");
 	}
 
 	@ExceptionHandler

@@ -45,6 +45,10 @@ public class Account {
 		return email;
 	}
 
+	public String getPasswordHash() {
+		return passwordHash;
+	}
+
 	public AccountRole getRole() {
 		return role;
 	}

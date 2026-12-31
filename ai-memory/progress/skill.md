@@ -19,7 +19,8 @@ Dernière mise à jour : 2026-12-31
 - Limites entre modules vérifiées par un test (BE-04)
 - Gestion centralisée des erreurs (BE-05)
 - Inscription par e-mail et mot de passe (BE-06)
+- Connexion et déconnexion par session (BE-07)
 
 ## État actuel
 
-Le backend permet de créer un compte. La connexion n'existe pas encore. `frontend/` et `infrastructure/` sont vides.
+Le backend permet de créer un compte, de se connecter et de se déconnecter. `frontend/` et `infrastructure/` sont vides.
