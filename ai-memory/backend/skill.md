@@ -39,6 +39,10 @@ Depuis `backend/`, avec Docker démarré :
 - Un test d'intégration porte l'annotation `@IntegrationTest` : application complète et PostgreSQL jetable, partagés entre les classes de test. Un test ne doit donc pas dépendre des données laissées par un autre.
 - Dans `PostgresTestConfiguration`, garder la même version de PostgreSQL que `docker-compose.yml`.
 
+## Intégration continue
+
+`.github/workflows/backend.yml` lance `./mvnw verify` sur chaque pull request et à chaque changement de `main`. Ne pas fusionner si cette vérification échoue. Les rapports de test sont conservés 7 jours en cas d'échec.
+
 ## Modules
 
 Package racine : `com.agriinvest`. Un package par module. Les modules sont validés ; les dépendances sont proposées.
