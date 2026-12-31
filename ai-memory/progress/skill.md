@@ -17,6 +17,7 @@ Dernière mise à jour : 2026-12-31
 - Migrations Flyway (BE-03)
 - Tests du backend lancés par GitHub Actions (DO-06)
 - Limites entre modules vérifiées par un test (BE-04)
+- Gestion centralisée des erreurs (BE-05)
 
 ## État actuel
 

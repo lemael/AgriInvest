@@ -82,6 +82,15 @@ Le backend centralise la gestion des erreurs dans `com.agriinvest.shared.excepti
 | Exceptions propres à un métier, par exemple un projet déjà financé | Module concerné, en étendant une exception commune |
 
 - Toutes les erreurs de l'API ont le même format : Problem Details (RFC 9457).
+- Chaque erreur a un `code` stable en anglais (`company-not-found`), que le frontend utilise pour réagir. `detail` est en français pour les erreurs de l'application, mais en anglais pour celles détectées par Spring (URL inconnue, JSON invalide) : le frontend affiche alors son propre message, selon `code`.
+
+| Exception commune | Code HTTP | Usage |
+|---|---|---|
+| `ResourceNotFoundException` | 404 | La ressource n'existe pas |
+| `ForbiddenException` | 403 | L'utilisateur n'a pas le droit |
+| `ConflictException` | 409 | Incompatible avec l'état actuel |
+| `BusinessRuleException` | 422 | Règle métier non respectée |
+
 - Les contrôleurs ne traitent pas les erreurs eux-mêmes : ils laissent le gestionnaire global répondre.
 - Une réponse ne contient jamais de trace technique, de requête SQL ni de donnée sensible. Le détail va dans les journaux du serveur.
 - Une erreur inattendue renvoie un code 500 avec un message générique.
