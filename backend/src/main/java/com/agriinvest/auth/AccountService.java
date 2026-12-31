@@ -2,12 +2,14 @@ package com.agriinvest.auth;
 
 import java.nio.charset.StandardCharsets;
 import java.util.Locale;
+import java.util.UUID;
 
 import com.agriinvest.auth.domain.Account;
 import com.agriinvest.auth.persistence.AccountRepository;
 import com.agriinvest.shared.exception.BusinessRuleException;
 import com.agriinvest.shared.exception.ConflictException;
 import org.springframework.dao.DataIntegrityViolationException;
+import org.springframework.security.authentication.BadCredentialsException;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
@@ -19,10 +21,12 @@ public class AccountService {
 
 	private final AccountRepository accounts;
 	private final PasswordEncoder passwordEncoder;
+	private final String unknownAccountHash;
 
 	AccountService(AccountRepository accounts, PasswordEncoder passwordEncoder) {
 		this.accounts = accounts;
 		this.passwordEncoder = passwordEncoder;
+		this.unknownAccountHash = passwordEncoder.encode(UUID.randomUUID().toString());
 	}
 
 	/** Crée un compte d'entreprise ou d'investisseur. Un administrateur ne s'inscrit jamais lui-même. */
@@ -33,7 +37,7 @@ public class AccountService {
 		if (password.getBytes(StandardCharsets.UTF_8).length > MAX_PASSWORD_BYTES) {
 			throw new BusinessRuleException("password-too-long", "Le mot de passe est trop long.");
 		}
-		var normalizedEmail = email.toLowerCase(Locale.ROOT);
+		var normalizedEmail = normalize(email);
 		if (accounts.existsByEmail(normalizedEmail)) {
 			throw emailAlreadyUsed();
 		}
@@ -45,6 +49,25 @@ public class AccountService {
 			// Une autre inscription avec la même adresse vient d'aboutir.
 			throw emailAlreadyUsed();
 		}
+		return summarize(account);
+	}
+
+	/** Un e-mail inconnu et un mauvais mot de passe donnent la même erreur, après le même temps de calcul. */
+	public AccountSummary authenticate(String email, String password) {
+		var account = accounts.findByEmail(normalize(email));
+		var hash = account.map(Account::getPasswordHash).orElse(unknownAccountHash);
+		var passwordMatches = passwordEncoder.matches(password, hash);
+		if (account.isEmpty() || !passwordMatches) {
+			throw new BadCredentialsException("Identifiants refusés");
+		}
+		return summarize(account.get());
+	}
+
+	private static String normalize(String email) {
+		return email.toLowerCase(Locale.ROOT);
+	}
+
+	private static AccountSummary summarize(Account account) {
 		return new AccountSummary(account.getId(), account.getEmail(), account.getRole());
 	}
 

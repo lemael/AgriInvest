@@ -22,7 +22,7 @@ Choix techniques : [ADR-0004](../decisions/ADR-0004-technical-choices.md).
 | Limites entre modules | Spring Modulith | Validé |
 | Tests | JUnit, Testcontainers avec PostgreSQL | Validé |
 
-Spring Security (seul son hachage des mots de passe est utilisé) et OpenAPI ne sont pas encore dans `pom.xml` : chaque dépendance est ajoutée avec la tâche qui l'utilise.
+OpenAPI n'est pas encore dans `pom.xml` : chaque dépendance est ajoutée avec la tâche qui l'utilise.
 
 ## Commandes
 
@@ -37,6 +37,7 @@ Depuis `backend/`, avec Docker démarré :
 - Port 8081, car 8080 est souvent déjà occupé sur la machine de développement.
 - Le profil `dev` lit `backend/.env`. Sans ce profil, la connexion vient des variables `SPRING_DATASOURCE_URL`, `SPRING_DATASOURCE_USERNAME` et `SPRING_DATASOURCE_PASSWORD`.
 - Un test d'intégration porte l'annotation `@IntegrationTest` : application complète et PostgreSQL jetable, partagés entre les classes de test. Un test ne doit donc pas dépendre des données laissées par un autre.
+- `TestBrowser` envoie des requêtes HTTP en gérant les cookies et le jeton CSRF comme un navigateur.
 - Dans `PostgresTestConfiguration`, garder la même version de PostgreSQL que `docker-compose.yml`.
 
 ## Intégration continue
@@ -105,8 +106,12 @@ package com.agriinvest.project;
 - Mot de passe : 12 caractères au minimum, 72 octets au maximum (limite de bcrypt). Seul le hash est enregistré.
 - E-mail enregistré en minuscules, unique dans la base.
 - Aucun mot de passe ni e-mail dans les journaux. Une requête contenant un secret redéfinit `toString()`.
-- Authentification par session, avec un cookie `HttpOnly`, `Secure` et `SameSite`, et une protection CSRF.
-- Sessions partagées dans PostgreSQL si plusieurs instances sont lancées.
+- Connexion : `POST /api/v1/auth/login`. Compte connecté : `GET /api/v1/auth/me`. Déconnexion : `POST /api/v1/auth/logout`.
+- Session : cookie `HttpOnly`, `Secure` et `SameSite=Lax`, qui expire après 12 heures sans activité. En profil `dev`, `Secure` est désactivé car l'application est servie en HTTP.
+- Sessions gardées en mémoire : un redémarrage déconnecte tout le monde. Les enregistrer dans PostgreSQL avant de lancer plusieurs instances (DO-12).
+- CSRF : le serveur envoie le cookie `XSRF-TOKEN`. Le client renvoie sa valeur dans l'en-tête `X-XSRF-TOKEN` pour toute requête autre que GET. Le jeton change à chaque connexion : toujours relire le cookie.
+- Toute nouvelle route exige d'être connecté, sauf si `SecurityConfiguration` l'autorise explicitement.
+- Dans un contrôleur, le compte connecté s'obtient avec `@AuthenticationPrincipal AccountSummary`.
 - Rôles : `COMPANY`, `INVESTOR`, `ADMIN`.
 - Chaque accès vérifie le rôle et la propriété : une entreprise ne modifie que ses propres données.
 - Les investisseurs reçoivent des indicateurs, pas les données opérationnelles détaillées.

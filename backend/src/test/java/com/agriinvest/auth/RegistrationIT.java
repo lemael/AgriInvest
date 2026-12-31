@@ -10,6 +10,7 @@ import java.util.concurrent.Executors;
 import java.util.stream.Stream;
 
 import com.agriinvest.IntegrationTest;
+import com.agriinvest.TestBrowser;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -21,7 +22,6 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.system.CapturedOutput;
 import org.springframework.boot.test.system.OutputCaptureExtension;
 import org.springframework.boot.test.web.server.LocalServerPort;
-import org.springframework.http.MediaType;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.security.crypto.factory.PasswordEncoderFactories;
 import org.springframework.test.web.servlet.client.RestTestClient;
@@ -35,11 +35,11 @@ class RegistrationIT {
 	@Autowired
 	JdbcTemplate jdbc;
 
-	private RestTestClient client;
+	private TestBrowser browser;
 
 	@BeforeEach
-	void createClient(@LocalServerPort int port) {
-		client = RestTestClient.bindToServer().baseUrl("http://localhost:" + port).build();
+	void openBrowser(@LocalServerPort int port) {
+		browser = new TestBrowser(port);
 	}
 
 	@ParameterizedTest
@@ -135,7 +135,7 @@ class RegistrationIT {
 		body.put("email", email);
 		body.put("password", password);
 		body.put("role", role);
-		return client.post().uri("/api/v1/auth/register").contentType(MediaType.APPLICATION_JSON).body(body).exchange();
+		return browser.post("/api/v1/auth/register", body);
 	}
 
 	private int countAccounts(String email) {

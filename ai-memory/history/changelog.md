@@ -33,3 +33,4 @@
 - BE-04 : module `shared` et test des limites entre modules avec Spring Modulith
 - BE-05 : gestion des erreurs dans `shared/exception/` ; documentation de l'API et pagination séparées en BE-34 et BE-35
 - BE-06 : inscription par e-mail et mot de passe, module `auth` et table `account` ; nouvelles tâches BE-36 et BE-37
+- BE-07 : connexion et déconnexion par session, protection CSRF

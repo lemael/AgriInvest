@@ -1,0 +1,90 @@
+package com.agriinvest;
+
+import java.io.IOException;
+import java.util.List;
+import java.util.Map;
+import java.util.concurrent.ConcurrentHashMap;
+import java.util.stream.Collectors;
+
+import org.springframework.http.HttpHeaders;
+import org.springframework.http.HttpRequest;
+import org.springframework.http.MediaType;
+import org.springframework.http.client.ClientHttpRequestExecution;
+import org.springframework.http.client.ClientHttpResponse;
+import org.springframework.http.client.InterceptingClientHttpRequestFactory;
+import org.springframework.http.client.JdkClientHttpRequestFactory;
+import org.springframework.test.web.servlet.client.RestTestClient;
+
+/** Client HTTP de test qui conserve les cookies et renvoie le jeton CSRF, comme le frontend. */
+public class TestBrowser {
+
+	public static final String SESSION_COOKIE = "JSESSIONID";
+	public static final String CSRF_COOKIE = "XSRF-TOKEN";
+
+	private final Map<String, String> cookies = new ConcurrentHashMap<>();
+	private final Map<String, String> setCookieHeaders = new ConcurrentHashMap<>();
+	private final RestTestClient client;
+
+	public TestBrowser(int port) {
+		var requestFactory = new InterceptingClientHttpRequestFactory(new JdkClientHttpRequestFactory(),
+				List.of(this::exchangeCookies));
+		client = RestTestClient.bindToServer(requestFactory).baseUrl("http://localhost:" + port).build();
+		get("/actuator/health").expectStatus().isOk();
+	}
+
+	public RestTestClient.ResponseSpec get(String uri) {
+		return client.get().uri(uri).exchange();
+	}
+
+	public RestTestClient.ResponseSpec post(String uri) {
+		return client.post().uri(uri).exchange();
+	}
+
+	public RestTestClient.ResponseSpec post(String uri, Object body) {
+		return client.post().uri(uri).contentType(MediaType.APPLICATION_JSON).body(body).exchange();
+	}
+
+	/** Valeur actuelle d'un cookie, ou {@code null}. */
+	public String cookie(String name) {
+		return cookies.get(name);
+	}
+
+	public void setCookie(String name, String value) {
+		cookies.put(name, value);
+	}
+
+	public void removeCookie(String name) {
+		cookies.remove(name);
+	}
+
+	/** Dernier en-tête {@code Set-Cookie} complet reçu pour ce cookie. */
+	public String setCookieHeader(String name) {
+		return setCookieHeaders.get(name);
+	}
+
+	private ClientHttpResponse exchangeCookies(HttpRequest request, byte[] body, ClientHttpRequestExecution execution)
+			throws IOException {
+		if (!cookies.isEmpty()) {
+			request.getHeaders().set(HttpHeaders.COOKIE, cookies.entrySet().stream()
+					.map(cookie -> cookie.getKey() + "=" + cookie.getValue()).collect(Collectors.joining("; ")));
+		}
+		var csrfToken = cookies.get(CSRF_COOKIE);
+		if (csrfToken != null) {
+			request.getHeaders().set("X-XSRF-TOKEN", csrfToken);
+		}
+		var response = execution.execute(request, body);
+		response.getHeaders().getOrEmpty(HttpHeaders.SET_COOKIE).forEach(this::store);
+		return response;
+	}
+
+	private void store(String header) {
+		var nameAndValue = header.split(";", 2)[0].split("=", 2);
+		setCookieHeaders.put(nameAndValue[0], header);
+		if (nameAndValue[1].isEmpty()) {
+			cookies.remove(nameAndValue[0]);
+		}
+		else {
+			cookies.put(nameAndValue[0], nameAndValue[1]);
+		}
+	}
+}
