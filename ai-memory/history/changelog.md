@@ -24,3 +24,5 @@
 - Nouvelles tâches BE-33, FE-28 et FE-29 ; tâches agricoles BE-19, BE-20 et FE-25 reportées
 - D-05 à D-10 : modules, authentification, outils, PWA et application unique (ADR-0004)
 - D-03 : lancement au Cameroun (ADR-0005) ; nouvelles tâches juridiques JU-01 à JU-03
+- Dépôt GitHub privé créé
+- DO-02 : PostgreSQL 18 en local avec `docker-compose.yml`

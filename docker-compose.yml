@@ -1,0 +1,24 @@
+# Environnement de développement local uniquement.
+name: agriinvest
+
+services:
+  postgres:
+    image: postgres:18-alpine
+    env_file: ./backend/.env
+    environment:
+      TZ: UTC
+    ports:
+      # Accessible depuis cette machine seulement.
+      - "127.0.0.1:5432:5432"
+    volumes:
+      # Depuis PostgreSQL 18, le volume se monte sur le dossier parent de data/.
+      - postgres-data:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U \"$$POSTGRES_USER\" -d \"$$POSTGRES_DB\""]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+
+volumes:
+  postgres-data:
