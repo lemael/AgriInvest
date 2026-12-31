@@ -8,7 +8,7 @@
 
 ## Schéma
 
-Aucune table définie.
+Aucune table métier. Seule existe `flyway_schema_history`, gérée par Flyway.
 
 ## Conventions de nommage
 
@@ -17,6 +17,14 @@ Aucune table définie.
 - Interface utilisateur : français.
 - Montants : `numeric` avec un code devise (`XAF` au lancement, sans décimales).
 - Schéma modifié uniquement par des migrations Flyway.
+
+## Migrations
+
+- Emplacement : `backend/src/main/resources/db/migration/`. Flyway les applique au démarrage de l'application.
+- Nom : `VAAAAMMJJHHMM__module_description.sql`, par exemple `V202612311555__shared_initialize_schema.sql`. La date et l'heure évitent que deux branches utilisent le même numéro. Un nom invalide bloque le démarrage.
+- Ne jamais modifier une migration déjà fusionnée dans `main` : en créer une nouvelle.
+- Avant la fusion, si `main` contient une migration plus récente, renommer la sienne avec une date postérieure.
+- Une migration ne concerne qu'un seul module.
 
 ## Entités
 
