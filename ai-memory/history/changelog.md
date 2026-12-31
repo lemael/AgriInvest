@@ -19,3 +19,4 @@
 - Liste des tâches backend, frontend et DevOps dans `tasks/skill.md`
 - Règle Git : une branche par tâche complexe, aucun travail poussé directement sur `main`
 - DO-01 : dépôt Git local initialisé avec `.gitignore`
+- Règles des variables d'environnement (`.env`) dans `architecture/skill.md`

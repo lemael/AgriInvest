@@ -42,6 +42,8 @@ AgriInvest/
 │   │   └── investment/
 │   ├── src/main/resources/
 │   ├── src/test/java/com/agriinvest/    mêmes modules que main
+│   ├── .env                             jamais dans Git
+│   ├── .env.example
 │   └── pom.xml
 ├── frontend/
 │   ├── src/
@@ -50,6 +52,8 @@ AgriInvest/
 │   │   ├── services/
 │   │   ├── stores/
 │   │   └── types/
+│   ├── .env                             jamais dans Git
+│   ├── .env.example
 │   └── package.json
 ├── tests/
 │   ├── e2e/
@@ -58,6 +62,22 @@ AgriInvest/
 ├── docker-compose.yml
 └── README.md
 ```
+
+## Variables d'environnement
+
+Le backend et le frontend ont chacun leur fichier `.env`. Aucune valeur sensible n'est écrite dans le code.
+
+| Fichier | Contenu |
+|---|---|
+| `backend/.env` | Tous les secrets : accès à PostgreSQL, clés de signature, clés du stockage vidéo et des services externes |
+| `frontend/.env` | Configuration publique seulement, par exemple l'adresse de l'API |
+
+- **Aucun secret dans `frontend/.env`** : ses valeurs sont intégrées au code envoyé au navigateur, donc lisibles par tous. Si une fonctionnalité a besoin d'un secret, elle passe par le backend.
+- Les fichiers `.env` sont ignorés par Git. Un `.env.example` sans valeur sensible, versionné, liste les variables attendues.
+- Toute nouvelle variable est ajoutée au `.env.example` correspondant.
+- Spring Boot ne charge pas `.env` tout seul : le chargement est à configurer (Docker Compose ou import dans la configuration Spring).
+- En préproduction et en production, les secrets sont fournis par l'hébergeur, pas par un fichier `.env`.
+- Un secret publié par erreur doit être remplacé immédiatement : le supprimer de Git ne suffit pas.
 
 ## Conventions
 

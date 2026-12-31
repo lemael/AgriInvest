@@ -139,7 +139,7 @@
 
 - [x] DO-01 Initialiser le dépôt Git et le fichier `.gitignore`
 - [ ] DO-02 Créer `docker-compose.yml` avec PostgreSQL
-- [ ] DO-03 Fournir un `.env.example` sans secret
+- [ ] DO-03 Fournir `backend/.env.example` et `frontend/.env.example`, sans secret
 - [ ] DO-04 Documenter le lancement du projet dans `README.md`
 
 ### Intégration continue
