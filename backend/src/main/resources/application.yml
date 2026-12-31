@@ -1,6 +1,11 @@
 spring:
   application:
     name: agriinvest
+  datasource:
+    hikari:
+      data-source-properties:
+        # Les détails des erreurs PostgreSQL contiennent les valeurs des lignes, donc des données personnelles.
+        logServerErrorDetail: false
   jpa:
     open-in-view: false
     hibernate:

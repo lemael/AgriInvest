@@ -47,9 +47,11 @@
 
 ### `auth`
 
-- [ ] BE-06 Inscription comme entreprise ou investisseur
+- [x] BE-06 Inscription comme entreprise ou investisseur, par e-mail et mot de passe
 - [ ] BE-07 Connexion et déconnexion
 - [ ] BE-08 Rôles et contrôle d'accès aux données de chaque utilisateur
+- [ ] BE-36 Limiter le nombre d'essais d'inscription et de connexion, avant toute ouverture au public
+- [ ] BE-37 Vérifier l'adresse e-mail et permettre de réinitialiser le mot de passe (service d'envoi d'e-mails à choisir)
 
 ### `company`
 

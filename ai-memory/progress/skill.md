@@ -18,7 +18,8 @@ Dernière mise à jour : 2026-12-31
 - Tests du backend lancés par GitHub Actions (DO-06)
 - Limites entre modules vérifiées par un test (BE-04)
 - Gestion centralisée des erreurs (BE-05)
+- Inscription par e-mail et mot de passe (BE-06)
 
 ## État actuel
 
-Le backend démarre et expose `/actuator/health`, sans fonctionnalité métier. `frontend/` et `infrastructure/` sont vides.
+Le backend permet de créer un compte. La connexion n'existe pas encore. `frontend/` et `infrastructure/` sont vides.

@@ -8,7 +8,11 @@
 
 ## Schéma
 
-Aucune table métier. Seule existe `flyway_schema_history`, gérée par Flyway.
+| Table | Module | Contenu |
+|---|---|---|
+| `account` | `auth` | Compte : e-mail, hash du mot de passe, rôle, date de création |
+
+`flyway_schema_history` est gérée par Flyway.
 
 ## Conventions de nommage
 
