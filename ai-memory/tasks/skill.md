@@ -13,39 +13,47 @@
 - [x] Décrire le but, les utilisateurs et les fonctionnalités d'AgriInvest
 - [x] D-01 Périmètre de la première version : [ADR-0003](../decisions/ADR-0003-first-version-scope.md)
 - [x] D-02 Modèle de financement : prêt seul, [ADR-0003](../decisions/ADR-0003-first-version-scope.md)
-- [ ] D-03 Pays de lancement, devise et cadre légal
+- [x] D-03 Pays de lancement : Cameroun, devise XAF, [ADR-0005](../decisions/ADR-0005-launch-country-cameroon.md)
 - [x] D-04 Paiements : en dehors de la plateforme, [ADR-0003](../decisions/ADR-0003-first-version-scope.md)
-- [ ] D-05 Modules du fil vidéo, du profil d'investisseur, des abonnements, des résultats financiers et du code commun
-- [ ] D-06 Authentification : session ou jeton
-- [ ] D-07 Outils backend proposés dans la fiche backend, tests compris
-- [ ] D-08 Outils frontend : build, routage, état, composants, tests
-- [ ] D-09 Application investisseurs : web mobile, PWA ou native
-- [ ] D-10 Espace des entreprises : application séparée ou commune
+- [x] D-05 Modules : ajout de `feed`, `investor` et `shared` ; résultats financiers dans `company`, [ADR-0004](../decisions/ADR-0004-technical-choices.md)
+- [x] D-06 Authentification : session avec cookie sécurisé, [ADR-0004](../decisions/ADR-0004-technical-choices.md)
+- [x] D-07 Outils backend, [ADR-0004](../decisions/ADR-0004-technical-choices.md)
+- [x] D-08 Outils frontend, [ADR-0004](../decisions/ADR-0004-technical-choices.md)
+- [x] D-09 Application investisseurs : PWA, [ADR-0004](../decisions/ADR-0004-technical-choices.md)
+- [x] D-10 Espace des entreprises : même application Vue, [ADR-0004](../decisions/ADR-0004-technical-choices.md)
 - [ ] D-11 Stockage, conversion et diffusion des vidéos
 - [ ] D-12 Hébergement et déploiement
 - [ ] D-13 Données d'une entreprise visibles par les investisseurs
+
+## Juridique
+
+À traiter avec un juriste, avant toute ouverture au public. Contexte : [ADR-0005](../decisions/ADR-0005-launch-country-cameroon.md).
+
+- [ ] JU-01 Faire confirmer si AgriInvest doit obtenir l'agrément de la COSUMAF et l'avis de la COBAC
+- [ ] JU-02 Vérifier les obligations de la loi camerounaise sur les données personnelles
+- [ ] JU-03 Faire rédiger les conditions d'utilisation, la politique de confidentialité et le modèle de contrat de prêt
 
 ## Backend
 
 ### Socle
 
-- [ ] BE-01 Initialiser le projet Spring Boot avec Maven et Java 21 **(D-07)**
-- [ ] BE-02 Configurer les tests unitaires et les tests d'intégration sur PostgreSQL **(D-07)**
-- [ ] BE-03 Configurer les migrations de base de données **(D-07)**
-- [ ] BE-04 Ajouter le test qui vérifie les limites entre modules **(D-05, D-07)**
-- [ ] BE-05 Mettre en place le format d'erreur, la pagination et la documentation de l'API **(D-05, D-07)**
+- [ ] BE-01 Initialiser le projet Spring Boot avec Maven et Java 21
+- [ ] BE-02 Configurer les tests unitaires et les tests d'intégration sur PostgreSQL
+- [ ] BE-03 Configurer les migrations de base de données
+- [ ] BE-04 Ajouter le test qui vérifie les limites entre modules
+- [ ] BE-05 Mettre en place le format d'erreur, la pagination et la documentation de l'API
 
 ### `auth`
 
 - [ ] BE-06 Inscription comme entreprise ou investisseur
-- [ ] BE-07 Connexion et déconnexion **(D-06)**
+- [ ] BE-07 Connexion et déconnexion
 - [ ] BE-08 Rôles et contrôle d'accès aux données de chaque utilisateur
 
 ### `company`
 
 - [ ] BE-09 Créer, modifier et consulter le profil d'entreprise
 - [ ] BE-10 Photos et vidéos du profil **(D-11)**
-- [ ] BE-11 Chiffres de vente et historique financier **(D-05, D-13)**
+- [ ] BE-11 Chiffres de vente et historique financier **(D-13)**
 - [ ] BE-33 Vérification manuelle d'une entreprise par un administrateur avant publication
 
 ### `livestock`
@@ -66,15 +74,15 @@
 ### `project`
 
 - [ ] BE-21 Créer, modifier et publier un projet
-- [ ] BE-22 Besoin de financement : montant, utilisation des fonds, conditions **(D-03)**
+- [ ] BE-22 Besoin de financement : montant, utilisation des fonds, conditions
 - [ ] BE-23 Catalogue des besoins de financement, avec filtres
 
-### Fil vidéo et abonnements (module à définir)
+### `investor` et `feed`
 
-- [ ] BE-24 Profil d'investisseur **(D-05)**
-- [ ] BE-25 S'abonner à une entreprise et se désabonner **(D-05)**
-- [ ] BE-26 Envoi et traitement des vidéos, 60 secondes maximum **(D-05, D-11)**
-- [ ] BE-27 Fil de découverte, paginé par curseur **(D-05)**
+- [ ] BE-24 Profil d'investisseur
+- [ ] BE-25 S'abonner à une entreprise et se désabonner
+- [ ] BE-26 Envoi et traitement des vidéos, 60 secondes maximum **(D-11)**
+- [ ] BE-27 Fil de découverte, paginé par curseur
 
 ### `investment`
 
@@ -88,12 +96,12 @@
 
 ### Socle
 
-- [ ] FE-01 Initialiser le projet Vue 3 + TypeScript **(D-08, D-09)**
-- [ ] FE-02 Configurer les tests de composants **(D-08)**
-- [ ] FE-03 Définir les styles de base et les composants communs, mobile d'abord **(D-08)**
-- [ ] FE-04 Navigation entre les quatre écrans **(D-08)**
+- [ ] FE-01 Initialiser le projet Vue 3 + TypeScript
+- [ ] FE-02 Configurer les tests de composants
+- [ ] FE-03 Définir les styles de base et les composants communs, mobile d'abord
+- [ ] FE-04 Navigation entre les quatre écrans
 - [ ] FE-05 Client de l'API et types TypeScript, avec gestion des erreurs
-- [ ] FE-06 Inscription, connexion et protection des pages **(D-06)**
+- [ ] FE-06 Inscription, connexion et protection des pages
 
 ### 1. Découverte (Home)
 
@@ -123,13 +131,13 @@
 
 ### Espace des entreprises
 
-- [ ] FE-21 Gérer le profil et les résultats financiers **(D-10)**
-- [ ] FE-22 Gérer les projets et les besoins de financement **(D-10)**
-- [ ] FE-23 Publier des vidéos **(D-10, D-11)**
-- [ ] FE-24 Saisir les données d'élevage **(D-10)**
-- [ ] FE-25 Saisir les données agricoles, selon BE-19. Reportée après la première version **(D-10)**
-- [ ] FE-26 Traiter les demandes d'investissement **(D-10)**
-- [ ] FE-28 Déclarer les versements et les remboursements **(D-10)**
+- [ ] FE-21 Gérer le profil et les résultats financiers
+- [ ] FE-22 Gérer les projets et les besoins de financement
+- [ ] FE-23 Publier des vidéos **(D-11)**
+- [ ] FE-24 Saisir les données d'élevage
+- [ ] FE-25 Saisir les données agricoles, selon BE-19. Reportée après la première version
+- [ ] FE-26 Traiter les demandes d'investissement
+- [ ] FE-28 Déclarer les versements et les remboursements
 
 ### Administration
 
@@ -160,7 +168,7 @@
 
 - [ ] DO-10 Créer les images Docker du backend et du frontend
 - [ ] DO-11 Mettre en place un environnement de préproduction **(D-12)**
-- [ ] DO-12 Mettre en place la production avec HTTPS et nom de domaine **(D-03, D-12)**
+- [ ] DO-12 Mettre en place la production avec HTTPS et nom de domaine. Ouverture au public bloquée par JU-01 et JU-02 **(D-12)**
 - [ ] DO-13 Gérer les secrets de chaque environnement **(D-12)**
 - [ ] DO-14 Automatiser le déploiement et le retour à la version précédente **(D-12)**
 - [ ] DO-15 Mettre en place le stockage des vidéos **(D-11, D-12)**

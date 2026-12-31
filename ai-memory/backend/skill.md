@@ -4,6 +4,8 @@ Monolithe modulaire : une seule application Spring Boot, un seul déploiement et
 
 Code : `backend/` (vide pour l'instant).
 
+Choix techniques : [ADR-0004](../decisions/ADR-0004-technical-choices.md).
+
 ## Stack
 
 | Besoin | Choix | Statut |
@@ -12,13 +14,13 @@ Code : `backend/` (vide pour l'instant).
 | Framework | Spring Boot, dernière version stable compatible avec Java 21 | Validé, version à fixer |
 | Base de données | PostgreSQL | Validé |
 | Build | Maven (`pom.xml`) | Validé |
-| API | REST + JSON, documentée avec OpenAPI | Proposé |
-| Accès aux données | Spring Data JPA | Proposé |
-| Migrations | Flyway | Proposé |
-| Sécurité | Spring Security | Proposé |
-| Validation | Jakarta Validation | Proposé |
-| Limites entre modules | Spring Modulith | Proposé |
-| Tests | JUnit, Testcontainers avec PostgreSQL | Proposé |
+| API | REST + JSON, documentée avec OpenAPI | Validé |
+| Accès aux données | Spring Data JPA | Validé |
+| Migrations | Flyway | Validé |
+| Sécurité | Spring Security | Validé |
+| Validation | Jakarta Validation | Validé |
+| Limites entre modules | Spring Modulith | Validé |
+| Tests | JUnit, Testcontainers avec PostgreSQL | Validé |
 
 ## Modules
 
@@ -26,19 +28,17 @@ Package racine : `com.agriinvest`. Un package par module. Les modules sont valid
 
 | Module | Responsabilité | Dépend de |
 |---|---|---|
-| `auth` | Comptes, connexion, rôles | — |
-| `company` | Profil d'entreprise | `auth` |
+| `shared` | Erreurs, pagination, montants, configuration commune | — |
+| `auth` | Comptes, connexion, rôles | `shared` |
+| `company` | Profil, vérification et résultats financiers de l'entreprise | `auth` |
+| `investor` | Profil d'investisseur et abonnements aux entreprises | `auth`, `company` |
 | `livestock` | Élevages, lots, mortalité, production, ventes, espèces et races | `company` |
 | `agriculture` (après la première version) | Terrains, cultures, production et ventes agricoles | `company` |
 | `project` | Projets et besoins de financement (catalogue) | `company` |
-| `investment` | Demandes, investissements, suivi et portefeuille | `auth`, `project` |
+| `feed` | Annonces vidéo et fil de découverte | `company`, `project` |
+| `investment` | Demandes, investissements, suivi et portefeuille | `investor`, `project` |
 
-Responsabilités à placer dans un de ces modules ou dans un nouveau :
-
-- Annonces vidéo et fil de découverte
-- Profil d'investisseur et abonnements aux entreprises
-- Résultats financiers des entreprises
-- Code commun : erreurs, pagination, montants
+Tous les modules peuvent utiliser `shared`.
 
 ## Structure d'un module
 
@@ -68,12 +68,14 @@ Seules les classes à la racine du package sont utilisables par les autres modul
 - Ne jamais renvoyer une entité JPA dans l'API : utiliser des `record`.
 - Toutes les routes commencent par `/api/v1`. Les listes sont paginées, par curseur pour le fil vidéo.
 - Erreurs au format Problem Details (RFC 9457).
-- Montants en `BigDecimal` avec leur devise, jamais en `double`.
+- Montants en `BigDecimal` avec leur devise, jamais en `double`. Devise de lancement : XAF, sans décimales.
 - Dates et heures enregistrées en UTC.
 - Schéma modifié uniquement par des migrations ; Hibernate le valide sans le modifier.
 
 ## Sécurité
 
+- Authentification par session, avec un cookie `HttpOnly`, `Secure` et `SameSite`, et une protection CSRF.
+- Sessions partagées dans PostgreSQL si plusieurs instances sont lancées.
 - Rôles : `COMPANY`, `INVESTOR`, `ADMIN`.
 - Chaque accès vérifie le rôle et la propriété : une entreprise ne modifie que ses propres données.
 - Les investisseurs reçoivent des indicateurs, pas les données opérationnelles détaillées.
@@ -102,5 +104,4 @@ Développement en TDD : test qui échoue, code minimal, refactorisation. Règles
 
 ## À décider
 
-- Mode d'authentification : session ou jeton
 - Fournisseur de stockage et outil de conversion des vidéos

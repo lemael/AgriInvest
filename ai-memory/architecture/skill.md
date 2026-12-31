@@ -28,7 +28,7 @@ Le frontend n'accède jamais directement à la base : tout passe par le backend.
 
 ## Première version
 
-Un investisseur découvre une entreprise en vidéo, demande à investir, puis suit le résultat. Priorité aux éleveurs, financement par prêt seul, paiements en dehors de la plateforme. Détails : [ADR-0003](../decisions/ADR-0003-first-version-scope.md).
+Un investisseur découvre une entreprise en vidéo, demande à investir, puis suit le résultat. Priorité aux éleveurs, financement par prêt seul, paiements en dehors de la plateforme. Lancement au Cameroun, en XAF. Détails : [ADR-0003](../decisions/ADR-0003-first-version-scope.md).
 
 ## Structure cible
 
@@ -43,6 +43,9 @@ AgriInvest/
 │   │   ├── livestock/
 │   │   ├── agriculture/
 │   │   ├── project/
+│   │   ├── investor/
+│   │   ├── feed/
+│   │   ├── shared/
 │   │   └── investment/
 │   ├── src/main/resources/
 │   ├── src/test/java/com/agriinvest/    mêmes modules que main
@@ -90,12 +93,8 @@ Le backend et le frontend ont chacun leur fichier `.env`. Aucune valeur sensible
 
 ## À décider
 
-- Style d'API entre frontend et backend (proposé : REST + OpenAPI)
-- Authentification et droits de chaque type d'utilisateur
-- Espace des entreprises : application séparée ou espace dans la même application
-- Support de l'application investisseurs : web mobile, PWA ou application native
 - Stockage, conversion et diffusion des vidéos
-- Pays visés et cadre légal du financement participatif
+- Agrément et obligations légales au Cameroun (JU-01, JU-02)
 - Hébergement et déploiement
 
-Raisons du choix : [ADR-0001](../decisions/ADR-0001-project-foundation.md) pour la stack, [ADR-0002](../decisions/ADR-0002-modular-monolith.md) pour le monolithe.
+Raisons du choix : [ADR-0001](../decisions/ADR-0001-project-foundation.md) pour la stack, [ADR-0002](../decisions/ADR-0002-modular-monolith.md) pour le monolithe, [ADR-0004](../decisions/ADR-0004-technical-choices.md) pour les outils, [ADR-0005](../decisions/ADR-0005-launch-country-cameroon.md) pour le pays de lancement.

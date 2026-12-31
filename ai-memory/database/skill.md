@@ -12,6 +12,8 @@ Aucune table définie.
 - Code et base de données : anglais (`Company`, `AnimalBatch`).
 - Colonnes : `snake_case` (`legal_form`).
 - Interface utilisateur : français.
+- Montants : `numeric` avec un code devise (`XAF` au lancement, sans décimales).
+- Schéma modifié uniquement par des migrations Flyway.
 
 ## Entités
 
@@ -318,4 +320,4 @@ Déduits de la description du produit, à valider avant de créer des tables :
 - Données agricoles à suivre (reportées après la première version)
 - Vérification de l'identité des investisseurs et des entreprises
 - Modèle de données
-- Outil de migration (proposé : Flyway)
+- Durée de conservation des données personnelles

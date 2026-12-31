@@ -2,6 +2,12 @@
 
 - Framework : Vue 3
 - Langage : TypeScript
+- Build : Vite, avec npm
+- Navigation : Vue Router
+- État partagé : Pinia
+- Styles : Tailwind CSS
+- Tests : Vitest pour les composants, Playwright pour les parcours complets
+- Format : PWA, conçue d'abord pour le mobile
 - Code : `frontend/` (vide pour l'instant)
 
 ## Écrans de l'application investisseurs
@@ -49,9 +55,13 @@ liste d'onglets avec les informations suivantes :
 
 Développement en TDD : le test est écrit avant le code. Règles complètes dans [AGENTS.md](../../AGENTS.md). Les parcours complets sont testés dans `tests/e2e/`, à la racine du projet.
 
+## Espaces
+
+Une seule application Vue, avec des pages réservées selon le rôle : investisseur, entreprise ou administrateur. Le backend contrôle toujours les droits : masquer une page ne suffit pas.
+
+Choix techniques : [ADR-0004](../decisions/ADR-0004-technical-choices.md).
+
 ## À décider
 
-- Outil de build et gestionnaire de paquets
-- Routage et gestion d'état
-- Bibliothèque de composants et styles
-- Outils de test
+- Bibliothèque de composants, ou composants faits avec Tailwind CSS
+- Langues de l'interface : français seul ou français et anglais
