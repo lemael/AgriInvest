@@ -91,6 +91,7 @@ Le backend centralise la gestion des erreurs dans `com.agriinvest.shared.excepti
 | `ConflictException` | 409 | Incompatible avec l'état actuel |
 | `BusinessRuleException` | 422 | Règle métier non respectée |
 
+- Des champs invalides renvoient une erreur 400 avec le code `validation-failed` et la liste `errors` (`field`, `message` en français), sans répéter les valeurs reçues.
 - Les contrôleurs ne traitent pas les erreurs eux-mêmes : ils laissent le gestionnaire global répondre.
 - Une réponse ne contient jamais de trace technique, de requête SQL ni de donnée sensible. Le détail va dans les journaux du serveur.
 - Une erreur inattendue renvoie un code 500 avec un message générique.

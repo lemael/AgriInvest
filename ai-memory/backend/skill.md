@@ -22,7 +22,7 @@ Choix techniques : [ADR-0004](../decisions/ADR-0004-technical-choices.md).
 | Limites entre modules | Spring Modulith | Validé |
 | Tests | JUnit, Testcontainers avec PostgreSQL | Validé |
 
-Spring Security, Jakarta Validation et OpenAPI ne sont pas encore dans `pom.xml` : chaque dépendance est ajoutée avec la tâche qui l'utilise.
+Spring Security (seul son hachage des mots de passe est utilisé) et OpenAPI ne sont pas encore dans `pom.xml` : chaque dépendance est ajoutée avec la tâche qui l'utilise.
 
 ## Commandes
 
@@ -101,6 +101,10 @@ package com.agriinvest.project;
 
 ## Sécurité
 
+- Inscription : `POST /api/v1/auth/register`, avec e-mail, mot de passe et rôle `COMPANY` ou `INVESTOR`. Un compte `ADMIN` ne peut pas être créé ainsi.
+- Mot de passe : 12 caractères au minimum, 72 octets au maximum (limite de bcrypt). Seul le hash est enregistré.
+- E-mail enregistré en minuscules, unique dans la base.
+- Aucun mot de passe ni e-mail dans les journaux. Une requête contenant un secret redéfinit `toString()`.
 - Authentification par session, avec un cookie `HttpOnly`, `Secure` et `SameSite`, et une protection CSRF.
 - Sessions partagées dans PostgreSQL si plusieurs instances sont lancées.
 - Rôles : `COMPANY`, `INVESTOR`, `ADMIN`.

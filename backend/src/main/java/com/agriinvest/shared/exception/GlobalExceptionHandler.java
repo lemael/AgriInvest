@@ -9,6 +9,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.HttpStatusCode;
 import org.springframework.http.ProblemDetail;
 import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 import org.springframework.web.context.request.WebRequest;
@@ -47,12 +48,23 @@ class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
 		return problem(status, defaultCode(status), "Une erreur inattendue est survenue.");
 	}
 
+	/** Liste les champs invalides, sans jamais répéter la valeur reçue. */
+	@Override
+	protected ResponseEntity<Object> handleMethodArgumentNotValid(MethodArgumentNotValidException exception,
+			HttpHeaders headers, HttpStatusCode status, WebRequest request) {
+		var problem = problem(HttpStatus.BAD_REQUEST, "validation-failed", "Certaines informations sont invalides.");
+		problem.setProperty("errors", exception.getFieldErrors().stream()
+				.map(error -> new InvalidField(error.getField(), error.getDefaultMessage())).toList());
+		return handleExceptionInternal(exception, problem, headers, status, request);
+	}
+
 	/** Ajoute le code aux erreurs détectées par Spring : URL inconnue, méthode refusée, JSON invalide... */
 	@Override
 	protected ResponseEntity<Object> handleExceptionInternal(Exception exception, Object body, HttpHeaders headers,
 			HttpStatusCode status, WebRequest request) {
 		var response = super.handleExceptionInternal(exception, body, headers, status, request);
-		if (response != null && response.getBody() instanceof ProblemDetail problem) {
+		if (response != null && response.getBody() instanceof ProblemDetail problem
+				&& (problem.getProperties() == null || !problem.getProperties().containsKey("code"))) {
 			problem.setProperty("code", defaultCode(status));
 		}
 		return response;
@@ -72,5 +84,8 @@ class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
 	private static String defaultCode(HttpStatusCode status) {
 		var known = HttpStatus.resolve(status.value());
 		return known == null ? "http-" + status.value() : known.name().toLowerCase(Locale.ROOT).replace('_', '-');
+	}
+
+	private record InvalidField(String field, String message) {
 	}
 }
