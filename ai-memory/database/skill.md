@@ -1,6 +1,9 @@
 # Base de données
 
-- SGBD : PostgreSQL (version à décider)
+- SGBD : PostgreSQL 18
+- En local : copier `backend/.env.example` vers `backend/.env`, remplacer le mot de passe, puis lancer `docker compose up -d --wait`
+- Port local : 5432, accessible depuis la machine seulement
+- Le mot de passe n'est lu qu'à la création du volume : le changer dans `.env` ne modifie pas une base existante
 - Accès : uniquement par le backend
 
 ## Schéma
