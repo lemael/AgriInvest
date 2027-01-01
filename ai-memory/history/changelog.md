@@ -16,6 +16,7 @@
 - BE-17 : ventes d'animaux, retirées de l'effectif, et ventes de produits (ADR-0009)
 - Le code d'erreur `death-before-arrival` devient `date-before-arrival`, commun à toutes les dates d'un lot
 - BE-21 : projets d'une entreprise, module `project` ; un projet publié est figé (ADR-0010)
+- BE-22 : besoin de financement, obligatoire pour publier (ADR-0011)
 
 ## 2026-12-31
 

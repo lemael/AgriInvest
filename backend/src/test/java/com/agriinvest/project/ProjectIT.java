@@ -184,7 +184,9 @@ class ProjectIT {
 	}
 
 	private String createProject(String title) {
-		return id(company.post(PROJECTS, project(title)));
+		var id = id(company.post(PROJECTS, project(title)));
+		company.put(PROJECTS + "/" + id + "/funding-need", FundingNeedIT.need()).expectStatus().isOk();
+		return id;
 	}
 
 	private String createPublishedProject() {

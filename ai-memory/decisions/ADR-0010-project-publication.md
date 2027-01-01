@@ -22,6 +22,6 @@
 
 ## Conséquences
 
-- BE-22 doit ajouter le besoin de financement et l'exiger pour publier. D'ici là, un projet peut être publié sans conditions : ne pas ouvrir la plateforme avant BE-22.
+- Un projet ne peut être publié qu'avec son besoin de financement ([ADR-0011](ADR-0011-funding-need.md)).
 - BE-23 ne montre aux investisseurs que les projets `PUBLISHED` d'une entreprise `VERIFIED` au moment de la lecture, car une entreprise peut perdre sa vérification après la publication.
 - BE-28 et BE-29 doivent décider ce que deviennent les demandes en cours quand un projet est retiré.
