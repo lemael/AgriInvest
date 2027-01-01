@@ -172,7 +172,9 @@ Une décision est refusée (409) si le dossier a changé (`company-changed`) ou 
 
 ## API `investor`
 
-Réservée au rôle `INVESTOR`, qui n'accède qu'à son propre profil.
+### Profil, rôle `INVESTOR`
+
+Un investisseur n'accède qu'à son propre profil.
 
 | Route | Effet |
 |---|---|
@@ -181,6 +183,19 @@ Réservée au rôle `INVESTOR`, qui n'accède qu'à son propre profil.
 | `PUT /api/v1/investors/me` | Remplace tout le profil |
 
 Prénom incohérent avec le type : 422 `first-name-required` ou `first-name-not-allowed`. Règles : [ADR-0013](../decisions/ADR-0013-investor-privacy.md).
+
+### Abonnements
+
+| Route | Rôle | Effet |
+|---|---|---|
+| `PUT /api/v1/companies/{id}/subscription` | `INVESTOR` | S'abonne, sans corps. 404 `company-not-found` si l'entreprise n'est pas vérifiée |
+| `DELETE /api/v1/companies/{id}/subscription` | `INVESTOR` | Se désabonne |
+| `GET /api/v1/companies/{id}/subscription` | `INVESTOR` | Indique s'il est abonné : `subscribed` |
+| `GET /api/v1/investors/me/subscriptions?page=0&size=20` | `INVESTOR` | Entreprises suivies et vérifiées, les dernières suivies d'abord |
+| `GET /api/v1/companies/me/subscribers` | `COMPANY` | Nombre d'abonnés seulement : `count` |
+
+- Aucun profil d'investisseur n'est demandé.
+- S'abonner ou se désabonner deux fois donne la même réponse 204.
 
 ## API `project`
 

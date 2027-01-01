@@ -2,7 +2,6 @@ package com.agriinvest.project;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
-import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
@@ -29,13 +28,13 @@ class ProjectCatalogIT {
 
 	private int port;
 	private TestBrowser investor;
-	private Company farm;
+	private TestCompany farm;
 
 	@BeforeEach
 	void createAVerifiedCompany(@LocalServerPort int port) {
 		this.port = port;
 		investor = new TestBrowser(port).signUpAs("INVESTOR");
-		farm = createCompany("LIVESTOCK", "WEST");
+		farm = TestCompany.create(port, "LIVESTOCK", "WEST");
 		farm.decide("approve");
 	}
 
@@ -71,7 +70,7 @@ class ProjectCatalogIT {
 	void hidesDraftsAndWithdrawnProjects() {
 		var draft = farm.draft("Brouillon", amount);
 		var withdrawn = farm.publish("Retiré", amount);
-		farm.browser.post(MY_PROJECTS + "/" + withdrawn + "/withdraw").expectStatus().isOk();
+		farm.browser().post(MY_PROJECTS + "/" + withdrawn + "/withdraw").expectStatus().isOk();
 
 		assertThat(titles("")).isEmpty();
 		for (var id : List.of(draft, withdrawn, UUID.randomUUID().toString())) {
@@ -85,7 +84,7 @@ class ProjectCatalogIT {
 		farm.decide("reject");
 
 		assertThat(titles("")).isEmpty();
-		assertThat(titles("companyId=" + farm.id)).isEmpty();
+		assertThat(titles("companyId=" + farm.id())).isEmpty();
 		expectRefused(investor.get(CATALOG + "/" + id), 404, "project-not-found");
 
 		farm.decide("approve");
@@ -94,7 +93,7 @@ class ProjectCatalogIT {
 
 	@Test
 	void filtersBySectorRegionAndCompany() {
-		var field = createCompany("AGRICULTURE", "FAR_NORTH");
+		var field = TestCompany.create(port, "AGRICULTURE", "FAR_NORTH");
 		field.decide("approve");
 		farm.publish("Poulailler", amount);
 		field.publish("Maïs", amount);
@@ -103,15 +102,15 @@ class ProjectCatalogIT {
 		assertThat(titles("sector=AGRICULTURE")).containsExactly("Maïs");
 		assertThat(titles("region=WEST")).containsExactly("Poulailler");
 		assertThat(titles("region=WEST&sector=AGRICULTURE")).isEmpty();
-		assertThat(titles("companyId=" + field.id)).containsExactly("Maïs");
-		assertThat(titles("companyId=" + field.id + "&region=WEST")).isEmpty();
+		assertThat(titles("companyId=" + field.id())).containsExactly("Maïs");
+		assertThat(titles("companyId=" + field.id() + "&region=WEST")).isEmpty();
 	}
 
 	@Test
 	void filtersByAmount() {
 		farm.publish("Petit", amount);
 		farm.publish("Grand", amount + 10);
-		var mine = "companyId=" + farm.id;
+		var mine = "companyId=" + farm.id();
 
 		assertThat(list(mine + "&minAmount=" + amount)).containsExactly("Grand", "Petit");
 		assertThat(list(mine + "&minAmount=" + (amount + 1))).containsExactly("Grand");
@@ -149,7 +148,7 @@ class ProjectCatalogIT {
 	@CsvSource({"COMPANY", "ADMIN"})
 	void onlyInvestorsReadTheCatalog(String role) {
 		var id = farm.publish("Poulailler", amount);
-		var browser = role.equals("ADMIN") ? new TestBrowser(port).loginAsAdmin() : farm.browser;
+		var browser = role.equals("ADMIN") ? new TestBrowser(port).loginAsAdmin() : farm.browser();
 
 		expectRefused(browser.get(CATALOG), 403, "access-denied");
 		expectRefused(browser.get(CATALOG + "/" + id), 403, "access-denied");
@@ -185,45 +184,5 @@ class ProjectCatalogIT {
 	@SuppressWarnings("unchecked")
 	private static Map<String, Object> map(Object value) {
 		return (Map<String, Object>) value;
-	}
-
-	private Company createCompany(String sector, String region) {
-		var browser = new TestBrowser(port).signUpAs("COMPANY");
-		var created = browser.post("/api/v1/companies", Map.of("name", "AgroPlus", "legalForm", "GIC", "sector", sector,
-				"city", "Ville", "region", region, "taxNumber", "M1")).expectStatus().isCreated();
-		return new Company(browser, new TestBrowser(port).loginAsAdmin(), (String) body(created).get("id"));
-	}
-
-	private record Company(TestBrowser browser, TestBrowser admin, String id) {
-
-		void decide(String decision) {
-			var review = "/api/v1/admin/companies/" + id;
-			var version = body(admin.get(review).expectStatus().isOk()).get("version");
-			admin.post(review + "/" + decision, Map.of("version", version, "reason", "Motif")).expectStatus().isOk();
-		}
-
-		String draft(String title, long amount) {
-			return draft(title, amount, 12, "AT_END");
-		}
-
-		String publish(String title, long amount) {
-			return publish(title, amount, 12, "AT_END");
-		}
-
-		String publish(String title, long amount, int durationMonths, String repaymentMode) {
-			var project = draft(title, amount, durationMonths, repaymentMode);
-			browser.post(MY_PROJECTS + "/" + project + "/publish").expectStatus().isOk();
-			return project;
-		}
-
-		private String draft(String title, long amount, int durationMonths, String repaymentMode) {
-			var project = (String) body(browser.post(MY_PROJECTS,
-					Map.of("title", title, "description", "Agrandir l'élevage.")).expectStatus().isCreated()).get("id");
-			var need = new HashMap<>(FundingNeedIT.need());
-			need.putAll(Map.of("amount", amount, "durationMonths", durationMonths, "repaymentMode", repaymentMode,
-					"expenses", List.of(Map.of("label", "Poussins", "amount", amount))));
-			browser.put(MY_PROJECTS + "/" + project + "/funding-need", need).expectStatus().isOk();
-			return project;
-		}
 	}
 }

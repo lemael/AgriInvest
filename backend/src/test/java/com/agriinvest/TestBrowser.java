@@ -52,6 +52,10 @@ public class TestBrowser {
 		return client.put().uri(uri).contentType(MediaType.APPLICATION_JSON).body(body).exchange();
 	}
 
+	public RestTestClient.ResponseSpec delete(String uri) {
+		return client.delete().uri(uri).exchange();
+	}
+
 	/** Crée un nouveau compte avec ce rôle et le connecte. */
 	public TestBrowser signUpAs(String role) {
 		var email = UUID.randomUUID() + "@example.com";

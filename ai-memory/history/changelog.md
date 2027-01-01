@@ -21,6 +21,7 @@
 - La région d'une entreprise devient une valeur de la liste des dix régions du Cameroun
 - Correction : l'erreur d'un paramètre d'URL illisible ne répète plus la valeur reçue
 - BE-24 : profil d'investisseur, module `investor` ; demandé seulement pour investir (ADR-0013)
+- BE-25 : abonnements aux entreprises ; une entreprise ne voit que son nombre d'abonnés (ADR-0013)
 
 ## 2026-12-31
 
