@@ -22,6 +22,7 @@
 - Correction : l'erreur d'un paramètre d'URL illisible ne répète plus la valeur reçue
 - BE-24 : profil d'investisseur, module `investor` ; demandé seulement pour investir (ADR-0013)
 - BE-25 : abonnements aux entreprises ; une entreprise ne voit que son nombre d'abonnés (ADR-0013)
+- BE-28 : demandes d'investissement, module `investment` ; une seule en attente par projet, sans réservation (ADR-0014)
 
 ## 2026-12-31
 

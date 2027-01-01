@@ -366,6 +366,10 @@ Titre et description, obligatoires. Statuts : `DRAFT`, `PUBLISHED`, `WITHDRAWN`.
 
 Besoin de financement : montant recherché, montant minimum, taux d'intérêt total, durée, mode de remboursement et dépenses prévues. Règles : [ADR-0011](../decisions/ADR-0011-funding-need.md).
 
+### Demande d'investissement (`InvestmentRequest`)
+
+Table `investment_request` : investisseur, projet, montant, devise et statut `PENDING` ou `CANCELLED`. Un index unique partiel garantit une seule demande en attente par investisseur et par projet. Règles : [ADR-0014](../decisions/ADR-0014-investment-requests.md).
+
 ### Relations
 
 - Un investisseur peut s'abonner à plusieurs entreprises, et une entreprise peut avoir plusieurs abonnés.
@@ -383,7 +387,6 @@ Déduits de la description du produit, à valider avant de créer des tables :
 - Entreprise
 - Annonce vidéo
 - Résultat financier d'une entreprise
-- Demande d'investissement sur un projet
 - Investissement et son suivi : prêt remboursé par l'entreprise
 - Versement ou remboursement, déclaré par l'entreprise et confirmé par l'investisseur
 - Vérification d'une entreprise par un administrateur

@@ -19,6 +19,6 @@
 ## Conséquences
 
 - Les abonnements sont enregistrés avec l'identifiant du compte, car le profil peut ne pas exister.
-- BE-28 refuse une demande sans profil. Il doit aussi décider si la demande garde une copie du profil, qui reste modifiable.
+- Une demande sans profil est refusée, et ne garde pas de copie du profil ([ADR-0014](ADR-0014-investment-requests.md)).
 - BE-29 montre à l'entreprise le profil des seuls investisseurs qui lui ont envoyé une demande.
 - Accepter des investisseurs de l'étranger peut avoir des conséquences légales, à vérifier avec le juriste (JU-01).
