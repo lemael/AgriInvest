@@ -47,7 +47,8 @@ AgriInvest/
 │   │   ├── feed/
 │   │   ├── shared/
 │   │   │   ├── exception/               gestion des erreurs
-│   │   │   └── pagination/              format commun des listes
+│   │   │   ├── pagination/              format commun des listes
+│   │   │   └── text/                    nettoyage des textes saisis
 │   │   └── investment/
 │   ├── src/main/resources/
 │   ├── src/test/java/com/agriinvest/    mêmes modules que main

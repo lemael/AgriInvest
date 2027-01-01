@@ -54,7 +54,7 @@ Package racine : `com.agriinvest`. Un package par module. Les modules sont valid
 | `auth` | Comptes, connexion, rôles | `shared` |
 | `company` | Profil, vérification et résultats financiers de l'entreprise | `auth` |
 | `investor` | Profil d'investisseur et abonnements aux entreprises | `auth`, `company` |
-| `livestock` | Élevages, lots, mortalité, production, ventes, espèces et races | `company` |
+| `livestock` | Élevages, lots, mortalité, production, ventes, espèces et races | `auth`, `company` |
 | `agriculture` (après la première version) | Terrains, cultures, production et ventes agricoles | `company` |
 | `project` | Projets et besoins de financement (catalogue) | `company` |
 | `feed` | Annonces vidéo et fil de découverte | `company`, `project` |
@@ -81,6 +81,7 @@ Seules les classes à la racine du package sont utilisables par les autres modul
 - Aucune dépendance circulaire. Pour prévenir un module dont on ne dépend pas, publier un événement Spring.
 - Chaque table appartient à un seul module, qui est le seul à la lire et à l'écrire.
 - Référencer une entité d'un autre module par son identifiant (`companyId`), sans relation JPA.
+- Un module qui a des routes dépend aussi de `auth`, pour connaître le compte connecté.
 - Les clés étrangères entre tables de modules différents restent autorisées dans PostgreSQL.
 - `ModuleBoundariesTest` vérifie à chaque build les cycles, l'accès aux classes internes et les dépendances non autorisées. Il ne vérifie pas la propriété des tables.
 - Chaque nouveau module a un `package-info.java` qui déclare ses dépendances autorisées, selon le tableau des modules :
@@ -94,7 +95,7 @@ package com.agriinvest.project;
 
 - Le contrôleur traite le HTTP, le service porte les transactions, le domaine porte les règles métier.
 - Ne jamais renvoyer une entité JPA dans l'API : utiliser des `record`.
-- Toutes les routes commencent par `/api/v1`. Les listes sont paginées, par curseur pour le fil vidéo. Les autres renvoient `PageResponse` (`items`, `page`, `size`, `totalItems`) de `shared/pagination/`, avec 100 éléments au maximum.
+- Toutes les routes commencent par `/api/v1`. Les listes sont paginées, par curseur pour le fil vidéo. Les autres renvoient `PageResponse` (`items`, `page`, `size`, `totalItems`) de `shared/pagination/`, avec 100 éléments au maximum. Exception : les listes communes courtes, comme les espèces, sont renvoyées entières.
 - Erreurs au format Problem Details (RFC 9457), gérées dans `shared/exception/`. Règles dans [architecture](../architecture/skill.md).
 - Montants en `BigDecimal` avec leur devise, jamais en `double`. Devise de lancement : XAF, sans décimales.
 - Dates et heures enregistrées en UTC.
@@ -136,6 +137,20 @@ package com.agriinvest.project;
 Une décision est refusée (409) si le dossier a changé (`company-changed`) ou si elle est déjà prise (`decision-already-taken`). Règles : [ADR-0007](../decisions/ADR-0007-company-verification.md).
 
 `CompanyProfile`, `CompanyReview` et `CompanyDetails` contiennent des données privées : ne jamais les renvoyer à un investisseur. Utiliser `VerifiedCompany`.
+
+## API `livestock`
+
+| Route | Rôle | Effet |
+|---|---|---|
+| `GET /api/v1/animal-species` | Tout compte connecté | Espèces avec leurs races |
+| `POST /api/v1/livestock-farms` | `COMPANY` | Crée un élevage |
+| `GET /api/v1/livestock-farms?page=0&size=20` | `COMPANY` | Ses élevages, par nom |
+| `GET /api/v1/livestock-farms/{id}` | `COMPANY` | Lit un élevage |
+| `PUT /api/v1/livestock-farms/{id}` | `COMPANY` | Remplace tout l'élevage : un champ absent est effacé |
+
+- Il faut d'abord un profil d'entreprise, sinon 404 `company-not-found`.
+- L'élevage d'une autre entreprise donne 404 `livestock-farm-not-found`, comme un élevage inexistant.
+- Espèces ou races incohérentes : 422 `unknown-species`, `unknown-breed` ou `breed-species-mismatch`.
 
 ## Vidéos
 
