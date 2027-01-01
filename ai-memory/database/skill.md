@@ -20,6 +20,7 @@
 | `mortality_record` | `livestock` | Déclaration de mortalité d'un lot (`batch_id`), annulable mais jamais effacée |
 | `production_record` | `livestock` | Œufs, lait ou pesée d'un lot (`batch_id`), annulable mais jamais effacé |
 | `livestock_sale` | `livestock` | Vente d'un élevage (`farm_id`), liée à un lot seulement pour une vente d'animaux |
+| `project` | `project` | Projet d'une entreprise (`company_id`) : titre, description, statut |
 
 `flyway_schema_history` est gérée par Flyway.
 
@@ -345,6 +346,10 @@ Champs proposés, déduits des parcours de l'application :
 | Adresse | `city`, `country` | texte | |
 | Date d'inscription | `registered_at` | date et heure | |
 
+### Projet (`Project`)
+
+Titre et description, obligatoires. Statuts : `DRAFT`, `PUBLISHED`, `WITHDRAWN`. Règles : [ADR-0010](../decisions/ADR-0010-project-publication.md). Le besoin de financement sera ajouté par BE-22.
+
 ### Relations
 
 - Un investisseur peut s'abonner à plusieurs entreprises, et une entreprise peut avoir plusieurs abonnés.
@@ -360,7 +365,6 @@ Déduits de la description du produit, à valider avant de créer des tables :
 
 - Utilisateur (entreprise ou investisseur)
 - Entreprise
-- Projet
 - Annonce vidéo
 - Besoin de financement (affiché dans le catalogue), lié à un projet
 - Abonnement d'un investisseur à une entreprise

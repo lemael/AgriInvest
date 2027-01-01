@@ -25,7 +25,8 @@ Dernière mise à jour : 2027-01-01
 - Espèces, races et élevages d'une entreprise (BE-12, BE-13)
 - Lots d'animaux et mortalité (BE-14, BE-15)
 - Production et ventes (BE-16, BE-17)
+- Projets : brouillon, publication et retrait (BE-21)
 
 ## État actuel
 
-Le backend permet de créer un compte, de se connecter et de se déconnecter. Une entreprise peut créer, modifier et consulter son profil. Un administrateur l'accepte ou le refuse, et les investisseurs voient les informations publiques des entreprises vérifiées. Une entreprise gère ses élevages, ses lots, leur mortalité, leur production et ses ventes, que les investisseurs ne voient pas. `frontend/` et `infrastructure/` sont vides.
+Le backend permet de créer un compte, de se connecter et de se déconnecter. Une entreprise peut créer, modifier et consulter son profil. Un administrateur l'accepte ou le refuse, et les investisseurs voient les informations publiques des entreprises vérifiées. Une entreprise gère ses élevages, ses lots, leur mortalité, leur production et ses ventes, que les investisseurs ne voient pas. Elle peut publier un projet si elle est vérifiée, mais sans besoin de financement (BE-22) ni catalogue pour les investisseurs (BE-23). `frontend/` et `infrastructure/` sont vides.

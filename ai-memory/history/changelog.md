@@ -15,6 +15,7 @@
 - BE-16 : production d'un lot, œufs, lait et pesées (ADR-0009)
 - BE-17 : ventes d'animaux, retirées de l'effectif, et ventes de produits (ADR-0009)
 - Le code d'erreur `death-before-arrival` devient `date-before-arrival`, commun à toutes les dates d'un lot
+- BE-21 : projets d'une entreprise, module `project` ; un projet publié est figé (ADR-0010)
 
 ## 2026-12-31
 
