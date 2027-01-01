@@ -1,0 +1,57 @@
+@import 'tailwindcss';
+
+/*
+ * Couleurs de l'application. La palette de Tailwind est retirée : seules celles-ci existent.
+ * contrast.spec.ts vérifie que les textes restent lisibles.
+ */
+@theme {
+  --color-*: initial;
+
+  /* Fonds */
+  --color-ground: #f3f6f1;
+  --color-surface: #ffffff;
+
+  /* Textes et traits */
+  --color-ink: #14221a;
+  --color-ink-soft: #51605a;
+  --color-outline: #7c8a83;
+  --color-line: #d8e0da;
+
+  /* Vert des feuilles : actions et liens */
+  --color-leaf: #17693a;
+  --color-leaf-dark: #0e4a28;
+  --color-leaf-soft: #e0f0e5;
+
+  /* Jaune du maïs : mise en valeur, toujours avec un texte foncé */
+  --color-maize: #f6bd2f;
+
+  --color-danger: #b0261c;
+  --color-danger-soft: #fce9e7;
+
+  /* Polices du téléphone : rien à télécharger */
+  --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', sans-serif;
+}
+
+@layer base {
+  html {
+    color-scheme: light;
+  }
+
+  body {
+    min-height: 100dvh;
+    background-color: var(--color-ground);
+    color: var(--color-ink);
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  /* Le même repère pour toute navigation au clavier. */
+  :focus-visible {
+    outline: 3px solid var(--color-leaf);
+    outline-offset: 2px;
+  }
+}
