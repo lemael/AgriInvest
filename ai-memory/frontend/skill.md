@@ -10,7 +10,7 @@
 - Format : PWA, conçue d'abord pour le mobile
 - Code : `frontend/`
 
-Vue Router, Pinia, Playwright et la PWA ne sont pas encore installés : chaque dépendance est ajoutée avec la tâche qui l'utilise.
+Pinia, Playwright et la PWA ne sont pas encore installés : chaque dépendance est ajoutée avec la tâche qui l'utilise.
 
 ## Commandes
 
@@ -66,12 +66,32 @@ liste d'onglets avec les informations suivantes :
 - Historique des transactions
 - Remboursements et résultats
 
+## Navigation
+
+La barre du bas a trois entrées. « Découverte » s'ajoutera en premier quand les vidéos seront prêtes (D-11).
+
+| Adresse | Page | Entrée signalée |
+|---|---|---|
+| `/` | Renvoie vers `/projets` | |
+| `/projets` | `ProjectsPage` | Projets |
+| `/entreprises/:id` | `CompanyPage`, ouverte depuis un projet | Projets |
+| `/portefeuille` | `PortfolioPage` | Portefeuille |
+| `/compte` | `AccountPage` | Compte |
+| Autre adresse | `NotFoundPage` | Aucune |
+
+- Les adresses sont en français, car l'utilisateur les voit ; les noms des routes sont en anglais.
+- Toute nouvelle route donne son `meta.title` (titre de l'onglet du navigateur) et, si elle appartient à une entrée de la barre, sa `meta.section`.
+- Chaque page a un seul `<h1>`. Elle est chargée à sa première ouverture, sauf `ProjectsPage`, chargée au démarrage.
+- Après un changement de page, `App.vue` place le focus sur `<main>`, pour les lecteurs d'écran.
+- Le serveur de production devra renvoyer `index.html` pour toutes ces adresses (DO-10).
+
 ## Structure
 
 | Dossier de `frontend/src/` | Contenu |
 |---|---|
 | `components/` | Composants réutilisables |
 | `pages/` | Écrans de l'application |
+| `router/` | Adresses et pages |
 | `services/` | Appels à l'API |
 | `stores/` | État partagé |
 | `types/` | Types TypeScript, générés depuis la documentation de l'API (BE-34, FE-05) |
