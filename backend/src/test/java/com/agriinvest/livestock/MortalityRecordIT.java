@@ -129,7 +129,7 @@ class MortalityRecordIT {
 	void deathsCannotPrecedeTheArrival() {
 		var tooEarly = deaths(1);
 		tooEarly.put("occurredOn", ARRIVAL.minusDays(1).toString());
-		expectRefused(company.post(records, tooEarly), 422, "death-before-arrival");
+		expectRefused(company.post(records, tooEarly), 422, "date-before-arrival");
 
 		var onArrival = deaths(1);
 		onArrival.put("occurredOn", ARRIVAL.toString());
@@ -146,7 +146,7 @@ class MortalityRecordIT {
 		var earlierId = LivestockTestData.id(company.post(records, earlierDeath));
 
 		expectRefused(company.put(batch, batch(30)), 422, "initial-count-too-low");
-		expectRefused(company.put(batch, laterArrival), 422, "death-before-arrival");
+		expectRefused(company.put(batch, laterArrival), 422, "date-before-arrival");
 		company.put(batch, batch(31)).expectStatus().isOk();
 		expectBatch(0, "DEAD");
 

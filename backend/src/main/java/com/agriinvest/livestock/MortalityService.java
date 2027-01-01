@@ -38,7 +38,7 @@ public class MortalityService {
 	@Transactional
 	public MortalityRecordSummary declare(UUID accountId, UUID batchId, MortalityDeclaration declaration) {
 		var batch = batchService.lock(accountId, batchId);
-		AnimalBatchService.verifyDeathDate(batch.getDetails(), declaration.occurredOn());
+		AnimalBatchService.verifyDate(batch.getDetails(), declaration.occurredOn());
 		if (declaration.deathCount() > batchService.currentCount(batch)) {
 			throw new BusinessRuleException("not-enough-animals",
 					"Le nombre de morts dépasse le nombre d'animaux restants.");

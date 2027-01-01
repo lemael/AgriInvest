@@ -47,6 +47,7 @@ AgriInvest/
 │   │   ├── feed/
 │   │   ├── shared/
 │   │   │   ├── exception/               gestion des erreurs
+│   │   │   ├── number/                  nombres décimaux
 │   │   │   ├── pagination/              format commun des listes
 │   │   │   ├── text/                    nettoyage des textes saisis
 │   │   │   └── time/                    date du jour au Cameroun

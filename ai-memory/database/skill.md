@@ -18,6 +18,8 @@
 | `livestock_farm_species`, `livestock_farm_breed` | `livestock` | Espèces et races d'un élevage |
 | `animal_batch` | `livestock` | Lot d'animaux d'un élevage (`farm_id`) |
 | `mortality_record` | `livestock` | Déclaration de mortalité d'un lot (`batch_id`), annulable mais jamais effacée |
+| `production_record` | `livestock` | Œufs, lait ou pesée d'un lot (`batch_id`), annulable mais jamais effacé |
+| `livestock_sale` | `livestock` | Vente d'un élevage (`farm_id`), liée à un lot seulement pour une vente d'animaux |
 
 `flyway_schema_history` est gérée par Flyway.
 
@@ -39,7 +41,7 @@
 
 ## Entités
 
-Description métier. Sauf pour `Company`, `LivestockFarm`, `AnimalSpecies`, `AnimalBreed`, `AnimalBatch` et `MortalityRecord`, déjà créées, les noms de champs et les types sont des propositions, à valider avant la migration qui crée la table.
+Description métier. Sauf pour `Company`, `LivestockFarm`, `AnimalSpecies`, `AnimalBreed`, `AnimalBatch`, `MortalityRecord`, `ProductionRecord` et `LivestockSale`, déjà créées, les noms de champs et les types sont des propositions, à valider avant la migration qui crée la table.
 
 ### Entreprise (`Company`)
 
@@ -198,6 +200,8 @@ Concerne principalement les élevages reproducteurs.
 | Pisciculture | Quantité de poissons, poids moyen, mortalité, récolte |
 | Caprins et ovins | Naissances, poids, croissance, animaux commercialisables |
 
+Première version de `ProductionRecord` : œufs, lait et pesées. Règles : [ADR-0009](../decisions/ADR-0009-production-and-sales.md).
+
 ##### 7. Mortalité et pertes
 
 | Information | Exemple |
@@ -246,6 +250,8 @@ Règles de `MortalityRecord` :
 | Chiffre d'affaires | 2 000 000 FCFA |
 | Coût de production | À calculer |
 | Marge estimée | À calculer |
+
+Première version de `LivestockSale` : animaux, œufs et lait. Obligatoires : produit, date, quantité et prix unitaire. Le nom du client est facultatif et privé. Règles : [ADR-0009](../decisions/ADR-0009-production-and-sales.md).
 
 ##### Indicateurs de performance
 
