@@ -10,13 +10,17 @@ import java.util.stream.Collectors;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpRequest;
 import org.springframework.http.MediaType;
+import org.springframework.http.client.BufferingClientHttpRequestFactory;
 import org.springframework.http.client.ClientHttpRequestExecution;
 import org.springframework.http.client.ClientHttpResponse;
 import org.springframework.http.client.InterceptingClientHttpRequestFactory;
 import org.springframework.http.client.JdkClientHttpRequestFactory;
 import org.springframework.test.web.servlet.client.RestTestClient;
 
-/** Client HTTP de test qui conserve les cookies et renvoie le jeton CSRF, comme le frontend. */
+/**
+ * Client HTTP de test qui conserve les cookies et renvoie le jeton CSRF, comme le frontend.
+ * Chaque échange est comparé à la documentation de l'API.
+ */
 public class TestBrowser {
 
 	public static final String SESSION_COOKIE = "JSESSIONID";
@@ -25,13 +29,15 @@ public class TestBrowser {
 	static final String ADMIN_EMAIL = "admin@example.com";
 	static final String PASSWORD = "un-mot-de-passe-solide";
 
+	private static final ApiContract CONTRACT = ApiContract.load();
+
 	private final Map<String, String> cookies = new ConcurrentHashMap<>();
 	private final Map<String, String> setCookieHeaders = new ConcurrentHashMap<>();
 	private final RestTestClient client;
 
 	public TestBrowser(int port) {
-		var requestFactory = new InterceptingClientHttpRequestFactory(new JdkClientHttpRequestFactory(),
-				List.of(this::exchangeCookies));
+		var requestFactory = new InterceptingClientHttpRequestFactory(
+				new BufferingClientHttpRequestFactory(new JdkClientHttpRequestFactory()), List.of(this::exchangeCookies));
 		client = RestTestClient.bindToServer(requestFactory).baseUrl("http://localhost:" + port).build();
 		get("/actuator/health").expectStatus().isOk();
 	}
@@ -104,6 +110,8 @@ public class TestBrowser {
 		}
 		var response = execution.execute(request, body);
 		response.getHeaders().getOrEmpty(HttpHeaders.SET_COOKIE).forEach(this::store);
+		CONTRACT.verify(request.getMethod().name(), request.getURI().getPath(), body,
+				response.getStatusCode().value(), response.getBody().readAllBytes());
 		return response;
 	}
 

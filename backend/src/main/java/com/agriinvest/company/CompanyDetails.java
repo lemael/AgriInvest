@@ -17,6 +17,7 @@ import jakarta.validation.constraints.Pattern;
 import jakarta.validation.constraints.Positive;
 import jakarta.validation.constraints.PositiveOrZero;
 import jakarta.validation.constraints.Size;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Informations saisies par l'entreprise, y compris ses données privées : ne jamais renvoyer ce type
@@ -37,16 +38,16 @@ public record CompanyDetails(
 		Sector sector,
 
 		@Size(max = 200, message = "Le sous-secteur est trop long.")
-		String subSector,
+		@Nullable String subSector,
 
 		@PastOrPresent(message = "La date de création ne peut pas être dans le futur.")
-		LocalDate foundedOn,
+		@Nullable LocalDate foundedOn,
 
 		@Size(max = 100, message = "Le numéro d'enregistrement est trop long.")
-		String registrationNumber,
+		@Nullable String registrationNumber,
 
 		@Size(max = 100, message = "Le numéro fiscal est trop long.")
-		String taxNumber,
+		@Nullable String taxNumber,
 
 		@NotBlank(message = "La ville est obligatoire.")
 		@Size(max = 100, message = "La ville est trop longue.")
@@ -58,25 +59,25 @@ public record CompanyDetails(
 
 		@Pattern(regexp = "\\+[1-9][0-9]{7,14}",
 				message = "Le téléphone doit être au format international, sans espace : +237690000000.")
-		String phone,
+		@Nullable String phone,
 
 		@Email(message = "L'adresse e-mail est invalide.")
 		@Size(max = 254, message = "L'adresse e-mail est trop longue.")
-		String email,
+		@Nullable String email,
 
 		@Pattern(regexp = "https?://[^\\s/]\\S*", message = "Le site web doit commencer par https:// ou http://.")
 		@Size(max = 500, message = "L'adresse du site web est trop longue.")
-		String website,
+		@Nullable String website,
 
 		@Size(max = 200, message = "Le nom du responsable est trop long.")
-		String managerName,
+		@Nullable String managerName,
 
 		@PositiveOrZero(message = "Le nombre d'employés ne peut pas être négatif.")
-		Integer employeeCount,
+		@Nullable Integer employeeCount,
 
 		@Positive(message = "La superficie doit être supérieure à zéro.")
 		@Digits(integer = 10, fraction = 2, message = "La superficie accepte deux décimales au maximum.")
-		BigDecimal totalAreaHa) {
+		@Nullable BigDecimal totalAreaHa) {
 
 	public CompanyDetails {
 		name = Texts.clean(name);
