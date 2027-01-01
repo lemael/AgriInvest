@@ -258,6 +258,25 @@ Routes sous `/api/v1/companies/me/projects/{projectId}/investment-requests` :
 
 Règles : [ADR-0015](../decisions/ADR-0015-request-decision.md).
 
+### Versements
+
+Pour l'entreprise, le début des routes est `/api/v1/companies/me/projects/{projectId}/investment-requests/{requestId}`. Pour l'investisseur, c'est `/api/v1/investment-requests/{requestId}`.
+
+| Route | Rôle | Effet |
+|---|---|---|
+| `POST …/disbursements` | `COMPANY` | Déclare une somme reçue. Corps : `amount`, `receivedOn` |
+| `POST …/disbursements/{id}/cancel` | `COMPANY` | Annule un versement pas encore confirmé |
+| `POST …/mark-unpaid` | `COMPANY` | Abandonne une demande jamais versée et rend son montant au projet |
+| `POST …/disbursements/{id}/confirm` | `INVESTOR` | Confirme |
+| `POST …/disbursements/{id}/dispute` | `INVESTOR` | Conteste. Corps : `reason` |
+| `GET …/disbursements?page=0&size=20` | Les deux | Historique, même annulé, le plus récent d'abord |
+
+- Versement refusé : 422 `amount-above-accepted` ou `date-before-acceptance`, 409 `investment-request-not-accepted`.
+- Versement déjà confirmé ou annulé : 409 `disbursement-closed`. Abandon impossible : 409 `disbursement-exists`.
+- Les listes de demandes donnent les totaux dans `disbursements` : `confirmed` et `unconfirmed`.
+
+Règles : [ADR-0016](../decisions/ADR-0016-disbursements.md).
+
 ## Vidéos
 
 - Fichiers dans un stockage objet ; PostgreSQL ne contient que leurs métadonnées.

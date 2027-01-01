@@ -41,6 +41,8 @@ public class InvestmentRequest {
 
 	private String rejectionReason;
 
+	private Instant unpaidAt;
+
 	@Version
 	private long version;
 
@@ -90,6 +92,18 @@ public class InvestmentRequest {
 		decidedAt = Instant.now();
 	}
 
+	public void markUnpaid() {
+		requireAccepted();
+		status = InvestmentRequestStatus.UNPAID;
+		unpaidAt = Instant.now();
+	}
+
+	public void requireAccepted() {
+		if (status != InvestmentRequestStatus.ACCEPTED) {
+			throw new ConflictException("investment-request-not-accepted", "Cette demande n'est pas acceptée.");
+		}
+	}
+
 	private void requirePending() {
 		if (status != InvestmentRequestStatus.PENDING) {
 			throw new ConflictException("investment-request-not-pending", "Cette demande n'est plus en attente.");
@@ -130,6 +144,10 @@ public class InvestmentRequest {
 
 	public String getRejectionReason() {
 		return rejectionReason;
+	}
+
+	public Instant getUnpaidAt() {
+		return unpaidAt;
 	}
 
 	public Instant getCreatedAt() {

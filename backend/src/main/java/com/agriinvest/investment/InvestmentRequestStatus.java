@@ -8,5 +8,7 @@ public enum InvestmentRequestStatus {
 	/** Acceptée par l'entreprise, pour son montant entier. */
 	ACCEPTED,
 	/** Refusée par l'entreprise, avec un motif. */
-	REJECTED
+	REJECTED,
+	/** Acceptée, mais jamais versée : son montant est revenu au projet. */
+	UNPAID
 }

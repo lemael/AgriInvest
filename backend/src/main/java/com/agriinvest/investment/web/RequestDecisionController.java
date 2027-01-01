@@ -51,4 +51,10 @@ class RequestDecisionController {
 			@PathVariable UUID id, @Valid @RequestBody RejectionRequest rejection) {
 		return decisions.reject(account.id(), projectId, id, rejection.reason());
 	}
+
+	@PostMapping("/{id}/mark-unpaid")
+	ReceivedRequest markUnpaid(@AuthenticationPrincipal AccountSummary account, @PathVariable UUID projectId,
+			@PathVariable UUID id) {
+		return decisions.markUnpaid(account.id(), projectId, id);
+	}
 }

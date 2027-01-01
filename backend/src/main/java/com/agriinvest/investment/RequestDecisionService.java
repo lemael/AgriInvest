@@ -12,6 +12,7 @@ import com.agriinvest.investment.persistence.InvestmentRequestRepository;
 import com.agriinvest.investor.InvestorIdentity;
 import com.agriinvest.investor.InvestorService;
 import com.agriinvest.project.ProjectService;
+import com.agriinvest.shared.exception.ConflictException;
 import com.agriinvest.shared.exception.ResourceNotFoundException;
 import com.agriinvest.shared.pagination.PageResponse;
 import org.springframework.data.domain.PageRequest;
@@ -33,11 +34,14 @@ public class RequestDecisionService {
 	private final InvestmentRequestRepository requests;
 	private final InvestorService investors;
 	private final ProjectService projects;
+	private final DisbursementService disbursements;
 
-	RequestDecisionService(InvestmentRequestRepository requests, InvestorService investors, ProjectService projects) {
+	RequestDecisionService(InvestmentRequestRepository requests, InvestorService investors, ProjectService projects,
+			DisbursementService disbursements) {
 		this.requests = requests;
 		this.investors = investors;
 		this.projects = projects;
+		this.disbursements = disbursements;
 	}
 
 	/**
@@ -52,7 +56,9 @@ public class RequestDecisionService {
 		var found = requests.findByProjectIdAndStatusIn(projectId, statuses, PageRequest.of(page, size, LATEST_FIRST));
 		var investorsById = investors.findIdentities(found.map(InvestmentRequest::getInvestorId).toSet()).stream()
 				.collect(Collectors.toMap(InvestorIdentity::id, Function.identity()));
-		return PageResponse.of(found, request -> received(request, investorsById.get(request.getInvestorId())));
+		var totals = disbursements.totals(found.map(InvestmentRequest::getId).toList());
+		return PageResponse.of(found, request -> received(request, investorsById.get(request.getInvestorId()),
+				totals.getOrDefault(request.getId(), DisbursementTotals.NONE)));
 	}
 
 	/** Accepte le montant entier. */
@@ -74,18 +80,35 @@ public class RequestDecisionService {
 		return received(request);
 	}
 
+	/** L'argent n'est jamais arrivé : le montant redevient disponible pour d'autres investisseurs. */
+	@Transactional
+	public ReceivedRequest markUnpaid(UUID accountId, UUID projectId, UUID requestId) {
+		projects.lock(accountId, projectId);
+		var request = load(projectId, requestId);
+		request.markUnpaid();
+		if (disbursements.totals(requestId).total().signum() > 0) {
+			throw new ConflictException("disbursement-exists",
+					"Un versement est déclaré pour cette demande. Annulez-le d'abord s'il est faux.");
+		}
+		projects.release(accountId, projectId, request.getAmount());
+		return received(request);
+	}
+
 	private InvestmentRequest load(UUID projectId, UUID requestId) {
 		return requests.findByIdAndProjectId(requestId, projectId).orElseThrow(
 				() -> new ResourceNotFoundException("investment-request-not-found", "Cette demande n'existe pas."));
 	}
 
 	private ReceivedRequest received(InvestmentRequest request) {
-		return received(request, investors.findIdentities(List.of(request.getInvestorId())).getFirst());
+		return received(request, investors.findIdentities(List.of(request.getInvestorId())).getFirst(),
+				disbursements.totals(request.getId()));
 	}
 
-	private static ReceivedRequest received(InvestmentRequest request, InvestorIdentity investor) {
+	private static ReceivedRequest received(InvestmentRequest request, InvestorIdentity investor,
+			DisbursementTotals totals) {
 		return new ReceivedRequest(request.getId(), request.getAmount(), request.getCurrency(), request.getStatus(),
 				request.getCreatedAt(), request.getDecidedAt(), request.getRejectionReason(),
+				request.getUnpaidAt(), totals,
 				RequestingInvestor.of(investor, request.getStatus()));
 	}
 }

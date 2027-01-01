@@ -101,6 +101,12 @@ public class ProjectService {
 		project.fund(amount);
 	}
 
+	/** Rend un montant accepté au reste à financer. Le projet doit déjà être bloqué avec {@link #lock}. */
+	@Transactional(propagation = Propagation.MANDATORY)
+	public void release(UUID accountId, UUID projectId, BigDecimal amount) {
+		load(accountId, projectId).release(amount);
+	}
+
 	private Project load(UUID accountId, UUID projectId) {
 		return projects.findByIdAndCompanyId(projectId, companies.findByAccount(accountId).id())
 				.orElseThrow(ProjectService::projectNotFound);

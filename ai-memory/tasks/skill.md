@@ -93,7 +93,7 @@
 
 - [x] BE-28 Demander à investir dans un projet ; profil d'investisseur obligatoire (ADR-0013)
 - [x] BE-29 Accepter ou refuser une demande, et reste à financer d'un projet (ADR-0014)
-- [ ] BE-30 Suivi des investissements et historique des versements déclarés par l'entreprise et confirmés par l'investisseur ; cas d'un versement jamais reçu (ADR-0015)
+- [x] BE-30 Suivi des investissements et historique des versements déclarés par l'entreprise et confirmés par l'investisseur ; cas d'un versement jamais reçu (ADR-0016)
 - [ ] BE-31 Remboursements déclarés par l'entreprise et confirmés par l'investisseur, et résultats
 - [ ] BE-32 Portefeuille : entreprises suivies, investissements et résultats
 
