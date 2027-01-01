@@ -37,7 +37,7 @@ Depuis `backend/`, avec Docker démarré :
 - Port 8081, car 8080 est souvent déjà occupé sur la machine de développement.
 - Le profil `dev` lit `backend/.env`. Sans ce profil, la connexion vient des variables `SPRING_DATASOURCE_URL`, `SPRING_DATASOURCE_USERNAME` et `SPRING_DATASOURCE_PASSWORD`.
 - Un test d'intégration porte l'annotation `@IntegrationTest` : application complète et PostgreSQL jetable, partagés entre les classes de test. Un test ne doit donc pas dépendre des données laissées par un autre.
-- `TestBrowser` envoie des requêtes HTTP en gérant les cookies et le jeton CSRF comme un navigateur. `signUpAs("COMPANY")` crée un compte et le connecte.
+- `TestBrowser` envoie des requêtes HTTP en gérant les cookies et le jeton CSRF comme un navigateur. `signUpAs("COMPANY")` crée un compte et le connecte. `loginAsAdmin()` connecte l'administrateur des tests.
 - Dans `PostgresTestConfiguration`, garder la même version de PostgreSQL que `docker-compose.yml`.
 
 ## Intégration continue
@@ -94,7 +94,7 @@ package com.agriinvest.project;
 
 - Le contrôleur traite le HTTP, le service porte les transactions, le domaine porte les règles métier.
 - Ne jamais renvoyer une entité JPA dans l'API : utiliser des `record`.
-- Toutes les routes commencent par `/api/v1`. Les listes sont paginées, par curseur pour le fil vidéo.
+- Toutes les routes commencent par `/api/v1`. Les listes sont paginées, par curseur pour le fil vidéo. Les autres renvoient `PageResponse` (`items`, `page`, `size`, `totalItems`) de `shared/pagination/`, avec 100 éléments au maximum.
 - Erreurs au format Problem Details (RFC 9457), gérées dans `shared/exception/`. Règles dans [architecture](../architecture/skill.md).
 - Montants en `BigDecimal` avec leur devise, jamais en `double`. Devise de lancement : XAF, sans décimales.
 - Dates et heures enregistrées en UTC.
@@ -103,6 +103,7 @@ package com.agriinvest.project;
 ## Sécurité
 
 - Inscription : `POST /api/v1/auth/register`, avec e-mail, mot de passe et rôle `COMPANY` ou `INVESTOR`. Un compte `ADMIN` ne peut pas être créé ainsi.
+- Premier administrateur : créé au démarrage à partir de `ADMIN_EMAIL` et `ADMIN_PASSWORD` (`backend/.env` en local). Vides, aucun compte n'est créé. Un compte existant n'est jamais modifié.
 - Mot de passe : 12 caractères au minimum, 72 octets au maximum (limite de bcrypt). Seul le hash est enregistré.
 - E-mail enregistré en minuscules, unique dans la base.
 - Aucun mot de passe ni e-mail dans les journaux. Une requête contenant un secret redéfinit `toString()`.
@@ -121,15 +122,20 @@ package com.agriinvest.project;
 
 ## API `company`
 
-Réservée au rôle `COMPANY`, qui n'accède qu'à son propre profil.
+| Route | Rôle | Effet |
+|---|---|---|
+| `POST /api/v1/companies` | `COMPANY` | Crée le profil. 409 `company-already-exists` si le compte en a déjà un |
+| `GET /api/v1/companies/me` | `COMPANY` | Lit son profil. 404 `company-not-found` s'il n'existe pas |
+| `PUT /api/v1/companies/me` | `COMPANY` | Remplace tout le profil : un champ absent est effacé |
+| `GET /api/v1/companies/{id}` | `INVESTOR` | Informations publiques d'une entreprise vérifiée. 404 `company-not-found` sinon |
+| `GET /api/v1/admin/companies?status=PENDING&page=0&size=20` | `ADMIN` | Dossiers par statut, les plus anciens d'abord |
+| `GET /api/v1/admin/companies/{id}` | `ADMIN` | Dossier complet, avec sa `version` |
+| `POST /api/v1/admin/companies/{id}/approve` | `ADMIN` | Accepte. Corps : `version` |
+| `POST /api/v1/admin/companies/{id}/reject` | `ADMIN` | Refuse ou retire. Corps : `version`, `reason` |
 
-| Route | Effet |
-|---|---|
-| `POST /api/v1/companies` | Crée le profil. 409 `company-already-exists` si le compte en a déjà un |
-| `GET /api/v1/companies/me` | Lit son profil. 404 `company-not-found` s'il n'existe pas |
-| `PUT /api/v1/companies/me` | Remplace tout le profil : un champ absent est effacé |
+Une décision est refusée (409) si le dossier a changé (`company-changed`) ou si elle est déjà prise (`decision-already-taken`). Règles : [ADR-0007](../decisions/ADR-0007-company-verification.md).
 
-`CompanyProfile` et `CompanyDetails` contiennent des données privées : ne jamais les renvoyer à un investisseur.
+`CompanyProfile`, `CompanyReview` et `CompanyDetails` contiennent des données privées : ne jamais les renvoyer à un investisseur. Utiliser `VerifiedCompany`.
 
 ## Vidéos
 

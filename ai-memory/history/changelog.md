@@ -5,6 +5,8 @@
 - D-13 : un compte par entreprise et informations du profil visibles par les investisseurs (ADR-0006) ; la visibilité des résultats financiers et des indicateurs devient D-14
 - BE-08 : contrôle d'accès par rôle avec `@PreAuthorize`
 - BE-09 : profil d'entreprise, module `company` et table `company`
+- BE-33 : vérification des entreprises, premier compte administrateur et profil visible par les investisseurs (ADR-0007)
+- BE-35 : pagination commune `PageResponse`, avec la liste des dossiers à vérifier
 
 ## 2026-12-31
 

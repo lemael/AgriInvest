@@ -10,6 +10,7 @@ import org.springframework.boot.test.system.OutputCaptureExtension;
 import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
 import org.springframework.boot.webmvc.test.autoconfigure.WebMvcTest;
 import org.springframework.context.annotation.Import;
+import org.springframework.dao.OptimisticLockingFailureException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.test.web.servlet.assertj.MockMvcTester;
@@ -47,6 +48,12 @@ class GlobalExceptionHandlerTest {
 	@Test
 	void moduleExceptionInheritsTheStatusOfItsCommonException() {
 		assertProblem(get("/conflict"), HttpStatus.CONFLICT, "project-already-funded", "Ce projet est déjà financé.");
+	}
+
+	@Test
+	void simultaneousModificationReturns409() {
+		assertProblem(get("/stale"), HttpStatus.CONFLICT, "concurrent-modification",
+				"Ces informations viennent d'être modifiées. Rechargez la page puis réessayez.");
 	}
 
 	@Test
@@ -124,6 +131,11 @@ class GlobalExceptionHandlerTest {
 		@GetMapping("/conflict")
 		void conflict() {
 			throw new ProjectAlreadyFundedException();
+		}
+
+		@GetMapping("/stale")
+		void stale() {
+			throw new OptimisticLockingFailureException("version 3");
 		}
 
 		@GetMapping("/unexpected")

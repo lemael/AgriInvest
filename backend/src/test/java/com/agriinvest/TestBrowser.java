@@ -22,6 +22,9 @@ public class TestBrowser {
 	public static final String SESSION_COOKIE = "JSESSIONID";
 	public static final String CSRF_COOKIE = "XSRF-TOKEN";
 
+	static final String ADMIN_EMAIL = "admin@example.com";
+	static final String PASSWORD = "un-mot-de-passe-solide";
+
 	private final Map<String, String> cookies = new ConcurrentHashMap<>();
 	private final Map<String, String> setCookieHeaders = new ConcurrentHashMap<>();
 	private final RestTestClient client;
@@ -52,10 +55,18 @@ public class TestBrowser {
 	/** Crée un nouveau compte avec ce rôle et le connecte. */
 	public TestBrowser signUpAs(String role) {
 		var email = UUID.randomUUID() + "@example.com";
-		var password = "un-mot-de-passe-solide";
-		post("/api/v1/auth/register", Map.of("email", email, "password", password, "role", role))
+		post("/api/v1/auth/register", Map.of("email", email, "password", PASSWORD, "role", role))
 				.expectStatus().isCreated();
-		post("/api/v1/auth/login", Map.of("email", email, "password", password)).expectStatus().isOk();
+		return login(email);
+	}
+
+	/** Connecte l'administrateur créé au démarrage de l'application. */
+	public TestBrowser loginAsAdmin() {
+		return login(ADMIN_EMAIL);
+	}
+
+	private TestBrowser login(String email) {
+		post("/api/v1/auth/login", Map.of("email", email, "password", PASSWORD)).expectStatus().isOk();
 		return this;
 	}
 

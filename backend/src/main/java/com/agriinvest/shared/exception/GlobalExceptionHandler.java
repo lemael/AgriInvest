@@ -4,6 +4,7 @@ import java.util.Locale;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.dao.OptimisticLockingFailureException;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.HttpStatusCode;
@@ -44,6 +45,13 @@ class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
 	@ExceptionHandler
 	ProblemDetail handle(BusinessRuleException exception) {
 		return problem(HttpStatus.UNPROCESSABLE_CONTENT, exception);
+	}
+
+	/** Deux modifications simultanées : la seconde est refusée au lieu d'écraser la première. */
+	@ExceptionHandler
+	ProblemDetail handle(OptimisticLockingFailureException exception) {
+		return problem(HttpStatus.CONFLICT, "concurrent-modification",
+				"Ces informations viennent d'être modifiées. Rechargez la page puis réessayez.");
 	}
 
 	@ExceptionHandler

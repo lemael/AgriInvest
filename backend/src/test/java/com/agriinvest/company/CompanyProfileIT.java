@@ -193,7 +193,9 @@ class CompanyProfileIT {
 		var body = response.expectBody()
 				.jsonPath("$.id").isNotEmpty()
 				.jsonPath("$.country").isEqualTo("CM")
-				.jsonPath("$.length()").isEqualTo(completeProfile().size() + 2);
+				.jsonPath("$.verificationStatus").isEqualTo("PENDING")
+				.jsonPath("$.rejectionReason").isEmpty()
+				.jsonPath("$.length()").isEqualTo(completeProfile().size() + 4);
 		completeProfile().forEach((field, value) -> body.jsonPath("$." + field).isEqualTo(value));
 	}
 
