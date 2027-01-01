@@ -85,7 +85,7 @@
 ### `investor` et `feed`
 
 - [x] BE-24 Profil d'investisseur
-- [ ] BE-25 S'abonner à une entreprise et se désabonner ; abonnés anonymes (ADR-0013)
+- [x] BE-25 S'abonner à une entreprise et se désabonner ; abonnés anonymes (ADR-0013)
 - [ ] BE-26 Envoi et traitement des vidéos, 60 secondes maximum **(D-11)**
 - [ ] BE-27 Fil de découverte, paginé par curseur
 

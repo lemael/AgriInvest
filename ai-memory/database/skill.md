@@ -356,6 +356,10 @@ Personne ou organisation qui découvre des entreprises et demande à investir da
 
 Tous ces champs sont obligatoires, sauf le prénom d'une organisation. L'e-mail et la date d'inscription sont ceux du compte. Règles : [ADR-0013](../decisions/ADR-0013-investor-privacy.md).
 
+### Abonnement (`CompanySubscription`)
+
+Table `company_subscription` : `account_id`, `company_id` et `created_at`, avec un seul abonnement par compte et par entreprise. Lié au compte, car le profil d'investisseur peut ne pas exister. Ne jamais montrer `account_id` à l'entreprise.
+
 ### Projet (`Project`)
 
 Titre et description, obligatoires. Statuts : `DRAFT`, `PUBLISHED`, `WITHDRAWN`. Règles : [ADR-0010](../decisions/ADR-0010-project-publication.md).
@@ -378,7 +382,6 @@ Déduits de la description du produit, à valider avant de créer des tables :
 - Utilisateur (entreprise ou investisseur)
 - Entreprise
 - Annonce vidéo
-- Abonnement d'un investisseur à une entreprise
 - Résultat financier d'une entreprise
 - Demande d'investissement sur un projet
 - Investissement et son suivi : prêt remboursé par l'entreprise
