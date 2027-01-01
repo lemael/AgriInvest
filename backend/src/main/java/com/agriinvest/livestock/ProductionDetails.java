@@ -14,6 +14,7 @@ import jakarta.validation.constraints.PastOrPresent;
 import jakarta.validation.constraints.Positive;
 import jakarta.validation.constraints.PositiveOrZero;
 import jakarta.validation.constraints.Size;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Production d'un lot. Œufs et lait : {@code quantity}, dont {@code lostQuantity} perdus ou cassés.
@@ -31,21 +32,21 @@ public record ProductionDetails(
 
 		@Positive(message = "La quantité doit être supérieure à zéro.")
 		@Digits(integer = 10, fraction = 2, message = "La quantité accepte deux décimales au maximum.")
-		BigDecimal quantity,
+		@Nullable BigDecimal quantity,
 
 		@PositiveOrZero(message = "La quantité perdue ne peut pas être négative.")
 		@Digits(integer = 10, fraction = 2, message = "La quantité perdue accepte deux décimales au maximum.")
-		BigDecimal lostQuantity,
+		@Nullable BigDecimal lostQuantity,
 
 		@Positive(message = "Le poids moyen doit être supérieur à zéro.")
 		@Digits(integer = 6, fraction = 3, message = "Le poids moyen accepte trois décimales au maximum.")
-		BigDecimal averageWeightKg,
+		@Nullable BigDecimal averageWeightKg,
 
 		@PositiveOrZero(message = "Le nombre d'animaux prêts ne peut pas être négatif.")
-		Integer readyCount,
+		@Nullable Integer readyCount,
 
 		@Size(max = 200, message = "La qualité est trop longue.")
-		String quality) {
+		@Nullable String quality) {
 
 	public ProductionDetails {
 		quantity = Decimals.normalize(quantity);

@@ -9,6 +9,7 @@ import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Pattern;
 import jakarta.validation.constraints.Size;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Données personnelles saisies par l'investisseur. {@code name} est le nom de famille d'un particulier ou
@@ -25,7 +26,7 @@ public record InvestorDetails(
 		String name,
 
 		@Size(max = 200, message = "Le prénom est trop long.")
-		String firstName,
+		@Nullable String firstName,
 
 		@NotBlank(message = "Le téléphone est obligatoire.")
 		@Pattern(regexp = "\\+[1-9][0-9]{7,14}",

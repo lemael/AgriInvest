@@ -12,6 +12,7 @@ import jakarta.validation.constraints.PastOrPresent;
 import jakarta.validation.constraints.Positive;
 import jakarta.validation.constraints.PositiveOrZero;
 import jakarta.validation.constraints.Size;
+import org.jspecify.annotations.Nullable;
 
 /** Informations d'un élevage saisies par l'entreprise. */
 public record LivestockFarmDetails(
@@ -24,25 +25,25 @@ public record LivestockFarmDetails(
 		Set<@NotBlank(message = "L'espèce est invalide.") String> speciesCodes,
 
 		@Size(max = 100, message = "Trop de races.")
-		Set<@NotBlank(message = "La race est invalide.") String> breedCodes,
+		@Nullable Set<@NotBlank(message = "La race est invalide.") String> breedCodes,
 
-		FarmingMode farmingMode,
+		@Nullable FarmingMode farmingMode,
 
 		@PositiveOrZero(message = "Le nombre de bâtiments ne peut pas être négatif.")
-		Integer buildingCount,
+		@Nullable Integer buildingCount,
 
 		@Positive(message = "La superficie doit être supérieure à zéro.")
 		@Digits(integer = 10, fraction = 2, message = "La superficie accepte deux décimales au maximum.")
-		BigDecimal areaHa,
+		@Nullable BigDecimal areaHa,
 
 		@Positive(message = "La capacité doit être supérieure à zéro.")
-		Integer animalCapacity,
+		@Nullable Integer animalCapacity,
 
 		@Size(max = 200, message = "Le nom du responsable est trop long.")
-		String managerName,
+		@Nullable String managerName,
 
 		@PastOrPresent(message = "La date de démarrage ne peut pas être dans le futur.")
-		LocalDate startedOn) {
+		@Nullable LocalDate startedOn) {
 
 	public LivestockFarmDetails {
 		name = Texts.clean(name);

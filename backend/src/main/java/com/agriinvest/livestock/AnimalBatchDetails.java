@@ -14,6 +14,7 @@ import jakarta.validation.constraints.PastOrPresent;
 import jakarta.validation.constraints.Positive;
 import jakarta.validation.constraints.PositiveOrZero;
 import jakarta.validation.constraints.Size;
+import org.jspecify.annotations.Nullable;
 
 /** Informations d'un lot saisies par l'entreprise. L'effectif actuel est calculé, jamais saisi. */
 @Embeddable
@@ -25,13 +26,13 @@ public record AnimalBatchDetails(
 		@NotBlank(message = "L'espèce est obligatoire.")
 		String speciesCode,
 
-		String breedCode,
+		@Nullable String breedCode,
 
 		@Size(max = 200, message = "La catégorie est trop longue.")
-		String category,
+		@Nullable String category,
 
 		@Enumerated(EnumType.STRING)
-		AnimalSex sex,
+		@Nullable AnimalSex sex,
 
 		@NotNull(message = "L'étape est obligatoire.")
 		@Enumerated(EnumType.STRING)
@@ -46,18 +47,18 @@ public record AnimalBatchDetails(
 		LocalDate arrivedOn,
 
 		@PositiveOrZero(message = "L'âge à l'arrivée ne peut pas être négatif.")
-		Integer ageAtArrivalDays,
+		@Nullable Integer ageAtArrivalDays,
 
 		@Positive(message = "Le poids moyen doit être supérieur à zéro.")
 		@Digits(integer = 6, fraction = 3, message = "Le poids moyen accepte trois décimales au maximum.")
-		BigDecimal averageWeightKg,
+		@Nullable BigDecimal averageWeightKg,
 
 		@Size(max = 200, message = "L'origine est trop longue.")
-		String origin,
+		@Nullable String origin,
 
 		@PositiveOrZero(message = "Le prix d'achat ne peut pas être négatif.")
 		@Digits(integer = 15, fraction = 0, message = "Le prix d'achat ne peut pas avoir de décimales.")
-		BigDecimal unitPurchasePrice) {
+		@Nullable BigDecimal unitPurchasePrice) {
 
 	public AnimalBatchDetails {
 		name = Texts.clean(name);

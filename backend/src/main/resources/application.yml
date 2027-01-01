@@ -29,6 +29,22 @@ server:
         secure: true
         same-site: lax
 
+# Documentation de l'API : masquée par défaut, donc en production. Activée par application-dev.yml.
+springdoc:
+  api-docs:
+    enabled: false
+  swagger-ui:
+    enabled: false
+  default-produces-media-type: application/json
+  default-flat-param-object: true
+  # Les champs @Nullable peuvent être vides.
+  model-converters:
+    java-nullable-property-customizer:
+      enabled: true
+  # Ordre fixe : deux versions de backend/openapi.json restent faciles à comparer.
+  writer-with-order-by-keys: true
+  writer-with-default-pretty-printer: true
+
 agriinvest:
   # Premier compte administrateur, créé au démarrage s'il n'existe pas. Vide : aucun compte n'est créé.
   administrator:

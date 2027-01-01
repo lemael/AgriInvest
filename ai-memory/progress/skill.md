@@ -39,6 +39,7 @@ Dernière mise à jour : 2027-01-01
 - Tests du frontend lancés par GitHub Actions (DO-07)
 - Styles et composants communs du frontend (FE-03)
 - Navigation entre les écrans, encore sans données (FE-04)
+- Documentation de l'API, comparée aux échanges réels par les tests (BE-34)
 
 ## État actuel
 

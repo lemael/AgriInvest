@@ -48,7 +48,7 @@ class RequestDecisionController {
 
 	@PostMapping("/{id}/reject")
 	ReceivedRequest reject(@AuthenticationPrincipal AccountSummary account, @PathVariable UUID projectId,
-			@PathVariable UUID id, @Valid @RequestBody RejectionRequest rejection) {
+			@PathVariable UUID id, @Valid @RequestBody InvestmentRejectionRequest rejection) {
 		return decisions.reject(account.id(), projectId, id, rejection.reason());
 	}
 

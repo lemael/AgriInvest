@@ -14,6 +14,7 @@ import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.PastOrPresent;
 import jakarta.validation.constraints.Positive;
 import jakarta.validation.constraints.Size;
+import org.jspecify.annotations.Nullable;
 
 /** Vente saisie par l'entreprise. {@code batchId} est réservé à la vente d'animaux. */
 @Embeddable
@@ -22,7 +23,7 @@ public record SaleDetails(
 		@Enumerated(EnumType.STRING)
 		SaleProduct product,
 
-		UUID batchId,
+		@Nullable UUID batchId,
 
 		@NotNull(message = "La date de vente est obligatoire.")
 		@PastOrPresent(message = "La date de vente ne peut pas être dans le futur.")
@@ -39,7 +40,7 @@ public record SaleDetails(
 		BigDecimal unitPrice,
 
 		@Size(max = 200, message = "Le nom du client est trop long.")
-		String customer) {
+		@Nullable String customer) {
 
 	public SaleDetails {
 		quantity = Decimals.normalize(quantity);

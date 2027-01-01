@@ -13,3 +13,13 @@ server:
     session:
       cookie:
         secure: false
+
+# Documentation de l'API : http://localhost:8081/swagger-ui.html
+springdoc:
+  api-docs:
+    enabled: true
+  swagger-ui:
+    enabled: true
+    # Renvoie le jeton CSRF, pour pouvoir essayer les routes qui modifient des données.
+    csrf:
+      enabled: true

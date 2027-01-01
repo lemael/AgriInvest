@@ -22,7 +22,7 @@ Choix techniques : [ADR-0004](../decisions/ADR-0004-technical-choices.md).
 | Limites entre modules | Spring Modulith | Validé |
 | Tests | JUnit, Testcontainers avec PostgreSQL | Validé |
 
-OpenAPI n'est pas encore dans `pom.xml` : chaque dépendance est ajoutée avec la tâche qui l'utilise.
+Chaque dépendance est ajoutée avec la tâche qui l'utilise.
 
 ## Commandes
 
@@ -103,6 +103,19 @@ package com.agriinvest.project;
 - Dates et heures enregistrées en UTC. La date du jour est celle du Cameroun : utiliser l'horloge `Clock` de `shared/time/`, que la validation utilise aussi.
 - `REPEATABLE_READ` seulement pour les lectures qui combinent plusieurs tables. Avec une écriture, deux requêtes simultanées donneraient une erreur 500 au lieu de 409.
 - Schéma modifié uniquement par des migrations ; Hibernate le valide sans le modifier.
+- Un champ qui peut être vide, dans un envoi ou une réponse, porte `@Nullable` (`org.jspecify.annotations`). Voir « Documentation de l'API ».
+
+## Documentation de l'API
+
+Raisons : [ADR-0020](../decisions/ADR-0020-api-documentation.md).
+
+- À lire avec le profil `dev` sur http://localhost:8081/swagger-ui.html, sans connexion. Masquée partout ailleurs : ne jamais l'activer dans `application.yml`.
+- `backend/openapi.json` en est la copie versionnée. Le frontend en tire ses types (FE-05). Ne pas le modifier à la main.
+- Après un changement de l'API, `ApiDocumentationIT` échoue. Lancer `./mvnw verify -Dit.test=ApiDocumentationIT`, puis `cp target/openapi.json openapi.json`, et relire la différence.
+- `TestBrowser` compare chaque échange des tests à ce fichier (`ApiContract`) : route ou statut absent, champ de réponse inconnu, champ vide sans `@Nullable`.
+- Deux `record` reçus ou renvoyés par l'API ne portent jamais le même nom, même dans deux modules : springdoc les confondrait.
+- Chaque opération porte le nom du contrôleur et de la méthode, par exemple `projectCatalogRead`. Renommer l'un ou l'autre change ce nom dans le frontend.
+- Le rôle est lu dans `@PreAuthorize`. Les erreurs communes et les réglages sont dans `shared/documentation/`.
 
 ## Sécurité
 

@@ -51,7 +51,7 @@ class CompanyVerificationController {
 	}
 
 	@PostMapping("/{id}/reject")
-	CompanyReview reject(@PathVariable UUID id, @Valid @RequestBody RejectionRequest request,
+	CompanyReview reject(@PathVariable UUID id, @Valid @RequestBody CompanyRejectionRequest request,
 			@AuthenticationPrincipal AccountSummary administrator) {
 		return verifications.reject(id, request.version(), request.reason().strip(), administrator.id());
 	}

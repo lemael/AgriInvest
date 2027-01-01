@@ -43,7 +43,7 @@
 - [x] BE-03 Configurer les migrations de base de données
 - [x] BE-04 Ajouter le test qui vérifie les limites entre modules
 - [x] BE-05 Mettre en place la gestion des erreurs (`shared/exception/`)
-- [ ] BE-34 Mettre en place la documentation de l'API, avec les premières routes (BE-06)
+- [x] BE-34 Mettre en place la documentation de l'API
 - [x] BE-35 Mettre en place la pagination, avec la première liste (BE-33)
 
 ### `auth`
