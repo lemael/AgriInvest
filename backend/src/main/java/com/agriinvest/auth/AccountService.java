@@ -1,8 +1,11 @@
 package com.agriinvest.auth;
 
 import java.nio.charset.StandardCharsets;
+import java.util.Collection;
 import java.util.Locale;
+import java.util.Map;
 import java.util.UUID;
+import java.util.stream.Collectors;
 
 import com.agriinvest.auth.domain.Account;
 import com.agriinvest.auth.persistence.AccountRepository;
@@ -76,6 +79,11 @@ public class AccountService {
 			throw new BadCredentialsException("Identifiants refusés");
 		}
 		return summarize(account.get());
+	}
+
+	/** Adresses e-mail par identifiant de compte. Données personnelles : à montrer seulement si une règle le permet. */
+	public Map<UUID, String> findEmails(Collection<UUID> accountIds) {
+		return accounts.findAllById(accountIds).stream().collect(Collectors.toMap(Account::getId, Account::getEmail));
 	}
 
 	private static String normalize(String email) {

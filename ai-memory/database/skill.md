@@ -364,11 +364,11 @@ Table `company_subscription` : `account_id`, `company_id` et `created_at`, avec 
 
 Titre et description, obligatoires. Statuts : `DRAFT`, `PUBLISHED`, `WITHDRAWN`. Règles : [ADR-0010](../decisions/ADR-0010-project-publication.md).
 
-Besoin de financement : montant recherché, montant minimum, taux d'intérêt total, durée, mode de remboursement et dépenses prévues. Règles : [ADR-0011](../decisions/ADR-0011-funding-need.md).
+Besoin de financement : montant recherché, montant minimum, taux d'intérêt total, durée, mode de remboursement et dépenses prévues. `funded_amount` est le total des demandes acceptées ([ADR-0015](../decisions/ADR-0015-request-decision.md)). Règles : [ADR-0011](../decisions/ADR-0011-funding-need.md).
 
 ### Demande d'investissement (`InvestmentRequest`)
 
-Table `investment_request` : investisseur, projet, montant, devise et statut `PENDING` ou `CANCELLED`. Un index unique partiel garantit une seule demande en attente par investisseur et par projet. Règles : [ADR-0014](../decisions/ADR-0014-investment-requests.md).
+Table `investment_request` : investisseur, projet, montant, devise et statut `PENDING`, `CANCELLED`, `ACCEPTED` ou `REJECTED`, avec la date de décision et le motif du refus. Un index unique partiel garantit une seule demande en attente par investisseur et par projet. Règles : [ADR-0014](../decisions/ADR-0014-investment-requests.md).
 
 ### Relations
 

@@ -81,7 +81,8 @@ public class InvestmentRequestService {
 
 	private static InvestmentRequestSummary summary(InvestmentRequest request, ProjectReference project) {
 		return new InvestmentRequestSummary(request.getId(), request.getAmount(), request.getCurrency(),
-				request.getStatus(), request.getCreatedAt(), request.getCancelledAt(), project);
+				request.getStatus(), request.getCreatedAt(), request.getCancelledAt(), request.getDecidedAt(),
+				request.getRejectionReason(), project);
 	}
 
 	private static ConflictException alreadyPending() {

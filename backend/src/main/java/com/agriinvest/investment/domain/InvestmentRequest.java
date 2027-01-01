@@ -37,6 +37,10 @@ public class InvestmentRequest {
 
 	private Instant cancelledAt;
 
+	private Instant decidedAt;
+
+	private String rejectionReason;
+
 	@Version
 	private long version;
 
@@ -47,12 +51,17 @@ public class InvestmentRequest {
 
 	public InvestmentRequest(UUID investorId, CatalogProject project, BigDecimal amount) {
 		var need = project.fundingNeed();
-		if (amount.compareTo(need.details().minimumInvestment()) < 0) {
+		var remaining = need.remainingAmount();
+		if (remaining.signum() == 0) {
+			throw new ConflictException("project-fully-funded", "Ce projet est déjà entièrement financé.");
+		}
+		// Un reste inférieur au minimum peut être financé en entier.
+		if (amount.compareTo(need.details().minimumInvestment().min(remaining)) < 0) {
 			throw new BusinessRuleException("amount-below-minimum",
 					"Le montant est inférieur au minimum demandé par l'entreprise.");
 		}
-		if (amount.compareTo(need.details().amount()) > 0) {
-			throw new BusinessRuleException("amount-above-need", "Le montant dépasse le montant recherché.");
+		if (amount.compareTo(remaining) > 0) {
+			throw new BusinessRuleException("amount-above-need", "Le montant dépasse le reste à financer.");
 		}
 		this.investorId = investorId;
 		this.projectId = project.id();
@@ -63,15 +72,36 @@ public class InvestmentRequest {
 	}
 
 	public void cancel() {
-		if (status != InvestmentRequestStatus.PENDING) {
-			throw new ConflictException("investment-request-not-pending", "Cette demande n'est plus en attente.");
-		}
+		requirePending();
 		status = InvestmentRequestStatus.CANCELLED;
 		cancelledAt = Instant.now();
 	}
 
+	public void accept() {
+		requirePending();
+		status = InvestmentRequestStatus.ACCEPTED;
+		decidedAt = Instant.now();
+	}
+
+	public void reject(String reason) {
+		requirePending();
+		status = InvestmentRequestStatus.REJECTED;
+		rejectionReason = reason;
+		decidedAt = Instant.now();
+	}
+
+	private void requirePending() {
+		if (status != InvestmentRequestStatus.PENDING) {
+			throw new ConflictException("investment-request-not-pending", "Cette demande n'est plus en attente.");
+		}
+	}
+
 	public UUID getId() {
 		return id;
+	}
+
+	public UUID getInvestorId() {
+		return investorId;
 	}
 
 	public UUID getProjectId() {
@@ -92,6 +122,14 @@ public class InvestmentRequest {
 
 	public Instant getCancelledAt() {
 		return cancelledAt;
+	}
+
+	public Instant getDecidedAt() {
+		return decidedAt;
+	}
+
+	public String getRejectionReason() {
+		return rejectionReason;
 	}
 
 	public Instant getCreatedAt() {

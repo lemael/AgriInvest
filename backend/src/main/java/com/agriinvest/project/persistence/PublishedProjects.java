@@ -1,5 +1,6 @@
 package com.agriinvest.project.persistence;
 
+import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.UUID;
@@ -22,6 +23,8 @@ public final class PublishedProjects {
 			var conditions = new ArrayList<Predicate>();
 			conditions.add(criteria.equal(project.get("status"), ProjectStatus.PUBLISHED));
 			conditions.add(project.get("companyId").in(companyIds));
+			// Un projet entièrement financé n'accepte plus de demande.
+			conditions.add(criteria.lessThan(project.<BigDecimal>get("fundedAmount"), terms.<BigDecimal>get("amount")));
 			if (filter.companyId() != null) {
 				conditions.add(criteria.equal(project.get("companyId"), filter.companyId()));
 			}

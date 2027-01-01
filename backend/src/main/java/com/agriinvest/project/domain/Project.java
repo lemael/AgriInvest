@@ -48,6 +48,9 @@ public class Project {
 	@OrderColumn(name = "position")
 	private List<Expense> expenses = new ArrayList<>();
 
+	/** Total des demandes acceptées. */
+	private BigDecimal fundedAmount = BigDecimal.ZERO;
+
 	@Enumerated(EnumType.STRING)
 	private ProjectStatus status;
 
@@ -116,6 +119,22 @@ public class Project {
 		updatedAt = withdrawnAt;
 	}
 
+	/** Ajoute une demande acceptée. Les conditions du projet restent figées. */
+	public void fund(BigDecimal amount) {
+		if (status != ProjectStatus.PUBLISHED) {
+			throw new ConflictException("project-not-published", "Ce projet n'est plus publié.");
+		}
+		if (amount.compareTo(remainingAmount()) > 0) {
+			throw new BusinessRuleException("amount-above-need", "Le montant dépasse le reste à financer.");
+		}
+		fundedAmount = fundedAmount.add(amount);
+		updatedAt = Instant.now();
+	}
+
+	private BigDecimal remainingAmount() {
+		return loanTerms.amount().subtract(fundedAmount);
+	}
+
 	private void requireDraft() {
 		if (status != ProjectStatus.DRAFT) {
 			throw new ConflictException("project-not-draft", "Ce projet a déjà été publié : il ne peut plus changer.");
@@ -142,7 +161,7 @@ public class Project {
 		var need = new FundingNeedDetails(loanTerms.amount(), loanTerms.minimumInvestment(),
 				loanTerms.interestRatePercent(), loanTerms.durationMonths(), loanTerms.repaymentMode(),
 				List.copyOf(expenses));
-		return new FundingNeedSummary(need, loanTerms.totalToRepay(), loanTerms.currency());
+		return new FundingNeedSummary(need, loanTerms.totalToRepay(), remainingAmount(), loanTerms.currency());
 	}
 
 	public ProjectStatus getStatus() {

@@ -1,5 +1,6 @@
 package com.agriinvest.investment.persistence;
 
+import java.util.Collection;
 import java.util.Optional;
 import java.util.UUID;
 
@@ -16,4 +17,9 @@ public interface InvestmentRequestRepository extends JpaRepository<InvestmentReq
 	Optional<InvestmentRequest> findByIdAndInvestorId(UUID id, UUID investorId);
 
 	Page<InvestmentRequest> findByInvestorId(UUID investorId, Pageable page);
+
+	Optional<InvestmentRequest> findByIdAndProjectId(UUID id, UUID projectId);
+
+	Page<InvestmentRequest> findByProjectIdAndStatusIn(UUID projectId, Collection<InvestmentRequestStatus> statuses,
+			Pageable page);
 }
