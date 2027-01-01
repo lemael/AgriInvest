@@ -16,6 +16,8 @@
 | `animal_breed` | `livestock` | Races communes, identifiées par un code (`COBB_500`), chacune liée à une espèce |
 | `livestock_farm` | `livestock` | Élevage d'une entreprise (`company_id`) |
 | `livestock_farm_species`, `livestock_farm_breed` | `livestock` | Espèces et races d'un élevage |
+| `animal_batch` | `livestock` | Lot d'animaux d'un élevage (`farm_id`) |
+| `mortality_record` | `livestock` | Déclaration de mortalité d'un lot (`batch_id`), annulable mais jamais effacée |
 
 `flyway_schema_history` est gérée par Flyway.
 
@@ -37,7 +39,7 @@
 
 ## Entités
 
-Description métier. Sauf pour `Company`, `LivestockFarm`, `AnimalSpecies` et `AnimalBreed`, déjà créées, les noms de champs et les types sont des propositions, à valider avant la migration qui crée la table.
+Description métier. Sauf pour `Company`, `LivestockFarm`, `AnimalSpecies`, `AnimalBreed`, `AnimalBatch` et `MortalityRecord`, déjà créées, les noms de champs et les types sont des propositions, à valider avant la migration qui crée la table.
 
 ### Entreprise (`Company`)
 
@@ -129,6 +131,13 @@ Règles de `LivestockFarm` :
 
 Les animaux sont regroupés en lots lorsque l'identification individuelle n'est pas nécessaire, par exemple 1 000 poussins achetés le même jour.
 
+Règles de `AnimalBatch` :
+
+- Obligatoires : nom (`LOT-001`), espèce, étape (`GROWING` ou `BREEDING`), nombre initial et date d'arrivée.
+- Calculés, jamais saisis : nombre actuel, statut et âge actuel (âge à l'arrivée plus les jours écoulés). Règles : [ADR-0008](../decisions/ADR-0008-animal-count.md).
+- L'espèce doit faire partie de celles de l'élevage, et ne peut plus en être retirée tant qu'un lot l'utilise.
+- Prix d'achat unitaire en XAF, sans décimales.
+
 ##### 3. Alimentation
 
 | Information | Exemple |
@@ -202,6 +211,12 @@ Concerne principalement les élevages reproducteurs.
 | Coût estimé des pertes | 7 500 FCFA |
 
 Information particulièrement importante pour évaluer la performance réelle d'une exploitation.
+
+Règles de `MortalityRecord` :
+
+- Obligatoires : date, entre l'arrivée du lot et aujourd'hui, et nombre de morts, limité aux animaux restants.
+- Calculé : coût estimé des pertes, égal au nombre de morts multiplié par le prix d'achat unitaire, s'il est connu.
+- Le nombre restant est l'effectif actuel du lot ; il n'est pas enregistré dans chaque déclaration.
 
 ##### 8. Infrastructures et équipements
 

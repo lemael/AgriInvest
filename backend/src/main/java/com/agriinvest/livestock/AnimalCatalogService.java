@@ -49,7 +49,7 @@ public class AnimalCatalogService {
 		}
 		if (!foundBreeds.stream().allMatch(breed -> speciesCodes.contains(breed.getSpeciesCode()))) {
 			throw new BusinessRuleException("breed-species-mismatch",
-					"Une des races choisies ne correspond à aucune espèce de cet élevage.");
+					"Une des races choisies ne correspond à aucune espèce choisie.");
 		}
 	}
 }
