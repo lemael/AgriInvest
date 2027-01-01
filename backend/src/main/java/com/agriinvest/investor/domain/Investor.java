@@ -58,6 +58,10 @@ public class Investor {
 		return id;
 	}
 
+	public UUID getAccountId() {
+		return accountId;
+	}
+
 	public InvestorDetails getDetails() {
 		return details;
 	}

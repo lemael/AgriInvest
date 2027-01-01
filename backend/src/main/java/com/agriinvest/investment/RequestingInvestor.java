@@ -1,0 +1,22 @@
+package com.agriinvest.investment;
+
+import com.agriinvest.investor.InvestorIdentity;
+import com.agriinvest.investor.InvestorType;
+
+/** Investisseur vu par l'entreprise. {@code phone} et {@code email} sont absents tant qu'elle n'a pas accepté (ADR-0015). */
+public record RequestingInvestor(InvestorType type, String name, String firstName, String city, String country,
+		String phone, String email) {
+
+	static RequestingInvestor of(InvestorIdentity identity, InvestmentRequestStatus status) {
+		var accepted = status == InvestmentRequestStatus.ACCEPTED;
+		var details = identity.details();
+		return new RequestingInvestor(details.type(), details.name(), details.firstName(), details.city(),
+				details.country(), accepted ? details.phone() : null, accepted ? identity.email() : null);
+	}
+
+	/** Évite que les données personnelles apparaissent dans les journaux. */
+	@Override
+	public String toString() {
+		return "RequestingInvestor[]";
+	}
+}

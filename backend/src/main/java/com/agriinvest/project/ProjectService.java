@@ -1,5 +1,6 @@
 package com.agriinvest.project;
 
+import java.math.BigDecimal;
 import java.util.UUID;
 
 import com.agriinvest.company.CompanyService;
@@ -12,6 +13,7 @@ import com.agriinvest.shared.pagination.PageResponse;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Propagation;
 import org.springframework.transaction.annotation.Transactional;
 
 /** Projets de l'entreprise connectée. */
@@ -78,9 +80,34 @@ public class ProjectService {
 		return summary(project);
 	}
 
+	/**
+	 * Bloque un projet jusqu'à la fin de la transaction. À appeler avant de lire une demande à accepter,
+	 * pour que deux acceptations simultanées ne dépassent jamais le montant recherché.
+	 */
+	@Transactional(propagation = Propagation.MANDATORY)
+	public void lock(UUID accountId, UUID projectId) {
+		projects.lockByIdAndCompanyId(projectId, companies.findByAccount(accountId).id())
+				.orElseThrow(ProjectService::projectNotFound);
+	}
+
+	/** Retire un montant accepté du reste à financer. Le projet doit déjà être bloqué avec {@link #lock}. */
+	@Transactional(propagation = Propagation.MANDATORY)
+	public void fund(UUID accountId, UUID projectId, BigDecimal amount) {
+		var project = load(accountId, projectId);
+		if (companies.findByAccount(accountId).verificationStatus() != VerificationStatus.VERIFIED) {
+			throw new BusinessRuleException("company-not-verified",
+					"Votre entreprise doit être vérifiée pour accepter une demande.");
+		}
+		project.fund(amount);
+	}
+
 	private Project load(UUID accountId, UUID projectId) {
-		return projects.findByIdAndCompanyId(projectId, companies.findByAccount(accountId).id()).orElseThrow(
-				() -> new ResourceNotFoundException("project-not-found", "Ce projet n'existe pas."));
+		return projects.findByIdAndCompanyId(projectId, companies.findByAccount(accountId).id())
+				.orElseThrow(ProjectService::projectNotFound);
+	}
+
+	private static ResourceNotFoundException projectNotFound() {
+		return new ResourceNotFoundException("project-not-found", "Ce projet n'existe pas.");
 	}
 
 	private static ProjectSummary summary(Project project) {

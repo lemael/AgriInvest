@@ -43,9 +43,10 @@ class InvestmentRequestIT {
 	void asksToInvestInAProject() {
 		var created = body(request(investor, 200_000).expectStatus().isCreated());
 
-		assertThat(created).containsOnlyKeys("id", "amount", "currency", "status", "createdAt", "cancelledAt", "project")
+		assertThat(created).containsOnlyKeys("id", "amount", "currency", "status", "createdAt", "cancelledAt", "decidedAt",
+				"rejectionReason", "project")
 				.containsEntry("amount", 200_000).containsEntry("currency", "XAF").containsEntry("status", "PENDING")
-				.containsEntry("cancelledAt", null)
+				.containsEntry("cancelledAt", null).containsEntry("decidedAt", null).containsEntry("rejectionReason", null)
 				.containsEntry("project", Map.of("id", project, "title", "Poulailler", "available", true));
 		assertThat(created.get("createdAt")).isNotNull();
 		investor.get(MY_REQUESTS).expectStatus().isOk().expectBody()

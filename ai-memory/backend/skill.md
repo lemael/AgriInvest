@@ -35,6 +35,7 @@ Depuis `backend/`, avec Docker démarré :
 | `./mvnw spring-boot:run -Dspring-boot.run.profiles=dev` | Lance l'application sur le port 8081 avec la base locale |
 | `./mvnw clean test-compile` | Recompile tout. À faire si les tests échouent avec `NoClassDefFoundError`, surtout après un changement de branche |
 
+- Toujours vérifier le nombre de tests lancés, pas seulement `BUILD SUCCESS`. L'extension Java de VS Code recompile `target/` en même temps que Maven : des tests peuvent être ignorés sans erreur. En cas de doute, lancer les tests sur une copie de `backend/` placée hors du projet.
 - Port 8081, car 8080 est souvent déjà occupé sur la machine de développement.
 - Le profil `dev` lit `backend/.env`. Sans ce profil, la connexion vient des variables `SPRING_DATASOURCE_URL`, `SPRING_DATASOURCE_USERNAME` et `SPRING_DATASOURCE_PASSWORD`.
 - Un test d'intégration porte l'annotation `@IntegrationTest` : application complète et PostgreSQL jetable, partagés entre les classes de test. Un test ne doit donc pas dépendre des données laissées par un autre.
@@ -218,14 +219,16 @@ Action interdite par le statut : 409 `project-not-draft` ou `project-not-publish
 
 | Route | Effet |
 |---|---|
-| `GET /api/v1/projects?page=0&size=20` | Projets publiés d'entreprises vérifiées, les plus récents d'abord |
-| `GET /api/v1/projects/{id}` | Lit un de ces projets. 404 `project-not-found` sinon |
+| `GET /api/v1/projects?page=0&size=20` | Projets publiés d'entreprises vérifiées, pas encore entièrement financés, les plus récents d'abord |
+| `GET /api/v1/projects/{id}` | Lit un projet publié d'une entreprise vérifiée, même entièrement financé. 404 `project-not-found` sinon |
 
 Filtres facultatifs de la liste : `sector`, `region`, `companyId`, `minAmount`, `maxAmount`, `maxDurationMonths`, `repaymentMode`. Règles : [ADR-0012](../decisions/ADR-0012-project-catalog.md).
 
 ## API `investment`
 
-Réservée au rôle `INVESTOR`, avec un profil d'investisseur, sinon 404 `investor-not-found`.
+### Ses demandes, rôle `INVESTOR`
+
+Il faut un profil d'investisseur, sinon 404 `investor-not-found`.
 
 | Route | Effet |
 |---|---|
@@ -233,11 +236,27 @@ Réservée au rôle `INVESTOR`, avec un profil d'investisseur, sinon 404 `invest
 | `GET /api/v1/investors/me/investment-requests?page=0&size=20` | Ses demandes, même annulées, les plus récentes d'abord |
 | `POST /api/v1/investment-requests/{id}/cancel` | Annule une demande en attente |
 
-- Montant hors limites : 422 `amount-below-minimum` ou `amount-above-need`.
+- Montant hors limites : 422 `amount-below-minimum` ou `amount-above-need`. Plus rien à financer : 409 `project-fully-funded`.
 - Demande impossible : 409 `investment-request-already-pending` ou `investment-request-not-pending`.
 - Demande d'un autre investisseur : 404 `investment-request-not-found`.
 
 Règles : [ADR-0014](../decisions/ADR-0014-investment-requests.md).
+
+### Demandes reçues, rôle `COMPANY`
+
+Routes sous `/api/v1/companies/me/projects/{projectId}/investment-requests` :
+
+| Route | Effet |
+|---|---|
+| `GET ?status=PENDING&page=0&size=20` | Demandes reçues, sauf celles annulées, les plus récentes d'abord. `status` est facultatif |
+| `POST /{id}/accept` | Accepte le montant entier. La réponse contient le téléphone et l'e-mail |
+| `POST /{id}/reject` | Refuse. Corps : `reason` |
+
+- Acceptation impossible : 409 `investment-request-not-pending` ou `project-not-published`, 422 `amount-above-need` ou `company-not-verified`.
+- Avant d'accepter un montant, bloquer le projet avec `ProjectService.lock`.
+- `InvestorIdentity` contient des données privées : ne jamais le renvoyer à une entreprise. Utiliser `RequestingInvestor`.
+
+Règles : [ADR-0015](../decisions/ADR-0015-request-decision.md).
 
 ## Vidéos
 

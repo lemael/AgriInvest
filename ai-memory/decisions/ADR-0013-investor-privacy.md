@@ -20,5 +20,5 @@
 
 - Les abonnements sont enregistrés avec l'identifiant du compte, car le profil peut ne pas exister.
 - Une demande sans profil est refusée, et ne garde pas de copie du profil ([ADR-0014](ADR-0014-investment-requests.md)).
-- BE-29 montre à l'entreprise le profil des seuls investisseurs qui lui ont envoyé une demande.
+- L'entreprise voit les seuls investisseurs qui lui ont envoyé une demande, et leurs coordonnées après l'avoir acceptée ([ADR-0015](ADR-0015-request-decision.md)).
 - Accepter des investisseurs de l'étranger peut avoir des conséquences légales, à vérifier avec le juriste (JU-01).
