@@ -181,10 +181,7 @@ class LivestockFarmIT {
 	}
 
 	private TestBrowser companyWithProfile() {
-		var browser = new TestBrowser(port).signUpAs("COMPANY");
-		browser.post("/api/v1/companies", Map.of("name", "AgroPlus", "legalForm", "GIC", "sector", "LIVESTOCK",
-				"city", "Bafia", "region", "Centre")).expectStatus().isCreated();
-		return browser;
+		return LivestockTestData.companyWithProfile(port);
 	}
 
 	private static void expectNoAccess(TestBrowser browser, String id, int status, String code) {
@@ -199,8 +196,7 @@ class LivestockFarmIT {
 	}
 
 	private static String createFarm(TestBrowser browser, Map<String, Object> farm) {
-		return (String) browser.post(FARMS, farm).expectStatus().isCreated().expectBody(Map.class).returnResult()
-				.getResponseBody().get("id");
+		return LivestockTestData.id(browser.post(FARMS, farm));
 	}
 
 	private static String expectCompleteFarm(RestTestClient.ResponseSpec response) {

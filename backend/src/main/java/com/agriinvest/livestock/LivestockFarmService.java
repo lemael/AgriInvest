@@ -4,7 +4,9 @@ import java.util.UUID;
 
 import com.agriinvest.company.CompanyService;
 import com.agriinvest.livestock.domain.LivestockFarm;
+import com.agriinvest.livestock.persistence.AnimalBatchRepository;
 import com.agriinvest.livestock.persistence.LivestockFarmRepository;
+import com.agriinvest.shared.exception.ConflictException;
 import com.agriinvest.shared.exception.ResourceNotFoundException;
 import com.agriinvest.shared.pagination.PageResponse;
 import org.springframework.data.domain.PageRequest;
@@ -19,11 +21,14 @@ public class LivestockFarmService {
 	private static final Sort BY_NAME = Sort.by("name", "id");
 
 	private final LivestockFarmRepository farms;
+	private final AnimalBatchRepository batches;
 	private final AnimalCatalogService catalog;
 	private final CompanyService companies;
 
-	LivestockFarmService(LivestockFarmRepository farms, AnimalCatalogService catalog, CompanyService companies) {
+	LivestockFarmService(LivestockFarmRepository farms, AnimalBatchRepository batches, AnimalCatalogService catalog,
+			CompanyService companies) {
 		this.farms = farms;
+		this.batches = batches;
 		this.catalog = catalog;
 		this.companies = companies;
 	}
@@ -50,16 +55,19 @@ public class LivestockFarmService {
 	public LivestockFarmSummary update(UUID accountId, UUID farmId, LivestockFarmDetails details) {
 		var farm = load(accountId, farmId);
 		catalog.verify(details.speciesCodes(), details.breedCodes());
+		if (batches.existsWithOtherSpecies(farmId, details.speciesCodes())) {
+			throw new ConflictException("species-in-use", "Une espèce utilisée par un lot ne peut pas être retirée.");
+		}
 		farm.update(details);
 		return summary(farm);
 	}
 
-	private LivestockFarm load(UUID accountId, UUID farmId) {
+	LivestockFarm load(UUID accountId, UUID farmId) {
 		return farms.findByIdAndCompanyId(farmId, companyId(accountId)).orElseThrow(
 				() -> new ResourceNotFoundException("livestock-farm-not-found", "Cet élevage n'existe pas."));
 	}
 
-	private UUID companyId(UUID accountId) {
+	UUID companyId(UUID accountId) {
 		return companies.findByAccount(accountId).id();
 	}
 

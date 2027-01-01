@@ -65,10 +65,10 @@
 
 - [x] BE-12 Listes communes des espèces et des races
 - [x] BE-13 Élevages d'une entreprise (`LivestockFarm`)
-- [ ] BE-14 Lots d'animaux (`AnimalBatch`)
-- [ ] BE-15 Mortalité et effectif restant (`MortalityRecord`)
+- [x] BE-14 Lots d'animaux (`AnimalBatch`)
+- [x] BE-15 Mortalité et effectif restant (`MortalityRecord`)
 - [ ] BE-16 Production (`ProductionRecord`)
-- [ ] BE-17 Ventes (`LivestockSale`)
+- [ ] BE-17 Ventes (`LivestockSale`), retirées de l'effectif du lot (ADR-0008)
 - [ ] BE-18 Indicateurs de performance pour les investisseurs **(D-14)**
 
 ### `agriculture`

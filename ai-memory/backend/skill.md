@@ -33,6 +33,7 @@ Depuis `backend/`, avec Docker démarré :
 | `./mvnw test` | Tests unitaires (`*Test`), rapides et sans Docker |
 | `./mvnw verify` | Tous les tests, y compris l'intégration (`*IT`) sur un PostgreSQL jetable |
 | `./mvnw spring-boot:run -Dspring-boot.run.profiles=dev` | Lance l'application sur le port 8081 avec la base locale |
+| `./mvnw clean test-compile` | Recompile tout. À faire si les tests échouent avec `NoClassDefFoundError`, surtout après un changement de branche |
 
 - Port 8081, car 8080 est souvent déjà occupé sur la machine de développement.
 - Le profil `dev` lit `backend/.env`. Sans ce profil, la connexion vient des variables `SPRING_DATASOURCE_URL`, `SPRING_DATASOURCE_USERNAME` et `SPRING_DATASOURCE_PASSWORD`.
@@ -98,7 +99,7 @@ package com.agriinvest.project;
 - Toutes les routes commencent par `/api/v1`. Les listes sont paginées, par curseur pour le fil vidéo. Les autres renvoient `PageResponse` (`items`, `page`, `size`, `totalItems`) de `shared/pagination/`, avec 100 éléments au maximum. Exception : les listes communes courtes, comme les espèces, sont renvoyées entières.
 - Erreurs au format Problem Details (RFC 9457), gérées dans `shared/exception/`. Règles dans [architecture](../architecture/skill.md).
 - Montants en `BigDecimal` avec leur devise, jamais en `double`. Devise de lancement : XAF, sans décimales.
-- Dates et heures enregistrées en UTC.
+- Dates et heures enregistrées en UTC. La date du jour est celle du Cameroun : utiliser l'horloge `Clock` de `shared/time/`, que la validation utilise aussi.
 - Schéma modifié uniquement par des migrations ; Hibernate le valide sans le modifier.
 
 ## Sécurité
@@ -147,10 +148,20 @@ Une décision est refusée (409) si le dossier a changé (`company-changed`) ou 
 | `GET /api/v1/livestock-farms?page=0&size=20` | `COMPANY` | Ses élevages, par nom |
 | `GET /api/v1/livestock-farms/{id}` | `COMPANY` | Lit un élevage |
 | `PUT /api/v1/livestock-farms/{id}` | `COMPANY` | Remplace tout l'élevage : un champ absent est effacé |
+| `POST /api/v1/livestock-farms/{farmId}/animal-batches` | `COMPANY` | Crée un lot |
+| `GET /api/v1/livestock-farms/{farmId}/animal-batches?page=0&size=20` | `COMPANY` | Lots de l'élevage, du plus récent au plus ancien |
+| `GET /api/v1/animal-batches/{id}` | `COMPANY` | Lit un lot, avec son effectif actuel |
+| `PUT /api/v1/animal-batches/{id}` | `COMPANY` | Remplace les informations du lot |
+| `POST /api/v1/animal-batches/{batchId}/mortality-records` | `COMPANY` | Déclare des morts |
+| `GET /api/v1/animal-batches/{batchId}/mortality-records?page=0&size=20` | `COMPANY` | Déclarations du lot, y compris annulées |
+| `PUT /api/v1/mortality-records/{id}/confirmed-cause` | `COMPANY` | Enregistre la cause confirmée. Corps : `confirmedCause` |
+| `POST /api/v1/mortality-records/{id}/cancel` | `COMPANY` | Annule une déclaration |
 
 - Il faut d'abord un profil d'entreprise, sinon 404 `company-not-found`.
-- L'élevage d'une autre entreprise donne 404 `livestock-farm-not-found`, comme un élevage inexistant.
-- Espèces ou races incohérentes : 422 `unknown-species`, `unknown-breed` ou `breed-species-mismatch`.
+- Les données d'une autre entreprise donnent la même erreur 404 que des données inexistantes : `livestock-farm-not-found`, `animal-batch-not-found` ou `mortality-record-not-found`.
+- Espèces ou races incohérentes : 422 `unknown-species`, `unknown-breed`, `breed-species-mismatch` ou `species-not-in-farm`. Retirer une espèce utilisée par un lot : 409 `species-in-use`.
+- Effectif ou dates incohérents : 422 `not-enough-animals`, `initial-count-too-low` ou `death-before-arrival`. Déclaration déjà annulée : 409 `mortality-record-cancelled`.
+- Avant de changer l'effectif d'un lot, le bloquer avec `AnimalBatchService.lock` ([ADR-0008](../decisions/ADR-0008-animal-count.md)).
 
 ## Vidéos
 

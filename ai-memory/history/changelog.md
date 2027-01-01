@@ -9,6 +9,9 @@
 - BE-35 : pagination commune `PageResponse`, avec la liste des dossiers à vérifier
 - BE-12 : listes communes des espèces et des races, module `livestock`
 - BE-13 : élevages d'une entreprise ; le type d'élevage est déduit des espèces
+- BE-14 : lots d'animaux, avec un effectif calculé (ADR-0008)
+- BE-15 : déclarations de mortalité, annulables mais jamais effacées
+- Date du jour calculée à l'heure du Cameroun dans tout le backend
 
 ## 2026-12-31
 
