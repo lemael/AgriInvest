@@ -43,7 +43,8 @@ describe('contraste des couleurs', () => {
     ['outline', 'surface'],
     ['outline', 'ground'],
     ['leaf', 'ground'],
-  ])('le contour « %s » est visible sur « %s »', (border, background) => {
+    ['leaf', 'leaf-soft'],
+  ])('le contour ou l\'icône « %s » est visible sur « %s »', (border, background) => {
     expect(contrast(border, background)).toBeGreaterThanOrEqual(3)
   })
 })
