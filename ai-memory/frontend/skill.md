@@ -8,11 +8,32 @@
 - Styles : Tailwind CSS
 - Tests : Vitest pour les composants, Playwright pour les parcours complets
 - Format : PWA, conçue d'abord pour le mobile
-- Code : `frontend/` (vide pour l'instant)
+- Code : `frontend/`
+
+Vue Router, Pinia, Tailwind CSS, Playwright et la PWA ne sont pas encore installés : chaque dépendance est ajoutée avec la tâche qui l'utilise.
+
+## Commandes
+
+Depuis `frontend/`, avec Node.js 22.22.2 ou plus récent :
+
+| Commande | Effet |
+|---|---|
+| `npm ci` | Installe les versions exactes de `package-lock.json` |
+| `npm run dev` | Lance l'application sur http://localhost:5173 |
+| `npm test` | Lance tous les tests une fois |
+| `npm run test:watch` | Relance les tests à chaque changement |
+| `npm run type-check` | Vérifie les types du code et des tests |
+| `npm run build` | Vérifie les types, puis construit l'application dans `dist/` |
+
+Vitest ne vérifie pas les types : lancer aussi `npm run build` avant de terminer une tâche.
+
+TypeScript reste en version 6 : c'est celle du modèle officiel de Vue.
 
 ## Écrans de l'application investisseurs
 
 ### 1. Découverte (Home)
+
+En attendant le stockage des vidéos (D-11), l'application s'ouvre sur le catalogue des projets à financer.
 
 - Vidéos des entreprises (provenant de la rubrique "actualité de l'entreprise" du profil entreprise)
 - Défilement vertical des vidéos (inspiré de TikTok)
@@ -49,11 +70,15 @@ liste d'onglets avec les informations suivantes :
 | `pages/` | Écrans de l'application |
 | `services/` | Appels à l'API |
 | `stores/` | État partagé |
-| `types/` | Types TypeScript |
+| `types/` | Types TypeScript, générés depuis la documentation de l'API (BE-34, FE-05) |
+
+Dans le code, `@/` désigne `src/`.
 
 ## Tests
 
-Développement en TDD : le test est écrit avant le code. Règles complètes dans [AGENTS.md](../../AGENTS.md). Les parcours complets sont testés dans `tests/e2e/`, à la racine du projet.
+Développement en TDD : le test est écrit avant le code. Règles complètes dans [AGENTS.md](../../AGENTS.md). Les tests d'un dossier sont dans son sous-dossier `__tests__/`, avec des noms en `.spec.ts`. Ils utilisent Vitest, Vue Test Utils et un navigateur simulé (jsdom).
+
+Les parcours complets sont testés dans `tests/e2e/`, à la racine du projet.
 
 ## Espaces
 
