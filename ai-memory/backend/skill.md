@@ -59,7 +59,7 @@ Package racine : `com.agriinvest`. Un package par module. Les modules sont valid
 | `agriculture` (après la première version) | Terrains, cultures, production et ventes agricoles | `company` |
 | `project` | Projets et besoins de financement (catalogue) | `auth`, `company` |
 | `feed` | Annonces vidéo et fil de découverte | `company`, `project` |
-| `investment` | Demandes, investissements, suivi et portefeuille | `investor`, `project` |
+| `investment` | Demandes, investissements, suivi et portefeuille | `auth`, `investor`, `project` |
 
 Tous les modules peuvent utiliser `shared`, y compris ses sous-packages comme `shared.exception` : c'est un module ouvert de Spring Modulith.
 
@@ -100,6 +100,7 @@ package com.agriinvest.project;
 - Erreurs au format Problem Details (RFC 9457), gérées dans `shared/exception/`. Règles dans [architecture](../architecture/skill.md).
 - Montants en `BigDecimal` avec leur devise, jamais en `double`. Devise de lancement : XAF, sans décimales.
 - Dates et heures enregistrées en UTC. La date du jour est celle du Cameroun : utiliser l'horloge `Clock` de `shared/time/`, que la validation utilise aussi.
+- `REPEATABLE_READ` seulement pour les lectures qui combinent plusieurs tables. Avec une écriture, deux requêtes simultanées donneraient une erreur 500 au lieu de 409.
 - Schéma modifié uniquement par des migrations ; Hibernate le valide sans le modifier.
 
 ## Sécurité
@@ -221,6 +222,22 @@ Action interdite par le statut : 409 `project-not-draft` ou `project-not-publish
 | `GET /api/v1/projects/{id}` | Lit un de ces projets. 404 `project-not-found` sinon |
 
 Filtres facultatifs de la liste : `sector`, `region`, `companyId`, `minAmount`, `maxAmount`, `maxDurationMonths`, `repaymentMode`. Règles : [ADR-0012](../decisions/ADR-0012-project-catalog.md).
+
+## API `investment`
+
+Réservée au rôle `INVESTOR`, avec un profil d'investisseur, sinon 404 `investor-not-found`.
+
+| Route | Effet |
+|---|---|
+| `POST /api/v1/projects/{projectId}/investment-requests` | Demande à investir. Corps : `amount` |
+| `GET /api/v1/investors/me/investment-requests?page=0&size=20` | Ses demandes, même annulées, les plus récentes d'abord |
+| `POST /api/v1/investment-requests/{id}/cancel` | Annule une demande en attente |
+
+- Montant hors limites : 422 `amount-below-minimum` ou `amount-above-need`.
+- Demande impossible : 409 `investment-request-already-pending` ou `investment-request-not-pending`.
+- Demande d'un autre investisseur : 404 `investment-request-not-found`.
+
+Règles : [ADR-0014](../decisions/ADR-0014-investment-requests.md).
 
 ## Vidéos
 

@@ -1,5 +1,6 @@
 package com.agriinvest.project;
 
+import java.util.Collection;
 import java.util.List;
 import java.util.UUID;
 import java.util.function.Function;
@@ -50,6 +51,19 @@ public class ProjectCatalogService {
 				.flatMap(project -> companies.findVerified(List.of(project.getCompanyId())).stream().findFirst()
 						.map(company -> catalogProject(project, company)))
 				.orElseThrow(() -> new ResourceNotFoundException("project-not-found", "Ce projet n'existe pas."));
+	}
+
+	/**
+	 * Titre et disponibilité de projets, même retirés. À n'utiliser que pour des projets
+	 * auxquels l'investisseur est déjà lié : aucun contrôle d'accès n'est fait ici.
+	 */
+	public List<ProjectReference> findReferences(Collection<UUID> projectIds) {
+		var found = projects.findAllById(projectIds);
+		var verifiedCompanyIds = companies.findVerified(found.stream().map(Project::getCompanyId).toList()).stream()
+				.map(VerifiedCompany::id).collect(Collectors.toSet());
+		return found.stream().map(project -> new ProjectReference(project.getId(), project.getDetails().title(),
+				project.getStatus() == ProjectStatus.PUBLISHED && verifiedCompanyIds.contains(project.getCompanyId())))
+				.toList();
 	}
 
 	private static CatalogProject catalogProject(Project project, VerifiedCompany company) {

@@ -30,7 +30,8 @@ Dernière mise à jour : 2027-01-01
 - Catalogue des projets pour les investisseurs, avec filtres (BE-23)
 - Profil d'investisseur (BE-24)
 - Abonnements aux entreprises (BE-25)
+- Demandes d'investissement, envoi et annulation (BE-28)
 
 ## État actuel
 
-Le backend permet de créer un compte, de se connecter et de se déconnecter. Une entreprise peut créer, modifier et consulter son profil. Un administrateur l'accepte ou le refuse, et les investisseurs voient les informations publiques des entreprises vérifiées. Une entreprise gère ses élevages, ses lots, leur mortalité, leur production et ses ventes, que les investisseurs ne voient pas. Si elle est vérifiée, elle peut publier un projet avec son besoin de financement ; les investisseurs le trouvent dans le catalogue, s'abonnent aux entreprises et peuvent remplir leur profil, mais pas encore demander à investir (BE-28). `frontend/` et `infrastructure/` sont vides.
+Le backend permet de créer un compte, de se connecter et de se déconnecter. Une entreprise peut créer, modifier et consulter son profil. Un administrateur l'accepte ou le refuse, et les investisseurs voient les informations publiques des entreprises vérifiées. Une entreprise gère ses élevages, ses lots, leur mortalité, leur production et ses ventes, que les investisseurs ne voient pas. Si elle est vérifiée, elle peut publier un projet avec son besoin de financement ; les investisseurs le trouvent dans le catalogue, s'abonnent aux entreprises remplissent leur profil et demandent à investir, mais l'entreprise ne peut pas encore voir ni accepter leurs demandes (BE-29). `frontend/` et `infrastructure/` sont vides.

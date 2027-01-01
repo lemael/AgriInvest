@@ -1,0 +1,100 @@
+package com.agriinvest.investment.domain;
+
+import java.math.BigDecimal;
+import java.time.Instant;
+import java.util.UUID;
+
+import com.agriinvest.investment.InvestmentRequestStatus;
+import com.agriinvest.project.CatalogProject;
+import com.agriinvest.shared.exception.BusinessRuleException;
+import com.agriinvest.shared.exception.ConflictException;
+import jakarta.persistence.Entity;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Version;
+
+/** Les conditions du prêt ne sont pas copiées : elles sont figées dans le projet publié (ADR-0010). */
+@Entity
+public class InvestmentRequest {
+
+	@Id
+	@GeneratedValue(strategy = GenerationType.UUID)
+	private UUID id;
+
+	private UUID investorId;
+
+	private UUID projectId;
+
+	private BigDecimal amount;
+
+	private String currency;
+
+	@Enumerated(EnumType.STRING)
+	private InvestmentRequestStatus status;
+
+	private Instant cancelledAt;
+
+	@Version
+	private long version;
+
+	private Instant createdAt;
+
+	protected InvestmentRequest() {
+	}
+
+	public InvestmentRequest(UUID investorId, CatalogProject project, BigDecimal amount) {
+		var need = project.fundingNeed();
+		if (amount.compareTo(need.details().minimumInvestment()) < 0) {
+			throw new BusinessRuleException("amount-below-minimum",
+					"Le montant est inférieur au minimum demandé par l'entreprise.");
+		}
+		if (amount.compareTo(need.details().amount()) > 0) {
+			throw new BusinessRuleException("amount-above-need", "Le montant dépasse le montant recherché.");
+		}
+		this.investorId = investorId;
+		this.projectId = project.id();
+		this.amount = amount;
+		this.currency = need.currency();
+		this.status = InvestmentRequestStatus.PENDING;
+		this.createdAt = Instant.now();
+	}
+
+	public void cancel() {
+		if (status != InvestmentRequestStatus.PENDING) {
+			throw new ConflictException("investment-request-not-pending", "Cette demande n'est plus en attente.");
+		}
+		status = InvestmentRequestStatus.CANCELLED;
+		cancelledAt = Instant.now();
+	}
+
+	public UUID getId() {
+		return id;
+	}
+
+	public UUID getProjectId() {
+		return projectId;
+	}
+
+	public BigDecimal getAmount() {
+		return amount;
+	}
+
+	public String getCurrency() {
+		return currency;
+	}
+
+	public InvestmentRequestStatus getStatus() {
+		return status;
+	}
+
+	public Instant getCancelledAt() {
+		return cancelledAt;
+	}
+
+	public Instant getCreatedAt() {
+		return createdAt;
+	}
+}
