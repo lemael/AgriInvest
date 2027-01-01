@@ -21,6 +21,7 @@
 | `production_record` | `livestock` | Œufs, lait ou pesée d'un lot (`batch_id`), annulable mais jamais effacé |
 | `livestock_sale` | `livestock` | Vente d'un élevage (`farm_id`), liée à un lot seulement pour une vente d'animaux |
 | `project` | `project` | Projet d'une entreprise (`company_id`) : titre, description, statut, conditions du prêt |
+| `investor` | `investor` | Profil d'investisseur, lié à un seul compte par `account_id` (unique) |
 | `project_expense` | `project` | Dépenses prévues avec les fonds d'un projet |
 
 `flyway_schema_history` est gérée par Flyway.
@@ -43,7 +44,7 @@
 
 ## Entités
 
-Description métier. Sauf pour `Company`, `LivestockFarm`, `AnimalSpecies`, `AnimalBreed`, `AnimalBatch`, `MortalityRecord`, `ProductionRecord` et `LivestockSale`, déjà créées, les noms de champs et les types sont des propositions, à valider avant la migration qui crée la table.
+Description métier. Sauf pour `Company`, `Investor`, `LivestockFarm`, `AnimalSpecies`, `AnimalBreed`, `AnimalBatch`, `MortalityRecord`, `ProductionRecord` et `LivestockSale`, déjà créées, les noms de champs et les types sont des propositions, à valider avant la migration qui crée la table.
 
 ### Entreprise (`Company`)
 
@@ -344,18 +345,16 @@ Un investisseur consulte les performances d'une exploitation sans accéder à to
 
 Personne ou organisation qui découvre des entreprises et demande à investir dans leurs projets.
 
-Champs proposés, déduits des parcours de l'application :
-
 | Information | Champ | Type | Remarque |
 |---|---|---|---|
 | Identifiant | `id` | UUID | |
-| Type | `type` | liste | Particulier, organisation |
+| Type | `type` | liste | `INDIVIDUAL` (particulier), `ORGANIZATION` (organisation) |
 | Nom | `name` | texte | Nom de famille ou raison sociale |
-| Prénom | `first_name` | texte | Particulier uniquement |
-| E-mail | `email` | texte | |
-| Téléphone | `phone` | texte | |
-| Adresse | `city`, `country` | texte | |
-| Date d'inscription | `registered_at` | date et heure | |
+| Prénom | `first_name` | texte | Obligatoire pour un particulier, interdit pour une organisation |
+| Téléphone | `phone` | texte | Format international sans espace |
+| Adresse | `city`, `country` | texte | Pays : code à deux lettres (ISO 3166-1), Cameroun ou étranger |
+
+Tous ces champs sont obligatoires, sauf le prénom d'une organisation. L'e-mail et la date d'inscription sont ceux du compte. Règles : [ADR-0013](../decisions/ADR-0013-investor-privacy.md).
 
 ### Projet (`Project`)
 

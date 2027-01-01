@@ -30,7 +30,7 @@
 
 À traiter avec un juriste, avant toute ouverture au public. Contexte : [ADR-0005](../decisions/ADR-0005-launch-country-cameroon.md).
 
-- [ ] JU-01 Faire confirmer si AgriInvest doit obtenir l'agrément de la COSUMAF et l'avis de la COBAC, et vérifier les limites légales des taux d'intérêt (ADR-0011)
+- [ ] JU-01 Faire confirmer si AgriInvest doit obtenir l'agrément de la COSUMAF et l'avis de la COBAC, et vérifier les limites légales des taux d'intérêt (ADR-0011) et les règles pour les investisseurs de l'étranger (ADR-0013)
 - [ ] JU-02 Vérifier les obligations de la loi camerounaise sur les données personnelles
 - [ ] JU-03 Faire rédiger les conditions d'utilisation, la politique de confidentialité et le modèle de contrat de prêt
 
@@ -84,14 +84,14 @@
 
 ### `investor` et `feed`
 
-- [ ] BE-24 Profil d'investisseur
-- [ ] BE-25 S'abonner à une entreprise et se désabonner
+- [x] BE-24 Profil d'investisseur
+- [ ] BE-25 S'abonner à une entreprise et se désabonner ; abonnés anonymes (ADR-0013)
 - [ ] BE-26 Envoi et traitement des vidéos, 60 secondes maximum **(D-11)**
 - [ ] BE-27 Fil de découverte, paginé par curseur
 
 ### `investment`
 
-- [ ] BE-28 Demander à investir dans un projet
+- [ ] BE-28 Demander à investir dans un projet ; profil d'investisseur obligatoire (ADR-0013)
 - [ ] BE-29 Accepter ou refuser une demande
 - [ ] BE-30 Suivi des investissements et historique des versements déclarés par l'entreprise et confirmés par l'investisseur
 - [ ] BE-31 Remboursements déclarés par l'entreprise et confirmés par l'investisseur, et résultats

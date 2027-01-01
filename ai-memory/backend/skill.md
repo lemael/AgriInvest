@@ -170,6 +170,18 @@ Une décision est refusée (409) si le dossier a changé (`company-changed`) ou 
 - Production ou vente incohérente : 422 `production-fields-mismatch`, `sale-fields-mismatch`, `lost-quantity-too-high` ou `product-species-mismatch`. Changer l'espèce d'un lot utilisé : 409 `batch-in-use`. Règles : [ADR-0009](../decisions/ADR-0009-production-and-sales.md).
 - Avant de changer l'effectif d'un lot, le bloquer avec `AnimalBatchService.lock` ([ADR-0008](../decisions/ADR-0008-animal-count.md)).
 
+## API `investor`
+
+Réservée au rôle `INVESTOR`, qui n'accède qu'à son propre profil.
+
+| Route | Effet |
+|---|---|
+| `POST /api/v1/investors` | Crée le profil. 409 `investor-already-exists` si le compte en a déjà un |
+| `GET /api/v1/investors/me` | Lit son profil. 404 `investor-not-found` s'il n'existe pas |
+| `PUT /api/v1/investors/me` | Remplace tout le profil |
+
+Prénom incohérent avec le type : 422 `first-name-required` ou `first-name-not-allowed`. Règles : [ADR-0013](../decisions/ADR-0013-investor-privacy.md).
+
 ## API `project`
 
 ### Ses propres projets, rôle `COMPANY`
