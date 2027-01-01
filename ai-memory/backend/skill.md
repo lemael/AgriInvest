@@ -298,6 +298,19 @@ Mêmes débuts de routes que pour les versements.
 
 Règles : [ADR-0017](../decisions/ADR-0017-loans-and-repayments.md).
 
+### Portefeuille, rôle `INVESTOR`
+
+| Route | Effet |
+|---|---|
+| `GET /api/v1/investors/me/portfolio` | Totaux : prêté, remboursé, reste, retard, gain |
+| `GET /api/v1/investors/me/investments?page=0&size=20` | Ses investissements, avec l'état du prêt, les derniers acceptés d'abord |
+
+- Les entreprises suivies viennent de `GET /api/v1/investors/me/subscriptions`.
+- `loan` est absent tant que l'entreprise n'a pas clôturé les versements.
+- `CompanyService.findReferences` et `ProjectCatalogService.findFunded` ne contrôlent aucun accès : les réserver aux entreprises et projets déjà financés par l'investisseur.
+
+Règles : [ADR-0018](../decisions/ADR-0018-portfolio.md).
+
 ## Vidéos
 
 - Fichiers dans un stockage objet ; PostgreSQL ne contient que leurs métadonnées.

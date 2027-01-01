@@ -81,6 +81,18 @@ public class Loan {
 		return schedule(confirmed, today).stream().anyMatch(Installment::late) ? LoanStatus.LATE : LoanStatus.ONGOING;
 	}
 
+	/** Argent des échéances dépassées que l'argent confirmé ne couvre pas. */
+	public BigDecimal overdue(BigDecimal confirmed, LocalDate today) {
+		return schedule(confirmed, today).stream().filter(Installment::late)
+				.map(installment -> installment.amount().subtract(installment.paid()))
+				.reduce(BigDecimal.ZERO, BigDecimal::add);
+	}
+
+	/** Le remboursement rend d'abord le capital : seul le surplus est un gain. */
+	public BigDecimal gain(BigDecimal confirmed) {
+		return confirmed.subtract(principal).max(BigDecimal.ZERO);
+	}
+
 	/** Mensualités égales au franc près : la dernière absorbe l'arrondi. */
 	private BigDecimal amountDue(int month) {
 		var monthly = repaymentMode == RepaymentMode.MONTHLY
