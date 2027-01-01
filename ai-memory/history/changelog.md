@@ -24,6 +24,7 @@
 - BE-25 : abonnements aux entreprises ; une entreprise ne voit que son nombre d'abonnés (ADR-0013)
 - BE-28 : demandes d'investissement, module `investment` ; une seule en attente par projet, sans réservation (ADR-0014)
 - BE-29 : l'entreprise accepte ou refuse une demande ; reste à financer calculé, et projet entièrement financé retiré de la liste du catalogue (ADR-0015)
+- BE-30 : versements déclarés par l'entreprise et confirmés ou contestés par l'investisseur ; une demande jamais versée rend son montant au projet (ADR-0016)
 
 ## 2026-12-31
 

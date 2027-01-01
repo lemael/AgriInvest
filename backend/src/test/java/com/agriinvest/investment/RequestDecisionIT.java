@@ -50,7 +50,7 @@ class RequestDecisionIT {
 		var received = received("").getFirst();
 
 		assertThat(received).containsOnlyKeys("id", "amount", "currency", "status", "createdAt", "decidedAt",
-				"rejectionReason", "investor").containsEntry("id", id).containsEntry("amount", 200_000)
+				"rejectionReason", "unpaidAt", "disbursements", "investor").containsEntry("id", id).containsEntry("amount", 200_000)
 				.containsEntry("currency", "XAF").containsEntry("status", "PENDING").containsEntry("decidedAt", null)
 				.containsEntry("rejectionReason", null);
 		assertThat(received.get("investor")).isEqualTo(investorSeenByTheCompany(null, null));

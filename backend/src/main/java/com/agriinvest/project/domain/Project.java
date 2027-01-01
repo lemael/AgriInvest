@@ -48,7 +48,7 @@ public class Project {
 	@OrderColumn(name = "position")
 	private List<Expense> expenses = new ArrayList<>();
 
-	/** Total des demandes acceptées. */
+	/** Total des demandes acceptées, sans celles jamais versées. */
 	private BigDecimal fundedAmount = BigDecimal.ZERO;
 
 	@Enumerated(EnumType.STRING)
@@ -128,6 +128,12 @@ public class Project {
 			throw new BusinessRuleException("amount-above-need", "Le montant dépasse le reste à financer.");
 		}
 		fundedAmount = fundedAmount.add(amount);
+		updatedAt = Instant.now();
+	}
+
+	/** Rend un montant accepté qui n'a jamais été versé, même si le projet est retiré. */
+	public void release(BigDecimal amount) {
+		fundedAmount = fundedAmount.subtract(amount);
 		updatedAt = Instant.now();
 	}
 

@@ -32,7 +32,8 @@ Dernière mise à jour : 2027-01-01
 - Abonnements aux entreprises (BE-25)
 - Demandes d'investissement, envoi et annulation (BE-28)
 - Réponse de l'entreprise aux demandes et reste à financer (BE-29)
+- Suivi des versements (BE-30)
 
 ## État actuel
 
-Le backend permet de créer un compte, de se connecter et de se déconnecter. Une entreprise peut créer, modifier et consulter son profil. Un administrateur l'accepte ou le refuse, et les investisseurs voient les informations publiques des entreprises vérifiées. Une entreprise gère ses élevages, ses lots, leur mortalité, leur production et ses ventes, que les investisseurs ne voient pas. Si elle est vérifiée, elle peut publier un projet avec son besoin de financement ; les investisseurs le trouvent dans le catalogue, s'abonnent aux entreprises remplissent leur profil et demandent à investir, et l'entreprise accepte ou refuse leurs demandes. Les versements ne sont pas encore suivis (BE-30). `frontend/` et `infrastructure/` sont vides.
+Le backend permet de créer un compte, de se connecter et de se déconnecter. Une entreprise peut créer, modifier et consulter son profil. Un administrateur l'accepte ou le refuse, et les investisseurs voient les informations publiques des entreprises vérifiées. Une entreprise gère ses élevages, ses lots, leur mortalité, leur production et ses ventes, que les investisseurs ne voient pas. Si elle est vérifiée, elle peut publier un projet avec son besoin de financement ; les investisseurs le trouvent dans le catalogue, s'abonnent aux entreprises remplissent leur profil et demandent à investir, et l'entreprise accepte ou refuse leurs demandes. L'entreprise déclare les versements reçus, que l'investisseur confirme ou conteste. Les remboursements ne sont pas encore suivis (BE-31). `frontend/` et `infrastructure/` sont vides.
