@@ -37,6 +37,7 @@ Dernière mise à jour : 2027-01-01
 - Portefeuille de l'investisseur (BE-32)
 - Projet Vue 3 et tests de composants configurés (FE-01, FE-02)
 - Tests du frontend lancés par GitHub Actions (DO-07)
+- Styles et composants communs du frontend (FE-03)
 
 ## État actuel
 

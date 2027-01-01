@@ -10,7 +10,7 @@
 - Format : PWA, conçue d'abord pour le mobile
 - Code : `frontend/`
 
-Vue Router, Pinia, Tailwind CSS, Playwright et la PWA ne sont pas encore installés : chaque dépendance est ajoutée avec la tâche qui l'utilise.
+Vue Router, Pinia, Playwright et la PWA ne sont pas encore installés : chaque dépendance est ajoutée avec la tâche qui l'utilise.
 
 ## Commandes
 
@@ -78,6 +78,22 @@ liste d'onglets avec les informations suivantes :
 
 Dans le code, `@/` désigne `src/`.
 
+## Styles et composants
+
+Règles : [ADR-0019](../decisions/ADR-0019-frontend-style.md). Pour voir les couleurs et les composants : `npm run dev`, puis http://localhost:5173/styleguide.html. Cette page n'est pas dans l'application construite.
+
+| Composant | Usage |
+|---|---|
+| `AppButton` | Bouton `primary` ou `secondary`. `loading` le bloque pendant un envoi |
+| `TextField` | Champ avec nom, aide et erreur. `type`, `autocomplete` ou `required` vont à la zone de saisie |
+| `AlertMessage` | Message `info`, `success` ou `error`, lu par les lecteurs d'écran |
+
+- Utiliser seulement les couleurs de `src/styles/main.css`, par exemple `bg-leaf`. Une classe comme `bg-green-500` n'a aucun effet.
+- Écrire les classes en entier : Tailwind ne trouve pas un nom composé pendant l'exécution.
+- Toute nouvelle association de texte et de fond s'ajoute à `contrast.spec.ts`.
+- Boutons et champs : 48 px de haut au minimum, pour les doigts.
+- Tout nouveau composant commun s'ajoute à `src/styleguide/StyleGuide.vue`.
+
 ## Tests
 
 Développement en TDD : le test est écrit avant le code. Règles complètes dans [AGENTS.md](../../AGENTS.md). Les tests d'un dossier sont dans son sous-dossier `__tests__/`, avec des noms en `.spec.ts`. Ils utilisent Vitest, Vue Test Utils et un navigateur simulé (jsdom).
@@ -89,8 +105,3 @@ Les parcours complets sont testés dans `tests/e2e/`, à la racine du projet.
 Une seule application Vue, avec des pages réservées selon le rôle : investisseur, entreprise ou administrateur. Le backend contrôle toujours les droits : masquer une page ne suffit pas.
 
 Choix techniques : [ADR-0004](../decisions/ADR-0004-technical-choices.md).
-
-## À décider
-
-- Bibliothèque de composants, ou composants faits avec Tailwind CSS
-- Langues de l'interface : français seul ou français et anglais
