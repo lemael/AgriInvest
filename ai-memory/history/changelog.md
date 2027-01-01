@@ -12,6 +12,9 @@
 - BE-14 : lots d'animaux, avec un effectif calculé (ADR-0008)
 - BE-15 : déclarations de mortalité, annulables mais jamais effacées
 - Date du jour calculée à l'heure du Cameroun dans tout le backend
+- BE-16 : production d'un lot, œufs, lait et pesées (ADR-0009)
+- BE-17 : ventes d'animaux, retirées de l'effectif, et ventes de produits (ADR-0009)
+- Le code d'erreur `death-before-arrival` devient `date-before-arrival`, commun à toutes les dates d'un lot
 
 ## 2026-12-31
 

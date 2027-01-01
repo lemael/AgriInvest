@@ -22,7 +22,7 @@ public interface MortalityRecordRepository extends JpaRepository<MortalityRecord
 	List<BatchDeaths> countDeaths(Collection<UUID> batchIds);
 
 	@Query("select min(r.occurredOn) from MortalityRecord r where r.batchId = :batchId and r.cancelledAt is null")
-	Optional<LocalDate> findFirstDeath(UUID batchId);
+	Optional<LocalDate> findFirstDate(UUID batchId);
 
 	interface BatchDeaths {
 

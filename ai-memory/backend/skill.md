@@ -156,11 +156,18 @@ Une décision est refusée (409) si le dossier a changé (`company-changed`) ou 
 | `GET /api/v1/animal-batches/{batchId}/mortality-records?page=0&size=20` | `COMPANY` | Déclarations du lot, y compris annulées |
 | `PUT /api/v1/mortality-records/{id}/confirmed-cause` | `COMPANY` | Enregistre la cause confirmée. Corps : `confirmedCause` |
 | `POST /api/v1/mortality-records/{id}/cancel` | `COMPANY` | Annule une déclaration |
+| `POST /api/v1/animal-batches/{batchId}/production-records` | `COMPANY` | Enregistre des œufs, du lait ou une pesée |
+| `GET /api/v1/animal-batches/{batchId}/production-records?page=0&size=20` | `COMPANY` | Production du lot, y compris annulée |
+| `POST /api/v1/production-records/{id}/cancel` | `COMPANY` | Annule une production |
+| `POST /api/v1/livestock-farms/{farmId}/livestock-sales` | `COMPANY` | Enregistre une vente |
+| `GET /api/v1/livestock-farms/{farmId}/livestock-sales?page=0&size=20` | `COMPANY` | Ventes de l'élevage, y compris annulées |
+| `POST /api/v1/livestock-sales/{id}/cancel` | `COMPANY` | Annule une vente |
 
 - Il faut d'abord un profil d'entreprise, sinon 404 `company-not-found`.
-- Les données d'une autre entreprise donnent la même erreur 404 que des données inexistantes : `livestock-farm-not-found`, `animal-batch-not-found` ou `mortality-record-not-found`.
+- Les données d'une autre entreprise donnent la même erreur 404 que des données inexistantes : `livestock-farm-not-found`, `animal-batch-not-found`, `mortality-record-not-found`, `production-record-not-found` ou `livestock-sale-not-found`.
 - Espèces ou races incohérentes : 422 `unknown-species`, `unknown-breed`, `breed-species-mismatch` ou `species-not-in-farm`. Retirer une espèce utilisée par un lot : 409 `species-in-use`.
-- Effectif ou dates incohérents : 422 `not-enough-animals`, `initial-count-too-low` ou `death-before-arrival`. Déclaration déjà annulée : 409 `mortality-record-cancelled`.
+- Effectif ou dates incohérents : 422 `not-enough-animals`, `initial-count-too-low` ou `date-before-arrival`. Déjà annulé : 409 `mortality-record-cancelled`, `production-record-cancelled` ou `livestock-sale-cancelled`.
+- Production ou vente incohérente : 422 `production-fields-mismatch`, `sale-fields-mismatch`, `lost-quantity-too-high` ou `product-species-mismatch`. Changer l'espèce d'un lot utilisé : 409 `batch-in-use`. Règles : [ADR-0009](../decisions/ADR-0009-production-and-sales.md).
 - Avant de changer l'effectif d'un lot, le bloquer avec `AnimalBatchService.lock` ([ADR-0008](../decisions/ADR-0008-animal-count.md)).
 
 ## Vidéos

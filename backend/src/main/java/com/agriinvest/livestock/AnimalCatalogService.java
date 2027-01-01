@@ -6,6 +6,7 @@ import java.util.stream.Collectors;
 
 import com.agriinvest.livestock.SpeciesSummary.BreedSummary;
 import com.agriinvest.livestock.domain.AnimalBreed;
+import com.agriinvest.livestock.domain.AnimalSpecies;
 import com.agriinvest.livestock.persistence.AnimalBreedRepository;
 import com.agriinvest.livestock.persistence.AnimalSpeciesRepository;
 import com.agriinvest.shared.exception.BusinessRuleException;
@@ -36,6 +37,10 @@ public class AnimalCatalogService {
 				.map(found -> new SpeciesSummary(found.getCode(), found.getName(), found.getFarmingType(),
 						breedsBySpecies.getOrDefault(found.getCode(), List.of())))
 				.toList();
+	}
+
+	Set<FarmingType> farmingTypes(Set<String> speciesCodes) {
+		return species.findAllById(speciesCodes).stream().map(AnimalSpecies::getFarmingType).collect(Collectors.toSet());
 	}
 
 	/** Vérifie que les espèces et les races existent, et que chaque race correspond à une des espèces. */

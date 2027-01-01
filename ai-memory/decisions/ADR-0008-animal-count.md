@@ -19,4 +19,4 @@ Les performances d'un élevage doivent être crédibles pour un investisseur. Un
 
 - Toute opération qui change l'effectif bloque d'abord le lot dans la base (`AnimalBatchService.lock`), pour que deux déclarations simultanées ne dépassent pas le nombre d'animaux.
 - Le nombre initial et la date d'arrivée restent modifiables, mais doivent rester cohérents avec les morts déclarées. Ces changements ne laissent pas d'historique.
-- BE-17 doit retirer les ventes du calcul et ajouter le statut `SOLD`.
+- Les ventes et le statut `SOLD` sont ajoutés par l'[ADR-0009](ADR-0009-production-and-sales.md).
