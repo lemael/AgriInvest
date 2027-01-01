@@ -46,7 +46,8 @@ AgriInvest/
 │   │   ├── investor/
 │   │   ├── feed/
 │   │   ├── shared/
-│   │   │   └── exception/               gestion des erreurs
+│   │   │   ├── exception/               gestion des erreurs
+│   │   │   └── pagination/              format commun des listes
 │   │   └── investment/
 │   ├── src/main/resources/
 │   ├── src/test/java/com/agriinvest/    mêmes modules que main
@@ -88,6 +89,7 @@ Le backend centralise la gestion des erreurs dans `com.agriinvest.shared.excepti
 |---|---|---|
 | `ResourceNotFoundException` | 404 | La ressource n'existe pas |
 | `ForbiddenException` | 403 | L'utilisateur n'a pas le droit |
+| `OptimisticLockingFailureException` (Spring) | 409 | Deux modifications simultanées, code `concurrent-modification` |
 | `ConflictException` | 409 | Incompatible avec l'état actuel |
 | `BusinessRuleException` | 422 | Règle métier non respectée |
 
@@ -104,7 +106,7 @@ Le backend et le frontend ont chacun leur fichier `.env`. Aucune valeur sensible
 
 | Fichier | Contenu |
 |---|---|
-| `backend/.env` | Tous les secrets : accès à PostgreSQL, clés de signature, clés du stockage vidéo et des services externes |
+| `backend/.env` | Tous les secrets : accès à PostgreSQL, premier administrateur, clés de signature, clés du stockage vidéo et des services externes |
 | `frontend/.env` | Configuration publique seulement, par exemple l'adresse de l'API |
 
 - **Aucun secret dans `frontend/.env`** : ses valeurs sont intégrées au code envoyé au navigateur, donc lisibles par tous. Si une fonctionnalité a besoin d'un secret, elle passe par le backend.

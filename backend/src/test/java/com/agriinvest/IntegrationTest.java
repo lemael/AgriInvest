@@ -15,7 +15,9 @@ import org.springframework.context.annotation.Import;
  */
 @Target(ElementType.TYPE)
 @Retention(RetentionPolicy.RUNTIME)
-@SpringBootTest(webEnvironment = WebEnvironment.RANDOM_PORT)
+@SpringBootTest(webEnvironment = WebEnvironment.RANDOM_PORT, properties = {
+		"agriinvest.administrator.email=" + TestBrowser.ADMIN_EMAIL,
+		"agriinvest.administrator.password=" + TestBrowser.PASSWORD})
 @Import(PostgresTestConfiguration.class)
 public @interface IntegrationTest {
 }

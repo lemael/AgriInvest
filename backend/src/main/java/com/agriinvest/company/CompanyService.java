@@ -10,7 +10,7 @@ import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-/** L'entreprise est toujours retrouvée par son compte, jamais par un identifiant reçu du client. */
+/** Une entreprise qui gère son profil est retrouvée par son compte, jamais par un identifiant reçu du client. */
 @Service
 public class CompanyService {
 
@@ -48,13 +48,28 @@ public class CompanyService {
 		return profile(company);
 	}
 
+	/** Une entreprise non vérifiée donne la même erreur qu'une entreprise qui n'existe pas. */
+	@Transactional(readOnly = true)
+	public VerifiedCompany findVerified(UUID companyId) {
+		return companies.findByIdAndVerificationStatus(companyId, VerificationStatus.VERIFIED)
+				.map(CompanyService::verifiedCompany)
+				.orElseThrow(() -> new ResourceNotFoundException("company-not-found", "Cette entreprise n'existe pas."));
+	}
+
 	private Company load(UUID accountId) {
 		return companies.findByAccountId(accountId).orElseThrow(() -> new ResourceNotFoundException(
 				"company-not-found", "Vous n'avez pas encore créé le profil de votre entreprise."));
 	}
 
 	private static CompanyProfile profile(Company company) {
-		return new CompanyProfile(company.getId(), company.getCountry(), company.getDetails());
+		return new CompanyProfile(company.getId(), company.getCountry(), company.getVerificationStatus(),
+				company.getRejectionReason(), company.getDetails());
+	}
+
+	private static VerifiedCompany verifiedCompany(Company company) {
+		var details = company.getDetails();
+		return new VerifiedCompany(company.getId(), details.name(), details.sector(), details.city(), details.region(),
+				details.foundedOn(), details.employeeCount(), details.totalAreaHa(), details.website());
 	}
 
 	private static ConflictException companyAlreadyExists() {

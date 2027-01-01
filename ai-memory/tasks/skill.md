@@ -44,7 +44,7 @@
 - [x] BE-04 Ajouter le test qui vérifie les limites entre modules
 - [x] BE-05 Mettre en place la gestion des erreurs (`shared/exception/`)
 - [ ] BE-34 Mettre en place la documentation de l'API, avec les premières routes (BE-06)
-- [ ] BE-35 Mettre en place la pagination, avec la première liste (BE-12)
+- [x] BE-35 Mettre en place la pagination, avec la première liste (BE-33)
 
 ### `auth`
 
@@ -59,7 +59,7 @@
 - [x] BE-09 Créer, modifier et consulter le profil d'entreprise
 - [ ] BE-10 Photos et vidéos du profil **(D-11)**
 - [ ] BE-11 Chiffres de vente et historique financier **(D-14)**
-- [ ] BE-33 Vérification manuelle d'une entreprise par un administrateur avant publication, et profil visible par les investisseurs (ADR-0006)
+- [x] BE-33 Vérification manuelle d'une entreprise par un administrateur avant publication, et profil visible par les investisseurs (ADR-0006)
 
 ### `livestock`
 

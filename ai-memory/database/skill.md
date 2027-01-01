@@ -11,7 +11,7 @@
 | Table | Module | Contenu |
 |---|---|---|
 | `account` | `auth` | Compte : e-mail, hash du mot de passe, rôle, date de création |
-| `company` | `company` | Profil d'entreprise, lié à un seul compte par `account_id` (unique) |
+| `company` | `company` | Profil d'entreprise, lié à un seul compte par `account_id` (unique), et sa vérification : statut, motif de refus, dernière décision, `version` |
 
 `flyway_schema_history` est gérée par Flyway.
 
@@ -60,6 +60,7 @@ Entreprise agricole ou d'élevage qui présente ses activités et cherche des fi
 - Obligatoires : nom, forme juridique, secteur, ville et région. Le reste est facultatif.
 - `country` est un code à deux lettres, fixé à `CM` par le backend.
 - Téléphone au format international sans espace. Site web commençant par `https://` ou `http://`.
+- Statuts de vérification : `PENDING`, `VERIFIED`, `REJECTED`. Règles : [ADR-0007](../decisions/ADR-0007-company-verification.md).
 - Informations visibles par les investisseurs : [ADR-0006](../decisions/ADR-0006-company-profile-visibility.md).
 
 #### Données agricoles

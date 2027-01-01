@@ -34,6 +34,21 @@ public class AccountService {
 		if (role == AccountRole.ADMIN) {
 			throw new BusinessRuleException("role-not-allowed", "Ce type de compte ne peut pas être créé par inscription.");
 		}
+		return create(email, password, role);
+	}
+
+	/** Crée l'administrateur s'il n'existe pas. Ne donne jamais ce rôle à un compte déjà inscrit. */
+	void ensureAdministrator(String email, String password) {
+		var existing = accounts.findByEmail(normalize(email));
+		if (existing.isEmpty()) {
+			create(email, password, AccountRole.ADMIN);
+		}
+		else if (existing.get().getRole() != AccountRole.ADMIN) {
+			throw new IllegalStateException("ADMIN_EMAIL est déjà utilisé par un compte qui n'est pas administrateur.");
+		}
+	}
+
+	private AccountSummary create(String email, String password, AccountRole role) {
 		if (password.getBytes(StandardCharsets.UTF_8).length > MAX_PASSWORD_BYTES) {
 			throw new BusinessRuleException("password-too-long", "Le mot de passe est trop long.");
 		}

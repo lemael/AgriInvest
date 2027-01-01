@@ -2,6 +2,7 @@ package com.agriinvest.company;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
+import java.util.Objects;
 
 import jakarta.persistence.Embeddable;
 import jakarta.persistence.EnumType;
@@ -87,6 +88,16 @@ public record CompanyDetails(
 		email = clean(email);
 		website = clean(website);
 		managerName = clean(managerName);
+	}
+
+	/** Vrai si les informations contrôlées par l'administrateur sont identiques. */
+	public boolean hasSameIdentityAs(CompanyDetails other) {
+		return Objects.equals(name, other.name)
+				&& legalForm == other.legalForm
+				&& Objects.equals(registrationNumber, other.registrationNumber)
+				&& Objects.equals(taxNumber, other.taxNumber)
+				&& Objects.equals(managerName, other.managerName)
+				&& Objects.equals(website, other.website);
 	}
 
 	private static String clean(String text) {
