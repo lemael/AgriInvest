@@ -57,7 +57,7 @@ Package racine : `com.agriinvest`. Un package par module. Les modules sont valid
 | `investor` | Profil d'investisseur et abonnements aux entreprises | `auth`, `company` |
 | `livestock` | Élevages, lots, mortalité, production, ventes, espèces et races | `auth`, `company` |
 | `agriculture` (après la première version) | Terrains, cultures, production et ventes agricoles | `company` |
-| `project` | Projets et besoins de financement (catalogue) | `company` |
+| `project` | Projets et besoins de financement (catalogue) | `auth`, `company` |
 | `feed` | Annonces vidéo et fil de découverte | `company`, `project` |
 | `investment` | Demandes, investissements, suivi et portefeuille | `investor`, `project` |
 
@@ -88,7 +88,7 @@ Seules les classes à la racine du package sont utilisables par les autres modul
 - Chaque nouveau module a un `package-info.java` qui déclare ses dépendances autorisées, selon le tableau des modules :
 
 ```java
-@ApplicationModule(allowedDependencies = {"company", "shared"})
+@ApplicationModule(allowedDependencies = {"auth", "company", "shared"})
 package com.agriinvest.project;
 ```
 
@@ -169,6 +169,21 @@ Une décision est refusée (409) si le dossier a changé (`company-changed`) ou 
 - Effectif ou dates incohérents : 422 `not-enough-animals`, `initial-count-too-low` ou `date-before-arrival`. Déjà annulé : 409 `mortality-record-cancelled`, `production-record-cancelled` ou `livestock-sale-cancelled`.
 - Production ou vente incohérente : 422 `production-fields-mismatch`, `sale-fields-mismatch`, `lost-quantity-too-high` ou `product-species-mismatch`. Changer l'espèce d'un lot utilisé : 409 `batch-in-use`. Règles : [ADR-0009](../decisions/ADR-0009-production-and-sales.md).
 - Avant de changer l'effectif d'un lot, le bloquer avec `AnimalBatchService.lock` ([ADR-0008](../decisions/ADR-0008-animal-count.md)).
+
+## API `project`
+
+Réservée au rôle `COMPANY`, pour ses propres projets.
+
+| Route | Effet |
+|---|---|
+| `POST /api/v1/companies/me/projects` | Crée un brouillon |
+| `GET /api/v1/companies/me/projects?page=0&size=20` | Ses projets, du plus récent au plus ancien |
+| `GET /api/v1/companies/me/projects/{id}` | Lit un projet. 404 `project-not-found` s'il n'existe pas ou appartient à une autre entreprise |
+| `PUT /api/v1/companies/me/projects/{id}` | Modifie un brouillon |
+| `POST /api/v1/companies/me/projects/{id}/publish` | Publie. 422 `company-not-verified` si l'entreprise n'est pas vérifiée |
+| `POST /api/v1/companies/me/projects/{id}/withdraw` | Retire définitivement un projet publié |
+
+Action interdite par le statut : 409 `project-not-draft` ou `project-not-published`. Règles : [ADR-0010](../decisions/ADR-0010-project-publication.md).
 
 ## Vidéos
 
