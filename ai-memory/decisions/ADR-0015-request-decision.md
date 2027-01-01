@@ -7,7 +7,7 @@
 ## Décision
 
 - **Montant entier ou refus** : l'entreprise accepte toute la demande ou la refuse avec un motif, que l'investisseur peut lire. Il peut ensuite envoyer une nouvelle demande.
-- **Coordonnées après l'accord** : l'entreprise voit le nom, le type, la ville et le pays de l'investisseur. Le téléphone et l'e-mail apparaissent seulement après l'acceptation.
+- **Coordonnées après l'accord** : l'entreprise voit le nom, le type, la ville et le pays de l'investisseur. Le téléphone et l'e-mail apparaissent seulement après l'acceptation, et restent visibles pendant le prêt.
 - Une décision est définitive, sauf si l'argent n'est jamais versé ([ADR-0016](ADR-0016-disbursements.md)).
 - **Reste à financer** : montant recherché moins les demandes acceptées. Une acceptation ne peut jamais le dépasser.
 - **Projet entièrement financé** : il quitte la liste du catalogue, mais reste lisible par son adresse. Il ne reçoit plus de demande.

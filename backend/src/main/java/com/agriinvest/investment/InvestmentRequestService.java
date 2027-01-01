@@ -11,7 +11,6 @@ import com.agriinvest.investor.InvestorService;
 import com.agriinvest.project.ProjectCatalogService;
 import com.agriinvest.project.ProjectReference;
 import com.agriinvest.shared.exception.ConflictException;
-import com.agriinvest.shared.exception.ResourceNotFoundException;
 import com.agriinvest.shared.pagination.PageResponse;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.data.domain.PageRequest;
@@ -27,13 +26,15 @@ public class InvestmentRequestService {
 	private static final Sort LATEST_FIRST = Sort.by("createdAt", "id").descending();
 
 	private final InvestmentRequestRepository requests;
+	private final RequestAccess access;
 	private final InvestorService investors;
 	private final ProjectCatalogService catalog;
 	private final DisbursementService disbursements;
 
-	InvestmentRequestService(InvestmentRequestRepository requests, InvestorService investors,
+	InvestmentRequestService(InvestmentRequestRepository requests, RequestAccess access, InvestorService investors,
 			ProjectCatalogService catalog, DisbursementService disbursements) {
 		this.requests = requests;
+		this.access = access;
 		this.investors = investors;
 		this.catalog = catalog;
 		this.disbursements = disbursements;
@@ -57,7 +58,7 @@ public class InvestmentRequestService {
 			throw alreadyPending();
 		}
 		return summary(request, new ProjectReference(projectId, project.details().title(), true),
-				DisbursementTotals.NONE);
+				PaymentTotals.NONE);
 	}
 
 	/** {@code REPEATABLE_READ} garantit que les demandes et les projets sont lus dans le même état de la base. */
@@ -69,16 +70,15 @@ public class InvestmentRequestService {
 				.collect(Collectors.toMap(ProjectReference::id, Function.identity()));
 		var totals = disbursements.totals(found.map(InvestmentRequest::getId).toList());
 		return PageResponse.of(found, request -> summary(request, projectsById.get(request.getProjectId()),
-				totals.getOrDefault(request.getId(), DisbursementTotals.NONE)));
+				totals.getOrDefault(request.getId(), PaymentTotals.NONE)));
 	}
 
 	@Transactional
 	public InvestmentRequestSummary cancel(UUID accountId, UUID requestId) {
-		var request = requests.findByIdAndInvestorId(requestId, investors.findByAccount(accountId).id()).orElseThrow(
-				() -> new ResourceNotFoundException("investment-request-not-found", "Cette demande n'existe pas."));
+		var request = access.sent(accountId, requestId);
 		request.cancel();
 		return summary(request, catalog.findReferences(List.of(request.getProjectId())).getFirst(),
-				DisbursementTotals.NONE);
+				PaymentTotals.NONE);
 	}
 
 	private boolean hasPendingRequest(UUID investorId, UUID projectId) {
@@ -86,7 +86,7 @@ public class InvestmentRequestService {
 	}
 
 	private static InvestmentRequestSummary summary(InvestmentRequest request, ProjectReference project,
-			DisbursementTotals totals) {
+			PaymentTotals totals) {
 		return new InvestmentRequestSummary(request.getId(), request.getAmount(), request.getCurrency(),
 				request.getStatus(), request.getCreatedAt(), request.getCancelledAt(), request.getDecidedAt(),
 				request.getRejectionReason(), request.getUnpaidAt(), totals, project);

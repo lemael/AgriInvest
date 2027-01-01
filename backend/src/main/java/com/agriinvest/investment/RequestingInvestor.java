@@ -8,7 +8,7 @@ public record RequestingInvestor(InvestorType type, String name, String firstNam
 		String phone, String email) {
 
 	static RequestingInvestor of(InvestorIdentity identity, InvestmentRequestStatus status) {
-		var accepted = status == InvestmentRequestStatus.ACCEPTED;
+		var accepted = status == InvestmentRequestStatus.ACCEPTED || status == InvestmentRequestStatus.LENT;
 		var details = identity.details();
 		return new RequestingInvestor(details.type(), details.name(), details.firstName(), details.city(),
 				details.country(), accepted ? details.phone() : null, accepted ? identity.email() : null);

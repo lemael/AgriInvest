@@ -1,6 +1,7 @@
 package com.agriinvest.investment;
 
-public enum DisbursementStatus {
+/** Statut d'un versement ou d'un remboursement, déclaré par l'entreprise. */
+public enum PaymentStatus {
 	/** Attend la réponse de l'investisseur. */
 	DECLARED,
 	CONFIRMED,

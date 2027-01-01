@@ -41,7 +41,7 @@ public record TestCompany(TestBrowser browser, TestBrowser admin, String id) {
 		return publish(title, amount, 12, "AT_END");
 	}
 
-	String publish(String title, long amount, int durationMonths, String repaymentMode) {
+	public String publish(String title, long amount, int durationMonths, String repaymentMode) {
 		var project = draft(title, amount, durationMonths, repaymentMode);
 		browser.post(MY_PROJECTS + "/" + project + "/publish").expectStatus().isOk();
 		return project;

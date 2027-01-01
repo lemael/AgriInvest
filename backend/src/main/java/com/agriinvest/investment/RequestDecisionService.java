@@ -13,7 +13,6 @@ import com.agriinvest.investor.InvestorIdentity;
 import com.agriinvest.investor.InvestorService;
 import com.agriinvest.project.ProjectService;
 import com.agriinvest.shared.exception.ConflictException;
-import com.agriinvest.shared.exception.ResourceNotFoundException;
 import com.agriinvest.shared.pagination.PageResponse;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Sort;
@@ -32,13 +31,15 @@ public class RequestDecisionService {
 			EnumSet.of(InvestmentRequestStatus.CANCELLED));
 
 	private final InvestmentRequestRepository requests;
+	private final RequestAccess access;
 	private final InvestorService investors;
 	private final ProjectService projects;
 	private final DisbursementService disbursements;
 
-	RequestDecisionService(InvestmentRequestRepository requests, InvestorService investors, ProjectService projects,
-			DisbursementService disbursements) {
+	RequestDecisionService(InvestmentRequestRepository requests, RequestAccess access, InvestorService investors,
+			ProjectService projects, DisbursementService disbursements) {
 		this.requests = requests;
+		this.access = access;
 		this.investors = investors;
 		this.projects = projects;
 		this.disbursements = disbursements;
@@ -58,14 +59,13 @@ public class RequestDecisionService {
 				.collect(Collectors.toMap(InvestorIdentity::id, Function.identity()));
 		var totals = disbursements.totals(found.map(InvestmentRequest::getId).toList());
 		return PageResponse.of(found, request -> received(request, investorsById.get(request.getInvestorId()),
-				totals.getOrDefault(request.getId(), DisbursementTotals.NONE)));
+				totals.getOrDefault(request.getId(), PaymentTotals.NONE)));
 	}
 
 	/** Accepte le montant entier. */
 	@Transactional
 	public ReceivedRequest accept(UUID accountId, UUID projectId, UUID requestId) {
-		projects.lock(accountId, projectId);
-		var request = load(projectId, requestId);
+		var request = access.receivedLocked(accountId, projectId, requestId);
 		request.accept();
 		projects.fund(accountId, projectId, request.getAmount());
 		return received(request);
@@ -74,8 +74,7 @@ public class RequestDecisionService {
 	/** Reste possible si le projet est retiré ou si l'entreprise n'est plus vérifiée. */
 	@Transactional
 	public ReceivedRequest reject(UUID accountId, UUID projectId, UUID requestId, String reason) {
-		projects.find(accountId, projectId);
-		var request = load(projectId, requestId);
+		var request = access.received(accountId, projectId, requestId);
 		request.reject(reason);
 		return received(request);
 	}
@@ -83,8 +82,7 @@ public class RequestDecisionService {
 	/** L'argent n'est jamais arrivé : le montant redevient disponible pour d'autres investisseurs. */
 	@Transactional
 	public ReceivedRequest markUnpaid(UUID accountId, UUID projectId, UUID requestId) {
-		projects.lock(accountId, projectId);
-		var request = load(projectId, requestId);
+		var request = access.receivedLocked(accountId, projectId, requestId);
 		request.markUnpaid();
 		if (disbursements.totals(requestId).total().signum() > 0) {
 			throw new ConflictException("disbursement-exists",
@@ -94,18 +92,13 @@ public class RequestDecisionService {
 		return received(request);
 	}
 
-	private InvestmentRequest load(UUID projectId, UUID requestId) {
-		return requests.findByIdAndProjectId(requestId, projectId).orElseThrow(
-				() -> new ResourceNotFoundException("investment-request-not-found", "Cette demande n'existe pas."));
-	}
-
 	private ReceivedRequest received(InvestmentRequest request) {
 		return received(request, investors.findIdentities(List.of(request.getInvestorId())).getFirst(),
 				disbursements.totals(request.getId()));
 	}
 
 	private static ReceivedRequest received(InvestmentRequest request, InvestorIdentity investor,
-			DisbursementTotals totals) {
+			PaymentTotals totals) {
 		return new ReceivedRequest(request.getId(), request.getAmount(), request.getCurrency(), request.getStatus(),
 				request.getCreatedAt(), request.getDecidedAt(), request.getRejectionReason(),
 				request.getUnpaidAt(), totals,

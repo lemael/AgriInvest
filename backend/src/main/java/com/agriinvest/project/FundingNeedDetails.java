@@ -1,6 +1,7 @@
 package com.agriinvest.project;
 
 import java.math.BigDecimal;
+import java.math.RoundingMode;
 import java.util.List;
 
 import com.agriinvest.shared.number.Decimals;
@@ -49,5 +50,11 @@ public record FundingNeedDetails(
 
 	public FundingNeedDetails {
 		interestRatePercent = Decimals.normalize(interestRatePercent);
+	}
+
+	/** Somme prêtée plus les intérêts, arrondie au franc car le franc CFA n'a pas de décimales. */
+	public BigDecimal totalToRepay(BigDecimal lent) {
+		var interest = lent.multiply(interestRatePercent).movePointLeft(2);
+		return lent.add(interest).setScale(0, RoundingMode.HALF_UP);
 	}
 }

@@ -277,6 +277,27 @@ Pour l'entreprise, le début des routes est `/api/v1/companies/me/projects/{proj
 
 Règles : [ADR-0016](../decisions/ADR-0016-disbursements.md).
 
+### Prêts et remboursements
+
+Mêmes débuts de routes que pour les versements.
+
+| Route | Rôle | Effet |
+|---|---|---|
+| `POST …/close-disbursements` | `COMPANY` | Clôture les versements et commence le prêt |
+| `GET …/loan` | Les deux | Prêt, statut, reste à rembourser et échéances. 404 `loan-not-found` avant la clôture |
+| `POST …/repayments` | `COMPANY` | Déclare un remboursement. Corps : `amount`, `repaidOn` |
+| `POST …/repayments/{id}/cancel` | `COMPANY` | Annule un remboursement pas encore confirmé |
+| `POST …/repayments/{id}/confirm` | `INVESTOR` | Confirme |
+| `POST …/repayments/{id}/dispute` | `INVESTOR` | Conteste. Corps : `reason` |
+| `GET …/repayments?page=0&size=20` | Les deux | Historique, même annulé, le plus récent d'abord |
+
+- Clôture refusée : 409 `disbursement-unanswered`, `no-confirmed-disbursement` ou `investment-request-not-accepted`.
+- Remboursement refusé : 422 `amount-above-remaining` ou `date-before-loan`. Déjà confirmé ou annulé : 409 `repayment-closed`.
+- `DeclaredPayment` porte les règles communes aux versements et aux remboursements.
+- `RequestAccess` retrouve une demande en vérifiant son propriétaire : l'utiliser pour toute nouvelle action sur une demande.
+
+Règles : [ADR-0017](../decisions/ADR-0017-loans-and-repayments.md).
+
 ## Vidéos
 
 - Fichiers dans un stockage objet ; PostgreSQL ne contient que leurs métadonnées.
