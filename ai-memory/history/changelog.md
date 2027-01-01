@@ -20,6 +20,7 @@
 - BE-23 : catalogue des projets avec filtres (ADR-0012)
 - La région d'une entreprise devient une valeur de la liste des dix régions du Cameroun
 - Correction : l'erreur d'un paramètre d'URL illisible ne répète plus la valeur reçue
+- BE-24 : profil d'investisseur, module `investor` ; demandé seulement pour investir (ADR-0013)
 
 ## 2026-12-31
 

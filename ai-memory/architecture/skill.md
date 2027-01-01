@@ -50,7 +50,8 @@ AgriInvest/
 │   │   │   ├── number/                  nombres décimaux
 │   │   │   ├── pagination/              format commun des listes
 │   │   │   ├── text/                    nettoyage des textes saisis
-│   │   │   └── time/                    date du jour au Cameroun
+│   │   │   ├── time/                    date du jour au Cameroun
+│   │   │   └── validation/              contraintes communes (pays)
 │   │   └── investment/
 │   ├── src/main/resources/
 │   ├── src/test/java/com/agriinvest/    mêmes modules que main
