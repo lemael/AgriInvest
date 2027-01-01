@@ -3,6 +3,7 @@ package com.agriinvest;
 import java.io.IOException;
 import java.util.List;
 import java.util.Map;
+import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.stream.Collectors;
 
@@ -42,6 +43,20 @@ public class TestBrowser {
 
 	public RestTestClient.ResponseSpec post(String uri, Object body) {
 		return client.post().uri(uri).contentType(MediaType.APPLICATION_JSON).body(body).exchange();
+	}
+
+	public RestTestClient.ResponseSpec put(String uri, Object body) {
+		return client.put().uri(uri).contentType(MediaType.APPLICATION_JSON).body(body).exchange();
+	}
+
+	/** Crée un nouveau compte avec ce rôle et le connecte. */
+	public TestBrowser signUpAs(String role) {
+		var email = UUID.randomUUID() + "@example.com";
+		var password = "un-mot-de-passe-solide";
+		post("/api/v1/auth/register", Map.of("email", email, "password", password, "role", role))
+				.expectStatus().isCreated();
+		post("/api/v1/auth/login", Map.of("email", email, "password", password)).expectStatus().isOk();
+		return this;
 	}
 
 	/** Valeur actuelle d'un cookie, ou {@code null}. */

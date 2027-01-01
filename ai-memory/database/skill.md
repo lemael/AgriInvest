@@ -11,6 +11,7 @@
 | Table | Module | Contenu |
 |---|---|---|
 | `account` | `auth` | Compte : e-mail, hash du mot de passe, rôle, date de création |
+| `company` | `company` | Profil d'entreprise, lié à un seul compte par `account_id` (unique) |
 
 `flyway_schema_history` est gérée par Flyway.
 
@@ -32,7 +33,7 @@
 
 ## Entités
 
-Description métier. Les noms de champs et les types sont des propositions, à valider avant la première migration.
+Description métier. Sauf pour `Company`, déjà créée, les noms de champs et les types sont des propositions, à valider avant la migration qui crée la table.
 
 ### Entreprise (`Company`)
 
@@ -42,19 +43,24 @@ Entreprise agricole ou d'élevage qui présente ses activités et cherche des fi
 |---|---|---|---|
 | Identifiant | `id` | UUID | |
 | Nom | `name` | texte | AgroPlus SARL |
-| Forme juridique | `legal_form` | liste | SARL, SA, entreprise individuelle |
-| Secteur d'activité | `sector` | liste | Agriculture, élevage |
+| Forme juridique | `legal_form` | liste | `SOLE_PROPRIETORSHIP` (entreprise individuelle), `SARL`, `SA`, `SAS`, `COOPERATIVE`, `GIC` (groupe d'initiative commune), `OTHER` |
+| Secteur d'activité | `sector` | liste | `AGRICULTURE`, `LIVESTOCK` |
 | Sous-secteur | `sub_sector` | texte | Culture du maïs, élevage de poulets |
-| Date de création | `founded_on` | date | 2022 |
+| Date de création | `founded_on` | date | 2022-03-15 |
 | Numéro d'enregistrement | `registration_number` | texte | RCCM ou autre registre |
 | Numéro fiscal | `tax_number` | texte | |
 | Adresse | `city`, `region`, `country` | texte | |
 | Téléphone | `phone` | texte | +237... |
 | E-mail | `email` | texte | contact@agroplus.com |
-| Site web | `website` | texte | www.agroplus.com |
+| Site web | `website` | texte | https://www.agroplus.com |
 | Responsable | `manager_name` | texte | Nom du directeur |
 | Nombre d'employés | `employee_count` | entier | 15 |
 | Superficie totale | `total_area_ha` | décimal | 20 hectares |
+
+- Obligatoires : nom, forme juridique, secteur, ville et région. Le reste est facultatif.
+- `country` est un code à deux lettres, fixé à `CM` par le backend.
+- Téléphone au format international sans espace. Site web commençant par `https://` ou `http://`.
+- Informations visibles par les investisseurs : [ADR-0006](../decisions/ADR-0006-company-profile-visibility.md).
 
 #### Données agricoles
 
@@ -331,7 +337,7 @@ Déduits de la description du produit, à valider avant de créer des tables :
 
 ## À décider
 
-- Données d'entreprise visibles par les investisseurs et données privées (numéro fiscal, clients, coûts)
+- Résultats financiers et indicateurs d'élevage visibles par les investisseurs (D-14)
 - Données agricoles à suivre (reportées après la première version)
 - Vérification de l'identité des investisseurs et des entreprises
 - Modèle de données
