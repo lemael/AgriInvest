@@ -30,7 +30,7 @@
 
 À traiter avec un juriste, avant toute ouverture au public. Contexte : [ADR-0005](../decisions/ADR-0005-launch-country-cameroon.md).
 
-- [ ] JU-01 Faire confirmer si AgriInvest doit obtenir l'agrément de la COSUMAF et l'avis de la COBAC
+- [ ] JU-01 Faire confirmer si AgriInvest doit obtenir l'agrément de la COSUMAF et l'avis de la COBAC, et vérifier les limites légales des taux d'intérêt (ADR-0011)
 - [ ] JU-02 Vérifier les obligations de la loi camerounaise sur les données personnelles
 - [ ] JU-03 Faire rédiger les conditions d'utilisation, la politique de confidentialité et le modèle de contrat de prêt
 
@@ -79,7 +79,7 @@
 ### `project`
 
 - [x] BE-21 Créer, modifier et publier un projet
-- [ ] BE-22 Besoin de financement : montant, utilisation des fonds, conditions ; obligatoire pour publier un projet (ADR-0010)
+- [x] BE-22 Besoin de financement : montant, utilisation des fonds, conditions ; obligatoire pour publier un projet (ADR-0010)
 - [ ] BE-23 Catalogue des besoins de financement, avec filtres ; seulement les projets publiés d'entreprises vérifiées (ADR-0010)
 
 ### `investor` et `feed`

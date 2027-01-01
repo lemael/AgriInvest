@@ -3,6 +3,7 @@ package com.agriinvest.project.web;
 import java.util.UUID;
 
 import com.agriinvest.auth.AccountSummary;
+import com.agriinvest.project.FundingNeedDetails;
 import com.agriinvest.project.ProjectDetails;
 import com.agriinvest.project.ProjectService;
 import com.agriinvest.project.ProjectSummary;
@@ -57,6 +58,12 @@ class ProjectController {
 	ProjectSummary update(@AuthenticationPrincipal AccountSummary account, @PathVariable UUID id,
 			@Valid @RequestBody ProjectDetails details) {
 		return projects.update(account.id(), id, details);
+	}
+
+	@PutMapping("/{id}/funding-need")
+	ProjectSummary setFundingNeed(@AuthenticationPrincipal AccountSummary account, @PathVariable UUID id,
+			@Valid @RequestBody FundingNeedDetails need) {
+		return projects.setFundingNeed(account.id(), id, need);
 	}
 
 	@PostMapping("/{id}/publish")

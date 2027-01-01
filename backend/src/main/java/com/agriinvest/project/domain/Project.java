@@ -1,11 +1,20 @@
 package com.agriinvest.project.domain;
 
+import java.math.BigDecimal;
 import java.time.Instant;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.UUID;
 
+import com.agriinvest.project.Expense;
+import com.agriinvest.project.FundingNeedDetails;
+import com.agriinvest.project.FundingNeedSummary;
 import com.agriinvest.project.ProjectDetails;
 import com.agriinvest.project.ProjectStatus;
+import com.agriinvest.shared.exception.BusinessRuleException;
 import com.agriinvest.shared.exception.ConflictException;
+import jakarta.persistence.CollectionTable;
+import jakarta.persistence.ElementCollection;
 import jakarta.persistence.Embedded;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
@@ -13,6 +22,8 @@ import jakarta.persistence.Enumerated;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.OrderColumn;
 import jakarta.persistence.Version;
 
 /** Brouillon, puis publié, puis retiré, sans retour en arrière. Seul un brouillon peut être modifié. */
@@ -27,6 +38,15 @@ public class Project {
 
 	@Embedded
 	private ProjectDetails details;
+
+	/** Absent tant que l'entreprise n'a pas saisi son besoin de financement. */
+	@Embedded
+	private LoanTerms loanTerms;
+
+	@ElementCollection
+	@CollectionTable(name = "project_expense", joinColumns = @JoinColumn(name = "project_id"))
+	@OrderColumn(name = "position")
+	private List<Expense> expenses = new ArrayList<>();
 
 	@Enumerated(EnumType.STRING)
 	private ProjectStatus status;
@@ -59,8 +79,29 @@ public class Project {
 		this.updatedAt = Instant.now();
 	}
 
+	public void setFundingNeed(FundingNeedDetails need) {
+		requireDraft();
+		if (need.minimumInvestment().compareTo(need.amount()) > 0) {
+			throw new BusinessRuleException("minimum-above-amount",
+					"Le montant minimum ne peut pas dépasser le montant recherché.");
+		}
+		var total = need.expenses().stream().map(Expense::amount).reduce(BigDecimal.ZERO, BigDecimal::add);
+		if (total.compareTo(need.amount()) != 0) {
+			throw new BusinessRuleException("expenses-total-mismatch",
+					"Le total des dépenses doit être égal au montant recherché.");
+		}
+		loanTerms = LoanTerms.of(need);
+		expenses.clear();
+		expenses.addAll(need.expenses());
+		updatedAt = Instant.now();
+	}
+
 	public void publish() {
 		requireDraft();
+		if (loanTerms == null) {
+			throw new BusinessRuleException("funding-need-missing",
+					"Indiquez le besoin de financement avant de publier le projet.");
+		}
 		status = ProjectStatus.PUBLISHED;
 		publishedAt = Instant.now();
 		updatedAt = publishedAt;
@@ -87,6 +128,17 @@ public class Project {
 
 	public ProjectDetails getDetails() {
 		return details;
+	}
+
+	/** {@code null} tant que le besoin de financement n'est pas saisi. */
+	public FundingNeedSummary getFundingNeed() {
+		if (loanTerms == null) {
+			return null;
+		}
+		var need = new FundingNeedDetails(loanTerms.amount(), loanTerms.minimumInvestment(),
+				loanTerms.interestRatePercent(), loanTerms.durationMonths(), loanTerms.repaymentMode(),
+				List.copyOf(expenses));
+		return new FundingNeedSummary(need, loanTerms.totalToRepay(), loanTerms.currency());
 	}
 
 	public ProjectStatus getStatus() {

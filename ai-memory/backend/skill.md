@@ -179,11 +179,12 @@ Réservée au rôle `COMPANY`, pour ses propres projets.
 | `POST /api/v1/companies/me/projects` | Crée un brouillon |
 | `GET /api/v1/companies/me/projects?page=0&size=20` | Ses projets, du plus récent au plus ancien |
 | `GET /api/v1/companies/me/projects/{id}` | Lit un projet. 404 `project-not-found` s'il n'existe pas ou appartient à une autre entreprise |
-| `PUT /api/v1/companies/me/projects/{id}` | Modifie un brouillon |
-| `POST /api/v1/companies/me/projects/{id}/publish` | Publie. 422 `company-not-verified` si l'entreprise n'est pas vérifiée |
+| `PUT /api/v1/companies/me/projects/{id}` | Modifie le titre et la description d'un brouillon |
+| `PUT /api/v1/companies/me/projects/{id}/funding-need` | Enregistre le besoin de financement d'un brouillon |
+| `POST /api/v1/companies/me/projects/{id}/publish` | Publie. 422 `company-not-verified` ou `funding-need-missing` |
 | `POST /api/v1/companies/me/projects/{id}/withdraw` | Retire définitivement un projet publié |
 
-Action interdite par le statut : 409 `project-not-draft` ou `project-not-published`. Règles : [ADR-0010](../decisions/ADR-0010-project-publication.md).
+Action interdite par le statut : 409 `project-not-draft` ou `project-not-published`. Besoin incohérent : 422 `expenses-total-mismatch` ou `minimum-above-amount`. Règles : [ADR-0010](../decisions/ADR-0010-project-publication.md) et [ADR-0011](../decisions/ADR-0011-funding-need.md).
 
 ## Vidéos
 

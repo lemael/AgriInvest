@@ -54,6 +54,13 @@ public class ProjectService {
 	}
 
 	@Transactional
+	public ProjectSummary setFundingNeed(UUID accountId, UUID projectId, FundingNeedDetails need) {
+		var project = load(accountId, projectId);
+		project.setFundingNeed(need);
+		return summary(project);
+	}
+
+	@Transactional
 	public ProjectSummary publish(UUID accountId, UUID projectId) {
 		var project = load(accountId, projectId);
 		if (companies.findByAccount(accountId).verificationStatus() != VerificationStatus.VERIFIED) {
@@ -77,7 +84,7 @@ public class ProjectService {
 	}
 
 	private static ProjectSummary summary(Project project) {
-		return new ProjectSummary(project.getId(), project.getStatus(), project.getDetails(), project.getPublishedAt(),
-				project.getWithdrawnAt());
+		return new ProjectSummary(project.getId(), project.getStatus(), project.getDetails(), project.getFundingNeed(),
+				project.getPublishedAt(), project.getWithdrawnAt());
 	}
 }
