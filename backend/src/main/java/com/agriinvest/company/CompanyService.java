@@ -71,6 +71,13 @@ public class CompanyService {
 				.map(CompanyService::verifiedCompany).toList();
 	}
 
+	/** Aucun contrôle d'accès n'est fait ici : à n'utiliser que pour des entreprises déjà liées au compte. */
+	@Transactional(readOnly = true)
+	public List<CompanyReference> findReferences(Collection<UUID> companyIds) {
+		return companies.findAllById(companyIds).stream().map(company -> new CompanyReference(company.getId(),
+				company.getDetails().name(), company.getVerificationStatus() == VerificationStatus.VERIFIED)).toList();
+	}
+
 	private Company load(UUID accountId) {
 		return companies.findByAccountId(accountId).orElseThrow(() -> new ResourceNotFoundException(
 				"company-not-found", "Vous n'avez pas encore créé le profil de votre entreprise."));

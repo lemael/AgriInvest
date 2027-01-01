@@ -26,6 +26,7 @@
 - BE-29 : l'entreprise accepte ou refuse une demande ; reste à financer calculé, et projet entièrement financé retiré de la liste du catalogue (ADR-0015)
 - BE-30 : versements déclarés par l'entreprise et confirmés ou contestés par l'investisseur ; une demande jamais versée rend son montant au projet (ADR-0016)
 - BE-31 : prêt créé à la clôture des versements, échéancier, remboursements et retards (ADR-0017)
+- BE-32 : portefeuille de l'investisseur, avec totaux et liste de ses investissements (ADR-0018)
 
 ## 2026-12-31
 

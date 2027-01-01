@@ -6,6 +6,7 @@ import java.util.UUID;
 import java.util.function.Function;
 import java.util.stream.Collectors;
 
+import com.agriinvest.company.CompanyReference;
 import com.agriinvest.company.CompanyService;
 import com.agriinvest.company.VerifiedCompany;
 import com.agriinvest.project.domain.Project;
@@ -64,6 +65,18 @@ public class ProjectCatalogService {
 		return found.stream().map(project -> new ProjectReference(project.getId(), project.getDetails().title(),
 				project.getStatus() == ProjectStatus.PUBLISHED && verifiedCompanyIds.contains(project.getCompanyId())))
 				.toList();
+	}
+
+	/** Projets avec leur entreprise, même retirés ou plus vérifiés. Réservé aux projets que l'investisseur a financés. */
+	public List<FundedProject> findFunded(Collection<UUID> projectIds) {
+		var found = projects.findAllById(projectIds);
+		var companiesById = companies.findReferences(found.stream().map(Project::getCompanyId).toList()).stream()
+				.collect(Collectors.toMap(CompanyReference::id, Function.identity()));
+		return found.stream().map(project -> {
+			var company = companiesById.get(project.getCompanyId());
+			return new FundedProject(project.getId(), project.getDetails().title(),
+					project.getStatus() == ProjectStatus.PUBLISHED && company.verified(), company);
+		}).toList();
 	}
 
 	private static CatalogProject catalogProject(Project project, VerifiedCompany company) {

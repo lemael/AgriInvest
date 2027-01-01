@@ -95,7 +95,7 @@
 - [x] BE-29 Accepter ou refuser une demande, et reste à financer d'un projet (ADR-0014)
 - [x] BE-30 Suivi des investissements et historique des versements déclarés par l'entreprise et confirmés par l'investisseur ; cas d'un versement jamais reçu (ADR-0016)
 - [x] BE-31 Remboursements déclarés par l'entreprise et confirmés par l'investisseur, et résultats
-- [ ] BE-32 Portefeuille : entreprises suivies, investissements et résultats
+- [x] BE-32 Portefeuille : entreprises suivies, investissements et résultats
 
 ## Frontend
 

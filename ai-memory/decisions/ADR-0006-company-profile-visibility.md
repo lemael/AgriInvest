@@ -31,4 +31,5 @@ Un compte `COMPANY` gère un seul profil d'entreprise. Plusieurs utilisateurs pa
 ## Conséquences
 
 - `CompanyProfile` et `CompanyDetails` contiennent des données privées : BE-33 doit créer un type distinct pour la vue des investisseurs.
+- Exception : un investisseur voit toujours le nom d'une entreprise à qui il a prêté de l'argent ([ADR-0018](ADR-0018-portfolio.md)).
 - La visibilité des résultats financiers et des indicateurs d'élevage reste à décider (D-14).
