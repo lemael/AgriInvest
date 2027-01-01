@@ -52,9 +52,9 @@ public record CompanyDetails(
 		@Size(max = 100, message = "La ville est trop longue.")
 		String city,
 
-		@NotBlank(message = "La région est obligatoire.")
-		@Size(max = 100, message = "La région est trop longue.")
-		String region,
+		@NotNull(message = "La région est obligatoire.")
+		@Enumerated(EnumType.STRING)
+		Region region,
 
 		@Pattern(regexp = "\\+[1-9][0-9]{7,14}",
 				message = "Le téléphone doit être au format international, sans espace : +237690000000.")
@@ -84,7 +84,6 @@ public record CompanyDetails(
 		registrationNumber = Texts.clean(registrationNumber);
 		taxNumber = Texts.clean(taxNumber);
 		city = Texts.clean(city);
-		region = Texts.clean(region);
 		phone = Texts.clean(phone);
 		email = Texts.clean(email);
 		website = Texts.clean(website);

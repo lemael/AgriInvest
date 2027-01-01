@@ -126,6 +126,10 @@ public class Project {
 		return id;
 	}
 
+	public UUID getCompanyId() {
+		return companyId;
+	}
+
 	public ProjectDetails getDetails() {
 		return details;
 	}

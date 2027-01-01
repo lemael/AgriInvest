@@ -69,6 +69,16 @@ Entreprise agricole ou d'élevage qui présente ses activités et cherche des fi
 
 - Obligatoires : nom, forme juridique, secteur, ville et région. Le reste est facultatif.
 - `country` est un code à deux lettres, fixé à `CM` par le backend.
+- `region` est un code de la liste ci-dessous ; l'interface affiche le nom français.
+
+| Code | Région | Code | Région |
+|---|---|---|---|
+| `ADAMAWA` | Adamaoua | `NORTH` | Nord |
+| `CENTRE` | Centre | `NORTHWEST` | Nord-Ouest |
+| `EAST` | Est | `WEST` | Ouest |
+| `FAR_NORTH` | Extrême-Nord | `SOUTH` | Sud |
+| `LITTORAL` | Littoral | `SOUTHWEST` | Sud-Ouest |
+
 - Téléphone au format international sans espace. Site web commençant par `https://` ou `http://`.
 - Statuts de vérification : `PENDING`, `VERIFIED`, `REJECTED`. Règles : [ADR-0007](../decisions/ADR-0007-company-verification.md).
 - Informations visibles par les investisseurs : [ADR-0006](../decisions/ADR-0006-company-profile-visibility.md).

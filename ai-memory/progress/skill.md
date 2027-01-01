@@ -27,7 +27,8 @@ Dernière mise à jour : 2027-01-01
 - Production et ventes (BE-16, BE-17)
 - Projets : brouillon, publication et retrait (BE-21)
 - Besoin de financement d'un projet (BE-22)
+- Catalogue des projets pour les investisseurs, avec filtres (BE-23)
 
 ## État actuel
 
-Le backend permet de créer un compte, de se connecter et de se déconnecter. Une entreprise peut créer, modifier et consulter son profil. Un administrateur l'accepte ou le refuse, et les investisseurs voient les informations publiques des entreprises vérifiées. Une entreprise gère ses élevages, ses lots, leur mortalité, leur production et ses ventes, que les investisseurs ne voient pas. Si elle est vérifiée, elle peut publier un projet avec son besoin de financement, mais les investisseurs n'ont pas encore de catalogue (BE-23). `frontend/` et `infrastructure/` sont vides.
+Le backend permet de créer un compte, de se connecter et de se déconnecter. Une entreprise peut créer, modifier et consulter son profil. Un administrateur l'accepte ou le refuse, et les investisseurs voient les informations publiques des entreprises vérifiées. Une entreprise gère ses élevages, ses lots, leur mortalité, leur production et ses ventes, que les investisseurs ne voient pas. Si elle est vérifiée, elle peut publier un projet avec son besoin de financement ; les investisseurs le trouvent dans le catalogue, mais ne peuvent pas encore demander à investir (BE-28). `frontend/` et `infrastructure/` sont vides.

@@ -1,5 +1,7 @@
 package com.agriinvest.company;
 
+import java.util.Collection;
+import java.util.List;
 import java.util.UUID;
 
 import com.agriinvest.company.domain.Company;
@@ -54,6 +56,19 @@ public class CompanyService {
 		return companies.findByIdAndVerificationStatus(companyId, VerificationStatus.VERIFIED)
 				.map(CompanyService::verifiedCompany)
 				.orElseThrow(() -> new ResourceNotFoundException("company-not-found", "Cette entreprise n'existe pas."));
+	}
+
+	/** Entreprises vérifiées d'un secteur et d'une région. Un critère {@code null} ne limite rien. */
+	@Transactional(readOnly = true)
+	public List<UUID> findVerifiedIds(Sector sector, Region region) {
+		return companies.findVerifiedIds(sector, region);
+	}
+
+	/** Les entreprises inconnues ou non vérifiées sont absentes du résultat. */
+	@Transactional(readOnly = true)
+	public List<VerifiedCompany> findVerified(Collection<UUID> companyIds) {
+		return companies.findByIdInAndVerificationStatus(companyIds, VerificationStatus.VERIFIED).stream()
+				.map(CompanyService::verifiedCompany).toList();
 	}
 
 	private Company load(UUID accountId) {

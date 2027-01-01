@@ -172,7 +172,7 @@ Une décision est refusée (409) si le dossier a changé (`company-changed`) ou 
 
 ## API `project`
 
-Réservée au rôle `COMPANY`, pour ses propres projets.
+### Ses propres projets, rôle `COMPANY`
 
 | Route | Effet |
 |---|---|
@@ -185,6 +185,15 @@ Réservée au rôle `COMPANY`, pour ses propres projets.
 | `POST /api/v1/companies/me/projects/{id}/withdraw` | Retire définitivement un projet publié |
 
 Action interdite par le statut : 409 `project-not-draft` ou `project-not-published`. Besoin incohérent : 422 `expenses-total-mismatch` ou `minimum-above-amount`. Règles : [ADR-0010](../decisions/ADR-0010-project-publication.md) et [ADR-0011](../decisions/ADR-0011-funding-need.md).
+
+### Catalogue, rôle `INVESTOR`
+
+| Route | Effet |
+|---|---|
+| `GET /api/v1/projects?page=0&size=20` | Projets publiés d'entreprises vérifiées, les plus récents d'abord |
+| `GET /api/v1/projects/{id}` | Lit un de ces projets. 404 `project-not-found` sinon |
+
+Filtres facultatifs de la liste : `sector`, `region`, `companyId`, `minAmount`, `maxAmount`, `maxDurationMonths`, `repaymentMode`. Règles : [ADR-0012](../decisions/ADR-0012-project-catalog.md).
 
 ## Vidéos
 

@@ -80,7 +80,7 @@
 
 - [x] BE-21 Créer, modifier et publier un projet
 - [x] BE-22 Besoin de financement : montant, utilisation des fonds, conditions ; obligatoire pour publier un projet (ADR-0010)
-- [ ] BE-23 Catalogue des besoins de financement, avec filtres ; seulement les projets publiés d'entreprises vérifiées (ADR-0010)
+- [x] BE-23 Catalogue des besoins de financement, avec filtres ; seulement les projets publiés d'entreprises vérifiées (ADR-0010)
 
 ### `investor` et `feed`
 

@@ -223,7 +223,7 @@ class ProjectIT {
 
 	private static String createProfile(TestBrowser browser) {
 		return id(browser.post("/api/v1/companies", Map.of("name", "AgroPlus", "legalForm", "GIC", "sector",
-				"LIVESTOCK", "city", "Bafia", "region", "Centre")));
+				"LIVESTOCK", "city", "Bafia", "region", "CENTRE")));
 	}
 
 	private static String id(RestTestClient.ResponseSpec response) {

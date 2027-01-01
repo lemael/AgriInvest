@@ -265,7 +265,7 @@ class CompanyVerificationIT {
 		profile.put("registrationNumber", "RC/1");
 		profile.put("taxNumber", "M1");
 		profile.put("city", "Bafia");
-		profile.put("region", "Centre");
+		profile.put("region", "CENTRE");
 		profile.put("phone", "+237690000000");
 		profile.put("email", "ferme@example.com");
 		profile.put("website", "https://www.example.com");
