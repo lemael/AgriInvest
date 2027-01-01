@@ -23,7 +23,8 @@
 - [x] D-10 Espace des entreprises : même application Vue, [ADR-0004](../decisions/ADR-0004-technical-choices.md)
 - [ ] D-11 Stockage, conversion et diffusion des vidéos
 - [ ] D-12 Hébergement et déploiement
-- [ ] D-13 Données d'une entreprise visibles par les investisseurs
+- [x] D-13 Profil d'une entreprise : informations visibles par les investisseurs, [ADR-0006](../decisions/ADR-0006-company-profile-visibility.md)
+- [ ] D-14 Résultats financiers et indicateurs d'élevage visibles par les investisseurs
 
 ## Juridique
 
@@ -49,16 +50,16 @@
 
 - [x] BE-06 Inscription comme entreprise ou investisseur, par e-mail et mot de passe
 - [x] BE-07 Connexion et déconnexion
-- [ ] BE-08 Rôles et contrôle d'accès aux données de chaque utilisateur
+- [x] BE-08 Rôles et contrôle d'accès aux données de chaque utilisateur
 - [ ] BE-36 Limiter le nombre d'essais d'inscription et de connexion, avant toute ouverture au public
 - [ ] BE-37 Vérifier l'adresse e-mail et permettre de réinitialiser le mot de passe (service d'envoi d'e-mails à choisir)
 
 ### `company`
 
-- [ ] BE-09 Créer, modifier et consulter le profil d'entreprise
+- [x] BE-09 Créer, modifier et consulter le profil d'entreprise
 - [ ] BE-10 Photos et vidéos du profil **(D-11)**
-- [ ] BE-11 Chiffres de vente et historique financier **(D-13)**
-- [ ] BE-33 Vérification manuelle d'une entreprise par un administrateur avant publication
+- [ ] BE-11 Chiffres de vente et historique financier **(D-14)**
+- [ ] BE-33 Vérification manuelle d'une entreprise par un administrateur avant publication, et profil visible par les investisseurs (ADR-0006)
 
 ### `livestock`
 
@@ -68,7 +69,7 @@
 - [ ] BE-15 Mortalité et effectif restant (`MortalityRecord`)
 - [ ] BE-16 Production (`ProductionRecord`)
 - [ ] BE-17 Ventes (`LivestockSale`)
-- [ ] BE-18 Indicateurs de performance pour les investisseurs **(D-13)**
+- [ ] BE-18 Indicateurs de performance pour les investisseurs **(D-14)**
 
 ### `agriculture`
 
@@ -117,7 +118,7 @@
 ### 2. Profil entreprise
 
 - [ ] FE-11 Présentation, photos et vidéos
-- [ ] FE-12 Chiffres de vente et historique financier **(D-13)**
+- [ ] FE-12 Chiffres de vente et historique financier **(D-14)**
 - [ ] FE-13 Projets disponibles
 
 ### 3. Investissements

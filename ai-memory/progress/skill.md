@@ -1,6 +1,6 @@
 # Avancement
 
-Dernière mise à jour : 2026-12-31
+Dernière mise à jour : 2027-01-01
 
 ## Fait
 
@@ -20,7 +20,8 @@ Dernière mise à jour : 2026-12-31
 - Gestion centralisée des erreurs (BE-05)
 - Inscription par e-mail et mot de passe (BE-06)
 - Connexion et déconnexion par session (BE-07)
+- Contrôle d'accès par rôle et profil d'entreprise (BE-08, BE-09)
 
 ## État actuel
 
-Le backend permet de créer un compte, de se connecter et de se déconnecter. `frontend/` et `infrastructure/` sont vides.
+Le backend permet de créer un compte, de se connecter et de se déconnecter. Une entreprise peut créer, modifier et consulter son profil, que les investisseurs ne voient pas encore (BE-33). `frontend/` et `infrastructure/` sont vides.

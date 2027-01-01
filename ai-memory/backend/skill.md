@@ -37,7 +37,7 @@ Depuis `backend/`, avec Docker démarré :
 - Port 8081, car 8080 est souvent déjà occupé sur la machine de développement.
 - Le profil `dev` lit `backend/.env`. Sans ce profil, la connexion vient des variables `SPRING_DATASOURCE_URL`, `SPRING_DATASOURCE_USERNAME` et `SPRING_DATASOURCE_PASSWORD`.
 - Un test d'intégration porte l'annotation `@IntegrationTest` : application complète et PostgreSQL jetable, partagés entre les classes de test. Un test ne doit donc pas dépendre des données laissées par un autre.
-- `TestBrowser` envoie des requêtes HTTP en gérant les cookies et le jeton CSRF comme un navigateur.
+- `TestBrowser` envoie des requêtes HTTP en gérant les cookies et le jeton CSRF comme un navigateur. `signUpAs("COMPANY")` crée un compte et le connecte.
 - Dans `PostgresTestConfiguration`, garder la même version de PostgreSQL que `docker-compose.yml`.
 
 ## Intégration continue
@@ -113,9 +113,23 @@ package com.agriinvest.project;
 - Toute nouvelle route exige d'être connecté, sauf si `SecurityConfiguration` l'autorise explicitement.
 - Dans un contrôleur, le compte connecté s'obtient avec `@AuthenticationPrincipal AccountSummary`.
 - Rôles : `COMPANY`, `INVESTOR`, `ADMIN`.
+- Chaque contrôleur réservé à un rôle porte `@PreAuthorize("hasRole('COMPANY')")`, avec un test qui vérifie le refus des autres rôles (403 `access-denied`). Sans cette annotation, tout compte connecté a accès.
+- Retrouver les données par le compte connecté, jamais par un identifiant de compte ou d'entreprise envoyé par le client.
 - Chaque accès vérifie le rôle et la propriété : une entreprise ne modifie que ses propres données.
 - Les investisseurs reçoivent des indicateurs, pas les données opérationnelles détaillées.
 - Secrets fournis par variables d'environnement, jamais dans le code.
+
+## API `company`
+
+Réservée au rôle `COMPANY`, qui n'accède qu'à son propre profil.
+
+| Route | Effet |
+|---|---|
+| `POST /api/v1/companies` | Crée le profil. 409 `company-already-exists` si le compte en a déjà un |
+| `GET /api/v1/companies/me` | Lit son profil. 404 `company-not-found` s'il n'existe pas |
+| `PUT /api/v1/companies/me` | Remplace tout le profil : un champ absent est effacé |
+
+`CompanyProfile` et `CompanyDetails` contiennent des données privées : ne jamais les renvoyer à un investisseur.
 
 ## Vidéos
 
