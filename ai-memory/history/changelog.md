@@ -17,6 +17,9 @@
 - Le code d'erreur `death-before-arrival` devient `date-before-arrival`, commun à toutes les dates d'un lot
 - BE-21 : projets d'une entreprise, module `project` ; un projet publié est figé (ADR-0010)
 - BE-22 : besoin de financement, obligatoire pour publier (ADR-0011)
+- BE-23 : catalogue des projets avec filtres (ADR-0012)
+- La région d'une entreprise devient une valeur de la liste des dix régions du Cameroun
+- Correction : l'erreur d'un paramètre d'URL illisible ne répète plus la valeur reçue
 
 ## 2026-12-31
 

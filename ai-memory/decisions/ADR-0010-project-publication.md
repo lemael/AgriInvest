@@ -23,5 +23,5 @@
 ## Conséquences
 
 - Un projet ne peut être publié qu'avec son besoin de financement ([ADR-0011](ADR-0011-funding-need.md)).
-- BE-23 ne montre aux investisseurs que les projets `PUBLISHED` d'une entreprise `VERIFIED` au moment de la lecture, car une entreprise peut perdre sa vérification après la publication.
+- Le catalogue ([ADR-0012](ADR-0012-project-catalog.md)) ne montre aux investisseurs que les projets `PUBLISHED` d'une entreprise `VERIFIED` au moment de la lecture, car une entreprise peut perdre sa vérification après la publication.
 - BE-28 et BE-29 doivent décider ce que deviennent les demandes en cours quand un projet est retiré.

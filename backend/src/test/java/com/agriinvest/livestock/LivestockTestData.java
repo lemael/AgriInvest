@@ -17,7 +17,7 @@ final class LivestockTestData {
 	static TestBrowser companyWithProfile(int port) {
 		var browser = new TestBrowser(port).signUpAs("COMPANY");
 		browser.post("/api/v1/companies", Map.of("name", "AgroPlus", "legalForm", "GIC", "sector", "LIVESTOCK",
-				"city", "Bafia", "region", "Centre")).expectStatus().isCreated();
+				"city", "Bafia", "region", "CENTRE")).expectStatus().isCreated();
 		return browser;
 	}
 

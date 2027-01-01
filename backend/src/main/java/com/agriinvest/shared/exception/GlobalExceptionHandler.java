@@ -15,6 +15,7 @@ import org.springframework.security.authentication.AuthenticationServiceExceptio
 import org.springframework.security.authentication.BadCredentialsException;
 import org.springframework.security.core.AuthenticationException;
 import org.springframework.security.web.csrf.CsrfException;
+import org.springframework.validation.FieldError;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
@@ -85,8 +86,13 @@ class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
 			HttpHeaders headers, HttpStatusCode status, WebRequest request) {
 		var problem = problem(HttpStatus.BAD_REQUEST, "validation-failed", "Certaines informations sont invalides.");
 		problem.setProperty("errors", exception.getFieldErrors().stream()
-				.map(error -> new InvalidField(error.getField(), error.getDefaultMessage())).toList());
+				.map(error -> new InvalidField(error.getField(), message(error))).toList());
 		return handleExceptionInternal(exception, problem, headers, status, request);
+	}
+
+	/** Si la valeur n'a pas pu être lue, le message de Spring la répète et cite des classes internes. */
+	private static String message(FieldError error) {
+		return error.isBindingFailure() ? "Cette valeur est invalide." : error.getDefaultMessage();
 	}
 
 	/** Ajoute le code aux erreurs détectées par Spring : URL inconnue, méthode refusée, JSON invalide... */

@@ -181,7 +181,7 @@ class CompanyProfileIT {
 	}
 
 	@ParameterizedTest
-	@ValueSource(strings = {"legalForm", "sector"})
+	@ValueSource(strings = {"legalForm", "sector", "region"})
 	void refusesAnUnknownListValue(String field) {
 		var profile = completeProfile();
 		profile.put(field, "INCONNU");
@@ -214,7 +214,7 @@ class CompanyProfileIT {
 		profile.put("legalForm", "SOLE_PROPRIETORSHIP");
 		profile.put("sector", "LIVESTOCK");
 		profile.put("city", "Bafoussam");
-		profile.put("region", "Ouest");
+		profile.put("region", "WEST");
 		return profile;
 	}
 
