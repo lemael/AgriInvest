@@ -36,6 +36,7 @@ Dernière mise à jour : 2027-01-01
 - Prêts, échéancier et remboursements (BE-31)
 - Portefeuille de l'investisseur (BE-32)
 - Projet Vue 3 et tests de composants configurés (FE-01, FE-02)
+- Tests du frontend lancés par GitHub Actions (DO-07)
 
 ## État actuel
 

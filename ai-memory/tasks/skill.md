@@ -165,7 +165,7 @@
 
 - [ ] DO-05 Choisir la plateforme Git et protéger la branche principale
 - [x] DO-06 Lancer les tests et le build du backend à chaque changement
-- [ ] DO-07 Lancer les tests, la vérification des types et le build du frontend à chaque changement
+- [x] DO-07 Lancer les tests, la vérification des types et le build du frontend à chaque changement
 - [ ] DO-08 Lancer les tests de `tests/integration/` et `tests/e2e/`
 - [ ] DO-09 Détecter les dépendances vulnérables et les secrets publiés par erreur
 

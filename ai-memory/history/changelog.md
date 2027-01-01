@@ -28,6 +28,7 @@
 - BE-31 : prêt créé à la clôture des versements, échéancier, remboursements et retards (ADR-0017)
 - BE-32 : portefeuille de l'investisseur, avec totaux et liste de ses investissements (ADR-0018)
 - FE-01 et FE-02 : projet Vue 3 + TypeScript avec Vite, et tests de composants avec Vitest
+- DO-07 : tests, types et build du frontend sur chaque pull request avec GitHub Actions
 - Décisions : le catalogue est le premier écran en attendant les vidéos, et les types TypeScript seront générés depuis la documentation de l'API
 
 ## 2026-12-31

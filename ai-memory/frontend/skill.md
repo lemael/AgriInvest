@@ -29,6 +29,10 @@ Vitest ne vérifie pas les types : lancer aussi `npm run build` avant de termine
 
 TypeScript reste en version 6 : c'est celle du modèle officiel de Vue.
 
+## Intégration continue
+
+`.github/workflows/frontend.yml` lance les tests, la vérification des types et le build sur chaque pull request et à chaque changement de `main`. Ne pas fusionner si cette vérification échoue.
+
 ## Écrans de l'application investisseurs
 
 ### 1. Découverte (Home)
