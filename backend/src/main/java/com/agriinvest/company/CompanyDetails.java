@@ -4,6 +4,7 @@ import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.Objects;
 
+import com.agriinvest.shared.text.Texts;
 import jakarta.persistence.Embeddable;
 import jakarta.persistence.EnumType;
 import jakarta.persistence.Enumerated;
@@ -78,16 +79,16 @@ public record CompanyDetails(
 		BigDecimal totalAreaHa) {
 
 	public CompanyDetails {
-		name = clean(name);
-		subSector = clean(subSector);
-		registrationNumber = clean(registrationNumber);
-		taxNumber = clean(taxNumber);
-		city = clean(city);
-		region = clean(region);
-		phone = clean(phone);
-		email = clean(email);
-		website = clean(website);
-		managerName = clean(managerName);
+		name = Texts.clean(name);
+		subSector = Texts.clean(subSector);
+		registrationNumber = Texts.clean(registrationNumber);
+		taxNumber = Texts.clean(taxNumber);
+		city = Texts.clean(city);
+		region = Texts.clean(region);
+		phone = Texts.clean(phone);
+		email = Texts.clean(email);
+		website = Texts.clean(website);
+		managerName = Texts.clean(managerName);
 	}
 
 	/** Vrai si les informations contrôlées par l'administrateur sont identiques. */
@@ -98,10 +99,6 @@ public record CompanyDetails(
 				&& Objects.equals(taxNumber, other.taxNumber)
 				&& Objects.equals(managerName, other.managerName)
 				&& Objects.equals(website, other.website);
-	}
-
-	private static String clean(String text) {
-		return text == null || text.isBlank() ? null : text.strip();
 	}
 
 	/** Évite que les données privées apparaissent dans les journaux. */

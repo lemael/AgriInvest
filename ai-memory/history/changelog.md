@@ -7,6 +7,8 @@
 - BE-09 : profil d'entreprise, module `company` et table `company`
 - BE-33 : vérification des entreprises, premier compte administrateur et profil visible par les investisseurs (ADR-0007)
 - BE-35 : pagination commune `PageResponse`, avec la liste des dossiers à vérifier
+- BE-12 : listes communes des espèces et des races, module `livestock`
+- BE-13 : élevages d'une entreprise ; le type d'élevage est déduit des espèces
 
 ## 2026-12-31
 

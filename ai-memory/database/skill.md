@@ -12,6 +12,10 @@
 |---|---|---|
 | `account` | `auth` | Compte : e-mail, hash du mot de passe, rôle, date de création |
 | `company` | `company` | Profil d'entreprise, lié à un seul compte par `account_id` (unique), et sa vérification : statut, motif de refus, dernière décision, `version` |
+| `animal_species` | `livestock` | Espèces communes, identifiées par un code (`CHICKEN`), avec leur type d'élevage |
+| `animal_breed` | `livestock` | Races communes, identifiées par un code (`COBB_500`), chacune liée à une espèce |
+| `livestock_farm` | `livestock` | Élevage d'une entreprise (`company_id`) |
+| `livestock_farm_species`, `livestock_farm_breed` | `livestock` | Espèces et races d'un élevage |
 
 `flyway_schema_history` est gérée par Flyway.
 
@@ -33,7 +37,7 @@
 
 ## Entités
 
-Description métier. Sauf pour `Company`, déjà créée, les noms de champs et les types sont des propositions, à valider avant la migration qui crée la table.
+Description métier. Sauf pour `Company`, `LivestockFarm`, `AnimalSpecies` et `AnimalBreed`, déjà créées, les noms de champs et les types sont des propositions, à valider avant la migration qui crée la table.
 
 ### Entreprise (`Company`)
 
@@ -97,6 +101,14 @@ Le modèle doit convenir à un petit élevage familial comme à une exploitation
 | Responsable de l'élevage | Nom du responsable |
 | Mode d'élevage | Intensif, extensif, semi-intensif |
 | Date de démarrage | 2024 |
+
+Règles de `LivestockFarm` :
+
+- Obligatoires : un nom, qui distingue les élevages d'une même entreprise, et au moins une espèce. Le reste est facultatif.
+- Le type d'élevage n'est pas saisi : il est déduit des espèces (`farming_type`), pour éviter deux informations contradictoires.
+- Chaque race choisie doit appartenir à une des espèces de l'élevage.
+- Mode d'élevage : `INTENSIVE`, `SEMI_INTENSIVE`, `EXTENSIVE`.
+- Un élevage peut être saisi avant la vérification de l'entreprise. Les investisseurs ne le voient pas (D-14).
 
 ##### 2. Gestion des animaux
 
@@ -276,6 +288,7 @@ AnimalSpecies
 
 - Une entreprise peut avoir plusieurs élevages ; un élevage appartient à une seule entreprise.
 - `AnimalSpecies` et `AnimalBreed` sont partagées par tous les élevages. Chaque race est liée à une seule espèce.
+- Contenu de départ : poulet, bovin, porc, chèvre, mouton et poisson ; races Cobb 500, Ross 308 et Holstein. Ajouter une espèce ou une race par une migration, sans jamais changer un code existant.
 - Chaque `AnimalBatch` référence une espèce et, si elle est connue, une race.
 
 `Animal` et `AnimalBatch` s'adaptent au type d'élevage : suivi individuel pour certains, par lots pour d'autres.
