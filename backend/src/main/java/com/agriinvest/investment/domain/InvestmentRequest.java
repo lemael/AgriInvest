@@ -98,9 +98,15 @@ public class InvestmentRequest {
 		unpaidAt = Instant.now();
 	}
 
+	/** Clôture les versements. */
+	public void lend() {
+		requireAccepted();
+		status = InvestmentRequestStatus.LENT;
+	}
+
 	public void requireAccepted() {
 		if (status != InvestmentRequestStatus.ACCEPTED) {
-			throw new ConflictException("investment-request-not-accepted", "Cette demande n'est pas acceptée.");
+			throw new ConflictException("investment-request-not-accepted", "Cette demande n'attend pas de versement.");
 		}
 	}
 

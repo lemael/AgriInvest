@@ -31,4 +31,4 @@ L'argent est versé hors de la plateforme (ADR-0003). L'entreprise déclare chaq
 - L'interface doit toujours distinguer les montants confirmés et non confirmés (`disbursements.confirmed` et `disbursements.unconfirmed`).
 - Un versement sans réponse reste `DECLARED` sans limite de temps. Aucun rappel n'est envoyé : il n'y a pas encore d'e-mails (BE-37).
 - Un désaccord qui dure n'a pas d'arbitre dans la plateforme. À examiner avec les conditions d'utilisation (JU-03).
-- Une demande peut rester financée en partie. BE-31 doit calculer les remboursements sur l'argent confirmé, pas sur le montant accepté.
+- Une demande peut rester financée en partie : le prêt porte sur l'argent confirmé ([ADR-0017](ADR-0017-loans-and-repayments.md)).

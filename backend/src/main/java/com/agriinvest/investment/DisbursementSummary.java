@@ -7,5 +7,5 @@ import java.util.UUID;
 
 /** Versement vu par l'entreprise et par l'investisseur. */
 public record DisbursementSummary(UUID id, BigDecimal amount, String currency, LocalDate receivedOn,
-		DisbursementStatus status, Instant declaredAt, Instant answeredAt, String disputeReason) {
+		PaymentStatus status, Instant declaredAt, Instant answeredAt, String disputeReason) {
 }

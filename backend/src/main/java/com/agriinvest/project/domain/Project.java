@@ -167,7 +167,7 @@ public class Project {
 		var need = new FundingNeedDetails(loanTerms.amount(), loanTerms.minimumInvestment(),
 				loanTerms.interestRatePercent(), loanTerms.durationMonths(), loanTerms.repaymentMode(),
 				List.copyOf(expenses));
-		return new FundingNeedSummary(need, loanTerms.totalToRepay(), remainingAmount(), loanTerms.currency());
+		return new FundingNeedSummary(need, need.totalToRepay(need.amount()), remainingAmount(), loanTerms.currency());
 	}
 
 	public ProjectStatus getStatus() {

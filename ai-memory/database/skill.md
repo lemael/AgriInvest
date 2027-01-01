@@ -368,11 +368,17 @@ Besoin de financement : montant recherché, montant minimum, taux d'intérêt to
 
 ### Demande d'investissement (`InvestmentRequest`)
 
-Table `investment_request` : investisseur, projet, montant, devise et statut `PENDING`, `CANCELLED`, `ACCEPTED`, `REJECTED` ou `UNPAID`, avec la date de décision et le motif du refus. Un index unique partiel garantit une seule demande en attente par investisseur et par projet. Règles : [ADR-0014](../decisions/ADR-0014-investment-requests.md).
+Table `investment_request` : investisseur, projet, montant, devise et statut `PENDING`, `CANCELLED`, `ACCEPTED`, `LENT`, `REJECTED` ou `UNPAID`, avec la date de décision et le motif du refus. Un index unique partiel garantit une seule demande en attente par investisseur et par projet. Règles : [ADR-0014](../decisions/ADR-0014-investment-requests.md).
 
 ### Versement (`Disbursement`)
 
 Table `disbursement` : demande, montant, devise, date de réception et statut `DECLARED`, `CONFIRMED`, `DISPUTED` ou `CANCELLED`, avec le motif de la contestation. Règles : [ADR-0016](../decisions/ADR-0016-disbursements.md).
+
+### Prêt (`Loan`) et remboursement (`Repayment`)
+
+Table `loan` : un seul prêt par demande, avec la somme prêtée, le total à rembourser, les conditions et la date de début. Les échéances et le statut sont calculés, jamais enregistrés.
+
+Table `repayment` : mêmes colonnes que `disbursement`, avec `repaid_on`. Règles : [ADR-0017](../decisions/ADR-0017-loans-and-repayments.md).
 
 ### Relations
 
@@ -391,8 +397,6 @@ Déduits de la description du produit, à valider avant de créer des tables :
 - Entreprise
 - Annonce vidéo
 - Résultat financier d'une entreprise
-- Investissement et son suivi : prêt remboursé par l'entreprise
-- Remboursement, déclaré par l'entreprise et confirmé par l'investisseur
 - Vérification d'une entreprise par un administrateur
 
 ## À décider
