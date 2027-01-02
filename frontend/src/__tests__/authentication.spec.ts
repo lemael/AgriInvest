@@ -92,7 +92,7 @@ describe('accès aux pages', () => {
     const { router } = await open('/projets')
     await router.push('/portefeuille')
 
-    expect(requests).toHaveLength(1)
+    expect(requests.filter(({ route }) => route === 'GET /api/v1/auth/me')).toHaveLength(1)
   })
 
   it('propose de réessayer si le serveur ne répond pas', async () => {

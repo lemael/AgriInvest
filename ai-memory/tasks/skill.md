@@ -123,7 +123,7 @@
 
 ### 3. Investissements
 
-- [ ] FE-14 Liste des besoins, avec filtres
+- [x] FE-14 Liste des besoins, avec filtres
 - [ ] FE-15 Détail : montant recherché, utilisation des fonds, conditions de financement
 - [ ] FE-16 Formulaire de demande d'investissement
 

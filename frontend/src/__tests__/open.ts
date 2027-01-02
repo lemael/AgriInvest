@@ -8,7 +8,7 @@ import { createAppRouter } from '@/router'
 import type { components } from '@/types/api'
 
 type Account = components['schemas']['AccountSummary']
-type Answer = (body: unknown) => Response | Promise<Response>
+type Answer = (body: unknown, query: URLSearchParams) => Response | Promise<Response>
 
 export const PASSWORD = 'un-mot-de-passe-solide'
 
@@ -26,9 +26,9 @@ export function problem(status: number, code: string, detail: string, errors?: o
   return json({ title: 'Erreur', status, code, detail, errors }, status)
 }
 
-/** Imite les routes du backend qui concernent le compte. `answers` en remplace ou en ajoute. */
+/** Imite les routes du compte et un catalogue vide. `answers` en remplace ou en ajoute. */
 export function fakeServer(role?: Account['role'], answers: Record<string, Answer> = {}) {
-  const requests: { route: string; body: unknown }[] = []
+  const requests: { route: string; query: string; body: unknown }[] = []
   let account: Account | undefined = role && { id: '1', email: 'awa@example.com', role }
   const routes: Record<string, Answer> = {
     'GET /api/v1/auth/me': () =>
@@ -49,17 +49,19 @@ export function fakeServer(role?: Account['role'], answers: Record<string, Answe
       account = undefined
       return new Response(null, { status: 204 })
     },
+    'GET /api/v1/projects': () => json({ items: [], page: 0, size: 20, totalItems: 0 }),
     ...answers,
   }
   let registered: Account['role'] = 'INVESTOR'
   vi.stubGlobal('fetch', async (request: Request) => {
-    const route = `${request.method} ${new URL(request.url).pathname}`
+    const { pathname, searchParams } = new URL(request.url)
+    const route = `${request.method} ${pathname}`
     const text = await request.text()
     const body: unknown = text ? JSON.parse(text) : undefined
-    requests.push({ route, body })
+    requests.push({ route, query: searchParams.toString(), body })
     const answer = routes[route]
     if (!answer) throw new Error(`Route inattendue : ${route}`)
-    return answer(body)
+    return answer(body, searchParams)
   })
   return requests
 }
