@@ -105,7 +105,7 @@
 - [x] FE-02 Configurer les tests de composants
 - [x] FE-03 Définir les styles de base et les composants communs, mobile d'abord
 - [x] FE-04 Navigation entre les quatre écrans ; le catalogue s'ouvre en premier tant que les vidéos ne sont pas prêtes (D-11)
-- [ ] FE-05 Client de l'API et types TypeScript générés depuis sa documentation (après BE-34), avec gestion des erreurs
+- [x] FE-05 Client de l'API et types TypeScript générés depuis sa documentation (après BE-34), avec gestion des erreurs
 - [ ] FE-06 Inscription, connexion et protection des pages
 
 ### 1. Découverte (Home)

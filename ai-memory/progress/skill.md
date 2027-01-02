@@ -40,6 +40,7 @@ Dernière mise à jour : 2027-01-02
 - Styles et composants communs du frontend (FE-03)
 - Navigation entre les écrans, encore sans données (FE-04)
 - Documentation de l'API, comparée aux échanges réels par les tests (BE-34)
+- Client de l'API du frontend et types générés (FE-05)
 
 ## État actuel
 
