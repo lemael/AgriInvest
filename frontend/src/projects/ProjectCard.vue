@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { RouterLink } from 'vue-router'
+
 import { formatMoney, formatMonths, formatPercent } from '@/texts/format'
 import { regions } from '@/texts/labels'
 import type { components } from '@/types/api'
@@ -7,9 +9,16 @@ const { project } = defineProps<{ project: components['schemas']['CatalogProject
 </script>
 
 <template>
-  <article class="flex flex-col gap-3 rounded-xl border border-line bg-surface p-4">
+  <article class="relative flex flex-col gap-3 rounded-xl border border-line bg-surface p-4">
     <div>
-      <h2 class="text-lg font-bold break-words">{{ project.title }}</h2>
+      <h2 class="text-lg font-bold break-words">
+        <!-- Le lien couvre toute la carte : plus facile à toucher. -->
+        <RouterLink
+          :to="{ name: 'project', params: { id: project.id } }"
+          class="text-leaf-dark after:absolute after:inset-0 after:rounded-xl"
+          >{{ project.title }}</RouterLink
+        >
+      </h2>
       <p class="break-words text-ink-soft">
         {{ project.company.name }} · {{ project.company.city }},
         {{ regions[project.company.region] }}

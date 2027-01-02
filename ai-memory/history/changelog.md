@@ -2,6 +2,7 @@
 
 ## 2027-01-02
 
+- FE-15 : détail d'un projet, avec montants, part financée, conditions et utilisation des fonds
 - FE-14 : liste des projets en cartes, bouton « Voir plus » et filtres gardés dans l'adresse de la page
 - FE-06 : inscription, connexion, déconnexion et pages réservées selon le rôle ; les projets ne se voient qu'après connexion
 - FE-05 : client de l'API avec openapi-fetch, types générés depuis `backend/openapi.json` et erreurs communes

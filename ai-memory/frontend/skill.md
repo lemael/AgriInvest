@@ -75,6 +75,7 @@ La barre du bas a trois entrées. « Découverte » s'ajoutera en premier quand 
 |---|---|---|
 | `/` | Renvoie vers `/projets` | |
 | `/projets` | `ProjectsPage` | Projets |
+| `/projets/:id` | `ProjectPage` | Projets |
 | `/entreprises/:id` | `CompanyPage`, ouverte depuis un projet | Projets |
 | `/portefeuille` | `PortfolioPage` | Portefeuille |
 | `/compte` | `AccountPage` | Compte |
@@ -130,6 +131,8 @@ Toujours passer par `src/services/api.ts`, par exemple `await send(api.GET('/api
 - Les filtres sont dans l'adresse (`secteur`, `region`, `min`, `max`, `duree`, `remboursement`). `readFilters` ignore les valeurs inconnues.
 - `App.vue` garde `ProjectsPage` en mémoire : en revenant d'une autre page, la liste et sa position sont conservées. Elle est rechargée après cinq minutes.
 - Afficher les valeurs avec `texts/labels.ts` et `texts/format.ts`, jamais le code de l'API.
+- La part financée est arrondie vers le bas : « 100 % » seulement quand il ne reste rien.
+- Une page dont le titre vient des données, comme `ProjectPage`, met elle-même à jour `document.title`.
 
 ## Styles et composants
 
