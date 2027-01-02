@@ -36,7 +36,6 @@ springdoc:
   swagger-ui:
     enabled: false
   default-produces-media-type: application/json
-  default-flat-param-object: true
   # Les champs @Nullable peuvent être vides.
   model-converters:
     java-nullable-property-customizer:
