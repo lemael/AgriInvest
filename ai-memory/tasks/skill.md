@@ -148,7 +148,7 @@
 
 ### Administration
 
-- [ ] FE-29 Vérifier les entreprises : accepter ou refuser leur publication
+- [x] FE-29 Vérifier les entreprises : accepter ou refuser leur publication
 
 ### Qualité
 
