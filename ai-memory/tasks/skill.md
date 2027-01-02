@@ -139,7 +139,7 @@
 
 - [x] FE-21 Gérer le profil de l'entreprise
 - [ ] FE-31 Saisir les résultats financiers, séparée de FE-21 car elle attend BE-11 **(D-14)**
-- [ ] FE-22 Gérer les projets et les besoins de financement
+- [x] FE-22 Gérer les projets et les besoins de financement
 - [ ] FE-23 Publier des vidéos **(D-11)**
 - [ ] FE-24 Saisir les données d'élevage
 - [ ] FE-25 Saisir les données agricoles, selon BE-19. Reportée après la première version

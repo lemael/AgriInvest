@@ -33,6 +33,12 @@ export const regions: Record<Company['region'], string> = {
   SOUTHWEST: 'Sud-Ouest',
 }
 
+export const projectStatuses: Record<components['schemas']['ProjectSummary']['status'], string> = {
+  DRAFT: 'Brouillon',
+  PUBLISHED: 'Publié',
+  WITHDRAWN: 'Retiré',
+}
+
 type RequestStatus = components['schemas']['InvestmentRequestSummary']['status']
 
 export const requestStatuses: Record<RequestStatus, string> = {
