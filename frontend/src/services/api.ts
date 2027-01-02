@@ -39,13 +39,24 @@ export class ApiError extends Error {
  */
 export const api = createClient<paths>({ baseUrl: window.location.origin, fetch: exchange })
 
+let signalSignedOut = () => {}
+
+/** Appelle `listener` quand le serveur répond que la personne n'est pas connectée. */
+export function onSignedOut(listener: () => void): void {
+  signalSignedOut = listener
+}
+
 /** Renvoie le contenu de la réponse, ou lance une `ApiError`. */
 export async function send<T>(
   call: Promise<{ data?: T; error?: unknown; response: Response }>,
 ): Promise<T> {
   const { data, error, response } = await call
   if (!response.ok) {
-    throw toApiError(response.status, error)
+    const failure = toApiError(response.status, error)
+    if (failure.code === 'not-authenticated') {
+      signalSignedOut()
+    }
+    throw failure
   }
   return data as T
 }

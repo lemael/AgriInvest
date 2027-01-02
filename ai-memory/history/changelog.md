@@ -2,6 +2,7 @@
 
 ## 2027-01-02
 
+- FE-06 : inscription, connexion, déconnexion et pages réservées selon le rôle ; les projets ne se voient qu'après connexion
 - FE-05 : client de l'API avec openapi-fetch, types générés depuis `backend/openapi.json` et erreurs communes
 - Correction BE-34 : la documentation ne décrit plus le compte connecté comme un paramètre des routes
 

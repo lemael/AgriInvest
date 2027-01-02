@@ -1,20 +1,30 @@
 <script setup lang="ts">
-import { nextTick, useTemplateRef, watch } from 'vue'
-import { RouterView, useRoute } from 'vue-router'
+import { nextTick, shallowRef, useTemplateRef } from 'vue'
+import { RouterView, useRoute, useRouter } from 'vue-router'
 
+import AlertMessage from '@/components/AlertMessage.vue'
 import NavigationBar from '@/components/NavigationBar.vue'
+import { ApiError } from '@/services/api'
+import { useSession } from '@/stores/session'
 
 const route = useRoute()
+const router = useRouter()
+const session = useSession()
 const main = useTemplateRef('main')
+/** Empêche d'ouvrir la première page. */
+const startupError = shallowRef<ApiError>()
+
+router.onError((error) => {
+  if (error instanceof ApiError) startupError.value = error
+})
 
 /** Sans rechargement de la page, un lecteur d'écran ne remarque pas le changement : on l'y place. */
-watch(
-  () => route.path,
-  async () => {
-    await nextTick()
-    main.value?.focus({ preventScroll: true })
-  },
-)
+router.afterEach(async (to, from, failure) => {
+  const firstOpening = from.matched.length === 0
+  if (failure || firstOpening || to.path === from.path) return
+  await nextTick()
+  main.value?.focus({ preventScroll: true })
+})
 </script>
 
 <template>
@@ -29,8 +39,18 @@ watch(
       tabindex="-1"
       class="mx-auto flex w-full max-w-lg grow flex-col gap-4 px-5 py-6 outline-none"
     >
-      <RouterView />
+      <template v-if="startupError">
+        <AlertMessage variant="error">{{ startupError.message }}</AlertMessage>
+        <!-- Une adresse vide recharge la page. -->
+        <a href="" class="self-start py-3 font-semibold text-leaf underline">Réessayer</a>
+      </template>
+      <p v-else-if="route.matched.length === 0" role="status">Chargement…</p>
+      <RouterView v-else />
     </main>
-    <NavigationBar :section="route.meta.section" />
+    <NavigationBar
+      v-if="session.account"
+      :role="session.account.role"
+      :section="route.meta.section"
+    />
   </div>
 </template>

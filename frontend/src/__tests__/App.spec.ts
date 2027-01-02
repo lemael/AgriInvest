@@ -1,28 +1,16 @@
-import { flushPromises, mount } from '@vue/test-utils'
-import { afterEach, describe, expect, it } from 'vitest'
-import { createMemoryHistory } from 'vue-router'
+import { beforeEach, describe, expect, it } from 'vitest'
 
-import App from '@/App.vue'
-import { createAppRouter } from '@/router'
+import { fakeServer, open, settle } from './open'
 
-let unmount = () => {}
-afterEach(() => unmount())
+describe('App, pour un investisseur connecté', () => {
+  beforeEach(() => {
+    fakeServer('INVESTOR')
+  })
 
-/** Ouvre l'application à cette adresse, comme un navigateur. */
-async function open(path: string) {
-  const router = createAppRouter(createMemoryHistory())
-  await router.push(path)
-  const app = mount(App, { global: { plugins: [router] }, attachTo: document.body })
-  unmount = () => app.unmount()
-  await flushPromises()
-  return { app, router }
-}
-
-describe('App', () => {
   it("s'ouvre sur les projets, avec le nom et le but de l'application", async () => {
-    const { app, router } = await open('/')
+    const { app, path } = await open('/')
 
-    expect(router.currentRoute.value.path).toBe('/projets')
+    expect(path()).toBe('/projets')
     expect(app.get('header').text()).toBe('AgriInvest')
     expect(app.get('h1').text()).toBe('Projets à financer')
     expect(app.get('main').text()).toContain(
@@ -47,7 +35,6 @@ describe('App', () => {
   it('distingue la page ouverte de sa rubrique', async () => {
     const page = (await open('/projets')).app.get('nav [aria-current]')
     expect(page.attributes('aria-current')).toBe('page')
-    unmount()
 
     const section = (await open('/entreprises/42')).app.get('nav [aria-current]')
     expect(section.attributes('aria-current')).toBe('true')
@@ -63,7 +50,7 @@ describe('App', () => {
     ])
 
     await links[1]!.trigger('click')
-    await flushPromises()
+    await settle()
 
     expect(app.get('h1').text()).toBe('Mon portefeuille')
     expect(document.activeElement).toBe(app.get('main').element)
