@@ -4,6 +4,7 @@ import { ref } from 'vue'
 import AlertMessage from '@/components/AlertMessage.vue'
 import AppButton from '@/components/AppButton.vue'
 import PasswordField from '@/components/PasswordField.vue'
+import RadioField from '@/components/RadioField.vue'
 import SelectField from '@/components/SelectField.vue'
 import TextField from '@/components/TextField.vue'
 
@@ -25,6 +26,7 @@ const colors = [
 
 const city = ref('Bafoussam')
 const region = ref('')
+const choice = ref('A')
 const phone = ref('690000000')
 </script>
 
@@ -63,6 +65,7 @@ const phone = ref('690000000')
         error="Le téléphone doit être au format international, sans espace."
       />
       <PasswordField model-value="un-mot-de-passe" hint="12 caractères au minimum." />
+      <RadioField v-model="choice" legend="Vous êtes :" :options="{ A: 'Un particulier', B: 'Une organisation' }" />
       <SelectField v-model="region" label="Région" empty="Toutes" :options="{ WEST: 'Ouest' }" />
     </section>
 

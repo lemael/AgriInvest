@@ -55,3 +55,28 @@
     outline-offset: 2px;
   }
 }
+
+/* Liste de noms et de valeurs, par exemple un montant par ligne : <dl class="details">. */
+@layer components {
+  .details {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+  .details > div {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    column-gap: 1rem;
+  }
+  .details dt {
+    min-width: 0;
+    overflow-wrap: anywhere;
+    color: var(--color-ink-soft);
+  }
+  .details dd {
+    margin-left: auto;
+    font-weight: 600;
+    text-align: right;
+  }
+}

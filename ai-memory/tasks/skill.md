@@ -125,7 +125,7 @@
 
 - [x] FE-14 Liste des besoins, avec filtres
 - [x] FE-15 Détail : montant recherché, utilisation des fonds, conditions de financement
-- [ ] FE-16 Formulaire de demande d'investissement
+- [x] FE-16 Formulaire de demande d'investissement
 
 ### 4. Mon portefeuille
 
@@ -133,6 +133,7 @@
 - [ ] FE-18 Investissements réalisés
 - [ ] FE-19 Historique des transactions et confirmation des versements et remboursements
 - [ ] FE-20 Remboursements et résultats
+- [ ] FE-30 Suivre ses demandes d'investissement et annuler celles en attente
 
 ### Espace des entreprises
 

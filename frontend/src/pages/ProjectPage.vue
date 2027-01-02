@@ -1,18 +1,16 @@
 <script setup lang="ts">
-import { computed, shallowRef, watch } from 'vue'
+import { computed, watch } from 'vue'
 import { RouterLink } from 'vue-router'
 
-import AlertMessage from '@/components/AlertMessage.vue'
-import AppButton from '@/components/AppButton.vue'
-import { api, ApiError, send } from '@/services/api'
+import LoadingState from '@/components/LoadingState.vue'
+import { useLoad } from '@/composables/useLoad'
+import { readProject } from '@/projects/readProject'
 import { formatMoney, formatMonths, formatPercent } from '@/texts/format'
 import { regions, repaymentModes } from '@/texts/labels'
-import type { components } from '@/types/api'
 
 const { id } = defineProps<{ id: string }>()
 
-const project = shallowRef<components['schemas']['CatalogProject']>()
-const error = shallowRef<ApiError>()
+const { data: project, error, load } = useLoad(() => readProject(id))
 
 /** Projet retiré ou adresse mal recopiée. */
 const missing = computed(() => error.value?.status === 404 || error.value?.status === 400)
@@ -30,20 +28,6 @@ const fundedPercent = computed(() =>
 watch(() => id, load, { immediate: true })
 watch(title, (text) => (document.title = `${text} – AgriInvest`))
 
-async function load() {
-  const requested = id
-  project.value = undefined
-  error.value = undefined
-  try {
-    const path = { id: requested }
-    const found = await send(api.GET('/api/v1/projects/{id}', { params: { path } }))
-    if (requested === id) project.value = found
-  } catch (failure) {
-    if (!(failure instanceof ApiError)) throw failure
-    if (requested === id) error.value = failure
-  }
-}
-
 const money = (amount: number) => formatMoney(amount, need.value!.currency)
 </script>
 
@@ -59,11 +43,7 @@ const money = (amount: number) => formatMoney(amount, need.value!.currency)
       Voir les projets à financer
     </RouterLink>
   </template>
-  <template v-else-if="error">
-    <AlertMessage variant="error">{{ error.message }}</AlertMessage>
-    <AppButton @click="load">Réessayer</AppButton>
-  </template>
-  <p v-else-if="!project || !need" role="status">Chargement…</p>
+  <LoadingState v-else-if="!project || !need" :error="error" @retry="load" />
 
   <template v-else>
     <p class="break-words">
@@ -102,6 +82,12 @@ const money = (amount: number) => formatMoney(amount, need.value!.currency)
           <dd>{{ money(need.minimumInvestment) }}</dd>
         </div>
       </dl>
+      <RouterLink
+        v-if="need.remainingAmount > 0"
+        :to="{ name: 'investment', params: { id } }"
+        class="inline-flex min-h-12 items-center justify-center rounded-xl bg-leaf px-5 py-2 font-semibold text-surface hover:bg-leaf-dark"
+        >Investir</RouterLink
+      >
     </section>
 
     <section class="flex flex-col gap-3 rounded-xl border border-line bg-surface p-4">
@@ -142,27 +128,3 @@ const money = (amount: number) => formatMoney(amount, need.value!.currency)
     </section>
   </template>
 </template>
-
-<style scoped>
-.details {
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
-}
-.details > div {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  column-gap: 1rem;
-}
-.details dt {
-  min-width: 0;
-  overflow-wrap: anywhere;
-  color: var(--color-ink-soft);
-}
-.details dd {
-  margin-left: auto;
-  font-weight: 600;
-  text-align: right;
-}
-</style>
