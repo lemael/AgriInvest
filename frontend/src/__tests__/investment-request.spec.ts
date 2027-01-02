@@ -30,6 +30,8 @@ function server(answers: Answers = {}, profile: object | null = { id: '9', ...de
       saved ? json(saved) : problem(404, 'investor-not-found', "Votre profil n'existe pas."),
     [CREATE]: (body) => json((saved = { id: '9', ...(body as object) }), 201),
     [UPDATE]: (body) => json((saved = { id: '9', ...(body as object) })),
+    'GET /api/v1/investors/me/portfolio': () =>
+      problem(404, 'investor-not-found', "Votre profil n'existe pas."),
     [REQUEST]: () => json({ id: '5', status: 'PENDING' }, 201),
     ...answers,
   })
@@ -68,6 +70,8 @@ describe("demande d'investissement", () => {
     expect(bodies(requests, REQUEST)).toEqual([{ amount: 200000 }])
     expect(app.get('main [role=status]').text()).toContain('Votre demande est envoyée.')
     expect(app.findAll('main button')).toHaveLength(0)
+    await follow(app, 'Suivre ma demande')
+    expect(path()).toBe('/portefeuille')
   })
 
   it('arrondit l’intérêt au franc le plus proche, comme le backend', async () => {

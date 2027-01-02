@@ -23,6 +23,17 @@ export const regions: Record<Company['region'], string> = {
   SOUTHWEST: 'Sud-Ouest',
 }
 
+type RequestStatus = components['schemas']['InvestmentRequestSummary']['status']
+
+export const requestStatuses: Record<RequestStatus, string> = {
+  PENDING: 'En attente de réponse',
+  ACCEPTED: 'Acceptée',
+  LENT: 'Prêt commencé',
+  REJECTED: 'Refusée',
+  CANCELLED: 'Annulée',
+  UNPAID: "Abandonnée, car l'argent n'a pas été versé",
+}
+
 export const loanStatuses: Record<components['schemas']['LoanProgress']['status'], string> = {
   ONGOING: 'En cours',
   LATE: 'En retard',

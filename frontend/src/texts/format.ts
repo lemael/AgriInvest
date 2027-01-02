@@ -16,6 +16,13 @@ export function formatDay(day: string): string {
   return longDate.format(new Date(`${day}T00:00:00Z`))
 }
 
+const localDate = new Intl.DateTimeFormat('fr-FR', { dateStyle: 'long' })
+
+/** Jour d'un instant envoyé par l'API (« 2027-01-15T12:00:00Z »), à l'heure du téléphone. */
+export function formatInstant(instant: string): string {
+  return localDate.format(new Date(instant))
+}
+
 export function formatMonths(count: number): string {
   return `${count} mois`
 }
