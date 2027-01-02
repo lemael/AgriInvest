@@ -45,7 +45,11 @@ router.afterEach(async (to, from, failure) => {
         <a href="" class="self-start py-3 font-semibold text-leaf underline">Réessayer</a>
       </template>
       <p v-else-if="route.matched.length === 0" role="status">Chargement…</p>
-      <RouterView v-else />
+      <RouterView v-else v-slot="{ Component }">
+        <KeepAlive include="ProjectsPage">
+          <component :is="Component" />
+        </KeepAlive>
+      </RouterView>
     </main>
     <NavigationBar
       v-if="session.account"

@@ -98,6 +98,8 @@ La barre du bas a trois entrées. « Découverte » s'ajoutera en premier quand 
 | `router/` | Adresses, pages et accès |
 | `composables/` | Logique partagée entre composants |
 | `services/` | Appels à l'API |
+| `projects/` | Liste et filtres des projets |
+| `texts/` | Noms français des valeurs de l'API, montants, taux et durées |
 | `stores/` | État partagé |
 | `types/` | Types de l'API, générés : ne pas modifier `api.ts` à la main |
 
@@ -123,6 +125,12 @@ Toujours passer par `src/services/api.ts`, par exemple `await send(api.GET('/api
 - Formulaires : `useSubmit` suit l'envoi, son erreur, et empêche un double envoi.
 - Dans les tests, `src/__tests__/open.ts` ouvre l'application avec un faux serveur : `fakeServer('INVESTOR')`, puis `open('/projets')`.
 
+## Liste des projets
+
+- Les filtres sont dans l'adresse (`secteur`, `region`, `min`, `max`, `duree`, `remboursement`). `readFilters` ignore les valeurs inconnues.
+- `App.vue` garde `ProjectsPage` en mémoire : en revenant d'une autre page, la liste et sa position sont conservées. Elle est rechargée après cinq minutes.
+- Afficher les valeurs avec `texts/labels.ts` et `texts/format.ts`, jamais le code de l'API.
+
 ## Styles et composants
 
 Règles : [ADR-0019](../decisions/ADR-0019-frontend-style.md). Pour voir les couleurs et les composants : `npm run dev`, puis http://localhost:5173/styleguide.html. Cette page n'est pas dans l'application construite.
@@ -132,6 +140,7 @@ Règles : [ADR-0019](../decisions/ADR-0019-frontend-style.md). Pour voir les cou
 | `AppButton` | Bouton `primary` ou `secondary`. `loading` le bloque pendant un envoi |
 | `TextField` | Champ avec nom, aide et erreur. `type`, `autocomplete` ou `required` vont à la zone de saisie |
 | `PasswordField` | Mot de passe, avec une case pour l'afficher |
+| `SelectField` | Liste de choix, avec un premier choix vide |
 | `AlertMessage` | Message `info`, `success` ou `error`, lu par les lecteurs d'écran |
 
 - Utiliser seulement les couleurs de `src/styles/main.css`, par exemple `bg-leaf`. Une classe comme `bg-green-500` n'a aucun effet.
