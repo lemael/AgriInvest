@@ -22,6 +22,7 @@ Depuis `frontend/`, avec Node.js 22.22.2 ou plus récent :
 | `npm run dev` | Lance l'application sur http://localhost:5173 |
 | `npm test` | Lance tous les tests une fois |
 | `npm run test:watch` | Relance les tests à chaque changement |
+| `npm run generate:api` | Régénère `src/types/api.ts` depuis `backend/openapi.json` |
 | `npm run type-check` | Vérifie les types du code et des tests |
 | `npm run build` | Vérifie les types, puis construit l'application dans `dist/` |
 
@@ -94,9 +95,20 @@ La barre du bas a trois entrées. « Découverte » s'ajoutera en premier quand 
 | `router/` | Adresses et pages |
 | `services/` | Appels à l'API |
 | `stores/` | État partagé |
-| `types/` | Types TypeScript, générés depuis la documentation de l'API (BE-34, FE-05) |
+| `types/` | Types de l'API, générés : ne pas modifier `api.ts` à la main |
 
 Dans le code, `@/` désigne `src/`.
+
+## Appels à l'API
+
+Toujours passer par `src/services/api.ts`, par exemple `await send(api.GET('/api/v1/projects/{id}', { params: { path: { id } } }))`. Les adresses, les envois et les réponses sont vérifiés par TypeScript.
+
+- `send` renvoie le contenu, ou lance une `ApiError` avec `code` (pour réagir), `message` (en français, à afficher) et `fields` (message de chaque champ invalide).
+- Codes ajoutés par le frontend : `offline` si le serveur ne répond pas, `unexpected` si l'erreur ne vient pas de l'API.
+- Le jeton CSRF est ajouté tout seul. S'il a expiré, la demande est renvoyée une fois.
+- Après un changement de l'API, un test échoue : lancer `npm run generate:api`, puis corriger les erreurs de types.
+- Le navigateur appelle l'API à la même adresse que l'application. En développement, Vite transmet `/api` au backend sur le port 8081. En production, le serveur devra faire de même (DO-10). Aucune variable d'environnement n'est donc nécessaire.
+- `openapi-typescript` n'annonce pas encore TypeScript 6 : `overrides` dans `package.json` le permet. À retirer quand il l'annoncera.
 
 ## Styles et composants
 
