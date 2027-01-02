@@ -1,12 +1,10 @@
 <script setup lang="ts">
-import { computed, nextTick, ref, useTemplateRef } from 'vue'
+import { computed, useTemplateRef } from 'vue'
 
 import AlertMessage from '@/components/AlertMessage.vue'
 import AppButton from '@/components/AppButton.vue'
 import TextAreaField from '@/components/TextAreaField.vue'
-import { useInvalidFieldFocus } from '@/composables/useInvalidFieldFocus'
-import { useSubmit } from '@/composables/useSubmit'
-import { ApiError } from '@/services/api'
+import { useAnswer } from '@/composables/useAnswer'
 import { formatDay, formatMoney } from '@/texts/format'
 import { paymentStatuses } from '@/texts/labels'
 
@@ -19,40 +17,20 @@ const { payment, kind, requestId } = defineProps<{
 }>()
 const emit = defineEmits<{ answered: [payment: Payment]; outdated: [reason: string] }>()
 
-const mode = ref<'choice' | 'confirm' | 'dispute'>('choice')
-const reason = ref(payment.disputeReason ?? '')
-const actions = useTemplateRef<HTMLElement>('actions')
-const focusInvalidField = useInvalidFieldFocus(actions)
 const answerable = computed(
   () => payment.status === 'DECLARED' || payment.status === 'DISPUTED',
 )
-
-/** Le curseur arrive sur la saisie, ou sur le choix sans conséquence. */
-async function show(next: typeof mode.value) {
-  error.value = undefined
-  mode.value = next
-  await nextTick()
-  actions.value?.querySelector<HTMLElement>('textarea, button')?.focus()
-}
-
-const { loading, error, submit } = useSubmit(async () => {
-  try {
-    const answered =
-      mode.value === 'confirm'
-        ? await kind.confirm(requestId, payment.id)
-        : await kind.dispute(requestId, payment.id, reason.value)
-    mode.value = 'choice'
-    emit('answered', answered)
-  } catch (failure) {
-    if (!(failure instanceof ApiError) || failure.code !== kind.closedCode) throw failure
-    emit('outdated', failure.message)
-  }
-})
-
-async function dispute() {
-  await submit()
-  await focusInvalidField()
-}
+const { mode, reason, loading, error, show, send } = useAnswer(
+  useTemplateRef<HTMLElement>('actions'),
+  {
+    accept: () => kind.confirm(requestId, payment.id),
+    refuse: (text) => kind.dispute(requestId, payment.id, text),
+    answered: (answered) => emit('answered', answered),
+    outdatedCodes: [kind.closedCode],
+    outdated: (message) => emit('outdated', message),
+  },
+  payment.disputeReason ?? '',
+)
 </script>
 
 <template>
@@ -77,13 +55,13 @@ async function dispute() {
 
     <div v-if="answerable" ref="actions" class="flex flex-col gap-3">
       <template v-if="mode === 'choice'">
-        <AppButton @click="show('confirm')">{{ kind.accept }}</AppButton>
-        <AppButton variant="secondary" @click="show('dispute')">
+        <AppButton @click="show('accept')">{{ kind.accept }}</AppButton>
+        <AppButton variant="secondary" @click="show('refuse')">
           {{ payment.status === 'DISPUTED' ? 'Changer le motif' : 'Contester' }}
         </AppButton>
       </template>
 
-      <template v-else-if="mode === 'confirm'">
+      <template v-else-if="mode === 'accept'">
         <p>
           <strong>{{ kind.accept }} : {{ formatMoney(payment.amount, payment.currency) }}.</strong>
           Vous ne pourrez plus changer cette réponse.
@@ -92,10 +70,10 @@ async function dispute() {
         <AppButton variant="secondary" :disabled="loading" @click="show('choice')">
           Retour
         </AppButton>
-        <AppButton :loading="loading" @click="submit">Oui, confirmer</AppButton>
+        <AppButton :loading="loading" @click="send">Oui, confirmer</AppButton>
       </template>
 
-      <form v-else class="flex flex-col gap-3" @submit.prevent="dispute">
+      <form v-else class="flex flex-col gap-3" @submit.prevent="send">
         <TextAreaField
           v-model="reason"
           label="Pourquoi contestez-vous ?"

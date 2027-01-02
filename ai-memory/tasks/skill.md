@@ -143,7 +143,7 @@
 - [ ] FE-23 Publier des vidéos **(D-11)**
 - [ ] FE-24 Saisir les données d'élevage
 - [ ] FE-25 Saisir les données agricoles, selon BE-19. Reportée après la première version
-- [ ] FE-26 Traiter les demandes d'investissement
+- [x] FE-26 Traiter les demandes d'investissement
 - [ ] FE-28 Déclarer les versements et les remboursements
 
 ### Administration

@@ -14,15 +14,15 @@ import { useSubmit } from '@/composables/useSubmit'
 import { returnPath } from '@/router/returnPath'
 import { readInvestorProfile, saveInvestorProfile } from '@/services/investorProfile'
 import { countries } from '@/texts/countries'
+import { investorTypes } from '@/texts/labels'
 import { cleanPhone } from '@/texts/phone'
 
 const route = useRoute()
 const router = useRouter()
 const focusInvalidField = useInvalidFieldFocus(useTemplateRef<HTMLElement>('form'))
 
-const types = { INDIVIDUAL: 'Un particulier', ORGANIZATION: 'Une organisation' }
 const values = reactive({
-  type: '' as keyof typeof types | '',
+  type: '' as keyof typeof investorTypes | '',
   name: '',
   firstName: '',
   phone: '',
@@ -67,7 +67,7 @@ async function save() {
       demande.
     </p>
     <form ref="form" class="flex flex-col gap-4" @submit.prevent="save">
-      <RadioField v-model="values.type" legend="Vous êtes :" :options="types" />
+      <RadioField v-model="values.type" legend="Vous êtes :" :options="investorTypes" />
       <TextField
         v-if="values.type !== 'ORGANIZATION'"
         v-model="values.firstName"
