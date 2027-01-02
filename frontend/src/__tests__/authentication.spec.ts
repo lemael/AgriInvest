@@ -61,7 +61,7 @@ describe('accès aux pages', () => {
 
   it.each([
     ['COMPANY', '/entreprise', ['Entreprise', 'Compte']],
-    ['ADMIN', '/compte', ['Compte']],
+    ['ADMIN', '/verifications', ['Vérifications', 'Compte']],
   ] as const)(
     'le rôle %s arrive sur %s et ne voit pas les pages des investisseurs',
     async (role, home, entries) => {

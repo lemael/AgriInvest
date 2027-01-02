@@ -11,13 +11,13 @@ import { onSignedOut } from '@/services/api'
 import { type Account, useSession } from '@/stores/session'
 
 /** Rubriques de la barre de navigation. */
-export type Section = 'projects' | 'portfolio' | 'my-company' | 'account'
+export type Section = 'projects' | 'portfolio' | 'my-company' | 'verifications' | 'account'
 
 /** Première page de chaque rôle. */
 const homes: Record<Account['role'], RouteLocationRaw> = {
   INVESTOR: { name: 'projects' },
   COMPANY: { name: 'my-company' },
-  ADMIN: { name: 'account' },
+  ADMIN: { name: 'verifications' },
 }
 
 declare module 'vue-router' {
@@ -88,6 +88,19 @@ export function createAppRouter(history: RouterHistory): Router {
         name: 'company-profile',
         component: () => import('@/pages/CompanyProfilePage.vue'),
         meta: { title: "Profil de l'entreprise", section: 'my-company', role: 'COMPANY' },
+      },
+      {
+        path: '/verifications',
+        name: 'verifications',
+        component: () => import('@/pages/VerificationsPage.vue'),
+        meta: { title: 'Vérifications', section: 'verifications', role: 'ADMIN' },
+      },
+      {
+        path: '/verifications/:id',
+        name: 'verification',
+        component: () => import('@/pages/VerificationPage.vue'),
+        props: true,
+        meta: { title: "Dossier d'une entreprise", section: 'verifications', role: 'ADMIN' },
       },
       {
         path: '/compte',

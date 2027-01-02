@@ -69,7 +69,7 @@ liste d'onglets avec les informations suivantes :
 
 ## Navigation
 
-La barre du bas dépend du rôle : « Projets », « Portefeuille » et « Compte » pour un investisseur, « Entreprise » et « Compte » pour une entreprise. « Découverte » s'ajoutera en premier quand les vidéos seront prêtes (D-11).
+La barre du bas dépend du rôle : « Projets », « Portefeuille » et « Compte » pour un investisseur, « Entreprise » et « Compte » pour une entreprise, « Vérifications » et « Compte » pour un administrateur. « Découverte » s'ajoutera en premier quand les vidéos seront prêtes (D-11).
 
 | Adresse | Page | Entrée signalée |
 |---|---|---|
@@ -82,6 +82,8 @@ La barre du bas dépend du rôle : « Projets », « Portefeuille » et « Compt
 | `/portefeuille/:requestId` | `PaymentsPage` | Portefeuille |
 | `/entreprise` | `MyCompanyPage` | Entreprise |
 | `/entreprise/profil` | `CompanyProfilePage` | Entreprise |
+| `/verifications` | `VerificationsPage`, état dans `?etat=` | Vérifications |
+| `/verifications/:id` | `VerificationPage` | Vérifications |
 | `/compte` | `AccountPage` | Compte |
 | `/compte/profil` | `InvestorProfilePage` | Compte |
 | `/connexion` | `LoginPage`, sans la barre | Aucune |
@@ -106,7 +108,7 @@ La barre du bas dépend du rôle : « Projets », « Portefeuille » et « Compt
 | `services/` | Appels à l'API |
 | `projects/` | Liste, filtres et demandes sur les projets |
 | `portfolio/` | Demandes et investissements de la personne |
-| `company/` | Profil de l'entreprise |
+| `company/` | Profil de l'entreprise et sa vérification |
 | `texts/` | Noms français des valeurs de l'API, montants, taux et durées |
 | `stores/` | État partagé |
 | `types/` | Types de l'API, générés : ne pas modifier `api.ts` à la main |
@@ -166,6 +168,11 @@ Toujours passer par `src/services/api.ts`, par exemple `await send(api.GET('/api
 - `CompanyFacts` sépare ce que voient les investisseurs du reste (ADR-0006). Il contient des données privées : ne jamais l'utiliser pour un investisseur.
 - `checkForm` contrôle seulement ce que l'API ne peut pas expliquer : un choix absent ou un nombre illisible. Les autres règles restent au backend.
 - Avant de modifier un profil vérifié, la page prévient qu'un changement d'identité relance la vérification (ADR-0007).
+
+## Vérification des entreprises
+
+- Une décision envoie la `version` du dossier affiché. Si l'API répond `company-changed` ou `decision-already-taken`, la page l'explique et relit le dossier (ADR-0007).
+- L'entreprise lit le motif du refus sur `/entreprise`. Aucun e-mail n'est envoyé.
 
 ## Styles et composants
 

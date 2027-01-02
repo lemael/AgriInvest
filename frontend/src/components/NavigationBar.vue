@@ -30,6 +30,13 @@ const allEntries: { section: Section; label: string; icon: string; role?: Accoun
     icon: 'M4 20V10l8-6 8 6v10H4Zm5 0v-6h6v6',
   },
   {
+    section: 'verifications',
+    label: 'Vérifications',
+    role: 'ADMIN',
+    // Liste cochée
+    icon: 'm4 7 2 2 3-4M4 17l2 2 3-4M13 7h7M13 17h7',
+  },
+  {
     section: 'account',
     label: 'Compte',
     // Personne
