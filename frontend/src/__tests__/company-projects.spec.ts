@@ -47,6 +47,8 @@ function server(initial: Project, answers: Parameters<typeof fakeServer>[1] = {}
     [`PUT ${OWN}/1/funding-need`]: (body) => change({ fundingNeed: { ...need, ...(body as object) } }),
     [`POST ${OWN}/1/publish`]: () => change(published),
     [`POST ${OWN}/1/withdraw`]: () => change({ status: 'WITHDRAWN', withdrawnAt: published.publishedAt }),
+    [`GET ${OWN}/1/investment-requests`]: () =>
+      json({ items: [], page: 0, size: 20, totalItems: 0 }),
     ...answers,
   })
 }

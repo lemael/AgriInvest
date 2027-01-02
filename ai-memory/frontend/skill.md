@@ -138,6 +138,7 @@ Toujours passer par `src/services/api.ts`, par exemple `await send(api.GET('/api
 - L'inscription demande « Je veux investir » ou « Je cherche un financement », puis connecte la personne.
 - Si la session expire, `send` le signale et l'application demande de se reconnecter.
 - Formulaires : `useSubmit` suit l'envoi, son erreur, et empêche un double envoi. `useInvalidFieldFocus` place le curseur sur le premier champ refusé.
+- Accepter après confirmation ou refuser avec un motif : `useAnswer`, commun aux paiements, aux demandes reçues et aux vérifications.
 - Lectures : `useLoad` avec `LoadingState`, qui affiche le chargement, ou l'erreur et « Réessayer ». Liste longue : `usePagedList`, avec « Voir plus ».
 - Aides des tests : `src/__tests__/form.ts` (`field`, `click`, `submit`, `value`).
 - Dans les tests, `src/__tests__/open.ts` ouvre l'application avec un faux serveur : `fakeServer('INVESTOR')`, puis `open('/projets')`.
@@ -180,6 +181,7 @@ Toujours passer par `src/services/api.ts`, par exemple `await send(api.GET('/api
 - Écrire que l'intérêt porte sur toute la durée du prêt, pas par an.
 - `useDraft` renvoie vers la page du projet s'il n'est plus un brouillon, car il est alors figé (ADR-0010).
 - Publier passe par un récapitulatif. Retirer demande une confirmation.
+- Les demandes reçues sont sur la page du projet. Le téléphone et l'e-mail viennent de l'API après l'accord seulement (ADR-0015). Un projet retiré ne permet plus que le refus.
 - `ProjectTerms` est commun à l'investisseur et à l'entreprise.
 
 ## Vérification des entreprises

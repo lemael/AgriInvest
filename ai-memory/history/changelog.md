@@ -2,6 +2,7 @@
 
 ## 2027-01-02
 
+- FE-26 : l'entreprise voit les demandes reçues sur la page du projet, les accepte ou les refuse avec un motif
 - FE-22 : l'entreprise crée un projet, indique son financement, le publie après un récapitulatif, et peut le retirer
 - FE-29 : l'administrateur voit les dossiers des entreprises, les accepte, les refuse avec un motif ou retire une vérification
 - FE-21 : espace « Entreprise » avec l'état de la vérification, et formulaire du profil. Chaque rôle arrive sur sa propre page. Les résultats financiers deviennent FE-31, car ils attendent D-14

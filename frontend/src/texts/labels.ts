@@ -50,6 +50,13 @@ export const requestStatuses: Record<RequestStatus, string> = {
   UNPAID: "Abandonnée, car l'argent n'a pas été versé",
 }
 
+type InvestorType = components['schemas']['RequestingInvestor']['type']
+
+export const investorTypes: Record<InvestorType, string> = {
+  INDIVIDUAL: 'Un particulier',
+  ORGANIZATION: 'Une organisation',
+}
+
 type PaymentStatus = components['schemas']['RepaymentSummary']['status']
 
 export const paymentStatuses: Record<PaymentStatus, string> = {

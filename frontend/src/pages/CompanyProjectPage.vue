@@ -4,6 +4,7 @@ import { RouterLink } from 'vue-router'
 
 import OwnProjectContent from '@/company-projects/OwnProjectContent.vue'
 import { type OwnProject, readOwnProject } from '@/company-projects/ownProjects'
+import ReceivedRequestList from '@/company-projects/ReceivedRequestList.vue'
 import WithdrawProject from '@/company-projects/WithdrawProject.vue'
 import LoadingState from '@/components/LoadingState.vue'
 import { useLoad } from '@/composables/useLoad'
@@ -22,6 +23,14 @@ const explanations: Record<OwnProject['status'], string> = {
   DRAFT: 'Les investisseurs ne le voient pas encore.',
   PUBLISHED: 'Il ne peut plus être modifié.',
   WITHDRAWN: 'Les investisseurs ne le voient plus.',
+}
+
+/** Retire un montant accepté du reste à financer, sans recharger la page. */
+function fund(amount: number) {
+  const found = project.value
+  if (!found?.fundingNeed) return
+  const remainingAmount = found.fundingNeed.remainingAmount - amount
+  project.value = { ...found, fundingNeed: { ...found.fundingNeed, remainingAmount } }
 }
 
 /** Montre le nouvel état et y place le lecteur d'écran. */
@@ -59,6 +68,13 @@ async function show(withdrawn: OwnProject) {
         >Modifier le titre et la description</RouterLink
       >
     </div>
+    <ReceivedRequestList
+      v-if="project.status !== 'DRAFT'"
+      :key="id"
+      :project-id="id"
+      :acceptable="project.status === 'PUBLISHED'"
+      @accepted="fund"
+    />
     <OwnProjectContent :project="project" />
     <WithdrawProject v-if="project.status === 'PUBLISHED'" :id="id" @withdrawn="show" />
   </template>
