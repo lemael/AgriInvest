@@ -82,6 +82,10 @@ La barre du bas dépend du rôle : « Projets », « Portefeuille » et « Compt
 | `/portefeuille/:requestId` | `PaymentsPage` | Portefeuille |
 | `/entreprise` | `MyCompanyPage` | Entreprise |
 | `/entreprise/profil` | `CompanyProfilePage` | Entreprise |
+| `/entreprise/projets` | `CompanyProjectsPage` | Entreprise |
+| `/entreprise/projets/nouveau` | `NewProjectPage` | Entreprise |
+| `/entreprise/projets/:id` | `CompanyProjectPage` | Entreprise |
+| `…/:id/presentation`, `…/:id/financement`, `…/:id/publier` | Étapes d'un brouillon | Entreprise |
 | `/verifications` | `VerificationsPage`, état dans `?etat=` | Vérifications |
 | `/verifications/:id` | `VerificationPage` | Vérifications |
 | `/compte` | `AccountPage` | Compte |
@@ -108,6 +112,7 @@ La barre du bas dépend du rôle : « Projets », « Portefeuille » et « Compt
 | `services/` | Appels à l'API |
 | `projects/` | Liste, filtres et demandes sur les projets |
 | `portfolio/` | Demandes et investissements de la personne |
+| `company-projects/` | Projets vus par leur entreprise |
 | `company/` | Profil de l'entreprise et sa vérification |
 | `texts/` | Noms français des valeurs de l'API, montants, taux et durées |
 | `stores/` | État partagé |
@@ -168,6 +173,14 @@ Toujours passer par `src/services/api.ts`, par exemple `await send(api.GET('/api
 - `CompanyFacts` sépare ce que voient les investisseurs du reste (ADR-0006). Il contient des données privées : ne jamais l'utiliser pour un investisseur.
 - `checkForm` contrôle seulement ce que l'API ne peut pas expliquer : un choix absent ou un nombre illisible. Les autres règles restent au backend.
 - Avant de modifier un profil vérifié, la page prévient qu'un changement d'identité relance la vérification (ADR-0007).
+
+## Projets de l'entreprise
+
+- Le montant recherché n'est pas saisi : c'est le total des dépenses, car le backend exige l'égalité (ADR-0011).
+- Écrire que l'intérêt porte sur toute la durée du prêt, pas par an.
+- `useDraft` renvoie vers la page du projet s'il n'est plus un brouillon, car il est alors figé (ADR-0010).
+- Publier passe par un récapitulatif. Retirer demande une confirmation.
+- `ProjectTerms` est commun à l'investisseur et à l'entreprise.
 
 ## Vérification des entreprises
 

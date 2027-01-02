@@ -4,9 +4,10 @@ import { RouterLink } from 'vue-router'
 
 import LoadingState from '@/components/LoadingState.vue'
 import { useLoad } from '@/composables/useLoad'
+import ProjectTerms from '@/projects/ProjectTerms.vue'
 import { readProject } from '@/projects/readProject'
-import { formatMoney, formatMonths, formatPercent } from '@/texts/format'
-import { regions, repaymentModes } from '@/texts/labels'
+import { formatMoney, formatPercent } from '@/texts/format'
+import { regions } from '@/texts/labels'
 
 const { id } = defineProps<{ id: string }>()
 
@@ -90,37 +91,7 @@ const money = (amount: number) => formatMoney(amount, need.value!.currency)
       >
     </section>
 
-    <section class="flex flex-col gap-3 rounded-xl border border-line bg-surface p-4">
-      <h2 class="text-lg font-bold">Conditions</h2>
-      <dl class="details">
-        <div>
-          <dt>Intérêt total</dt>
-          <dd>{{ formatPercent(need.interestRatePercent) }}</dd>
-        </div>
-        <div>
-          <dt>Durée</dt>
-          <dd>{{ formatMonths(need.durationMonths) }}</dd>
-        </div>
-        <div>
-          <dt>Remboursement</dt>
-          <dd>{{ repaymentModes[need.repaymentMode] }}</dd>
-        </div>
-        <div>
-          <dt>Total à rembourser par l'entreprise</dt>
-          <dd>{{ money(need.totalToRepay) }}</dd>
-        </div>
-      </dl>
-    </section>
-
-    <section class="flex flex-col gap-3 rounded-xl border border-line bg-surface p-4">
-      <h2 class="text-lg font-bold">Utilisation des fonds</h2>
-      <dl class="details">
-        <div v-for="(expense, index) in need.expenses" :key="index">
-          <dt>{{ expense.label }}</dt>
-          <dd>{{ money(expense.amount) }}</dd>
-        </div>
-      </dl>
-    </section>
+    <ProjectTerms :need="need" />
 
     <section class="flex flex-col gap-2">
       <h2 class="text-lg font-bold">Le projet</h2>

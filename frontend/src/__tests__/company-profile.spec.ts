@@ -87,6 +87,17 @@ describe('espace de l’entreprise', () => {
     expect((await open('/entreprise')).app.get('[role=status]').text()).toBe(text)
   })
 
+  it('mène aux projets', async () => {
+    server({}, {
+      'GET /api/v1/companies/me/projects': () =>
+        json({ items: [], page: 0, size: 20, totalItems: 0 }),
+    })
+    const { app, path } = await open('/entreprise')
+    await follow(app, 'Mes projets')
+
+    expect(path()).toBe('/entreprise/projets')
+  })
+
   it('montre le motif du refus et comment le corriger', async () => {
     server({ verificationStatus: 'REJECTED', rejectionReason: 'Le numéro est illisible.' })
     const text = (await open('/entreprise')).app.get('main').text()

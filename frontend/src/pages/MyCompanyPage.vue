@@ -37,6 +37,12 @@ void load()
       class="self-start py-3 font-semibold text-leaf underline"
       >{{ company ? 'Modifier le profil' : 'Remplir le profil' }}</RouterLink
     >
+    <RouterLink
+      v-if="company"
+      :to="{ name: 'company-projects' }"
+      class="inline-flex min-h-12 items-center justify-center rounded-xl bg-leaf px-5 py-2 font-semibold text-surface hover:bg-leaf-dark"
+      >Mes projets</RouterLink
+    >
     <CompanyFacts v-if="company" :company="company" />
   </template>
 </template>
