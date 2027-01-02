@@ -11,7 +11,14 @@ import { onSignedOut } from '@/services/api'
 import { type Account, useSession } from '@/stores/session'
 
 /** Rubriques de la barre de navigation. */
-export type Section = 'projects' | 'portfolio' | 'account'
+export type Section = 'projects' | 'portfolio' | 'my-company' | 'account'
+
+/** Première page de chaque rôle. */
+const homes: Record<Account['role'], RouteLocationRaw> = {
+  INVESTOR: { name: 'projects' },
+  COMPANY: { name: 'my-company' },
+  ADMIN: { name: 'account' },
+}
 
 declare module 'vue-router' {
   interface RouteMeta {
@@ -71,6 +78,18 @@ export function createAppRouter(history: RouterHistory): Router {
         meta: { title: 'Versements et remboursements', section: 'portfolio', role: 'INVESTOR' },
       },
       {
+        path: '/entreprise',
+        name: 'my-company',
+        component: () => import('@/pages/MyCompanyPage.vue'),
+        meta: { title: 'Mon entreprise', section: 'my-company', role: 'COMPANY' },
+      },
+      {
+        path: '/entreprise/profil',
+        name: 'company-profile',
+        component: () => import('@/pages/CompanyProfilePage.vue'),
+        meta: { title: "Profil de l'entreprise", section: 'my-company', role: 'COMPANY' },
+      },
+      {
         path: '/compte',
         name: 'account',
         component: () => import('@/pages/AccountPage.vue'),
@@ -112,7 +131,7 @@ export function createAppRouter(history: RouterHistory): Router {
     if (to.meta.access === 'everyone') return true
     if (!session.account) return to.meta.access === 'visitor' || signInThenReturnTo(to)
     if (to.meta.access === 'visitor') return '/'
-    return !to.meta.role || to.meta.role === session.account.role || { name: 'account' }
+    return !to.meta.role || to.meta.role === session.account.role || homes[session.account.role]
   })
 
   onSignedOut(() => {

@@ -23,6 +23,13 @@ const allEntries: { section: Section; label: string; icon: string; role?: Accoun
     icon: 'M4 7.500A2.5 2.5 0 0 1 6.5 5H17v3M4 7.500V17a2 2 0 0 0 2 2h14V8H4.500M16 13.500h.01',
   },
   {
+    section: 'my-company',
+    label: 'Entreprise',
+    role: 'COMPANY',
+    // Grange
+    icon: 'M4 20V10l8-6 8 6v10H4Zm5 0v-6h6v6',
+  },
+  {
     section: 'account',
     label: 'Compte',
     // Personne

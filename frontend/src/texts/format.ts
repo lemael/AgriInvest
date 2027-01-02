@@ -26,3 +26,14 @@ export function formatInstant(instant: string): string {
 export function formatMonths(count: number): string {
   return `${count} mois`
 }
+
+const number = new Intl.NumberFormat('fr-FR')
+
+export function formatCount(count: number): string {
+  return number.format(count)
+}
+
+/** Par exemple « 2,5 ha ». */
+export function formatArea(hectares: number): string {
+  return `${number.format(hectares)} ha`
+}

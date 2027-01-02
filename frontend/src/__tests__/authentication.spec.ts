@@ -59,17 +59,20 @@ describe('accès aux pages', () => {
     expect((await open(page)).path()).toBe('/projets')
   })
 
-  it.each(['COMPANY', 'ADMIN'] as const)(
-    'le rôle %s ne voit pas les pages des investisseurs',
-    async (role) => {
+  it.each([
+    ['COMPANY', '/entreprise', ['Entreprise', 'Compte']],
+    ['ADMIN', '/compte', ['Compte']],
+  ] as const)(
+    'le rôle %s arrive sur %s et ne voit pas les pages des investisseurs',
+    async (role, home, entries) => {
       fakeServer(role)
       const { app, router, path } = await open('/')
 
-      expect(path()).toBe('/compte')
-      expect(app.findAll('nav a').map((link) => link.text())).toEqual(['Compte'])
+      expect(path()).toBe(home)
+      expect(app.findAll('nav a').map((link) => link.text())).toEqual(entries)
       for (const page of ['/projets', '/portefeuille', '/entreprises/42']) {
         await router.push(page)
-        expect(path()).toBe('/compte')
+        expect(path()).toBe(home)
       }
     },
   )
@@ -168,7 +171,7 @@ describe('inscription', () => {
 
   it.each([
     ['Je veux investir', 'INVESTOR', '/projets'],
-    ['Je cherche un financement', 'COMPANY', '/compte'],
+    ['Je cherche un financement', 'COMPANY', '/entreprise'],
   ])('« %s » crée un compte %s, le connecte et ouvre %s', async (choice, role, home) => {
     const requests = fakeServer()
     const { app, path } = await open('/inscription')

@@ -120,6 +120,6 @@ describe("détail d'un projet", () => {
   it('reste réservé aux investisseurs', async () => {
     fakeServer('COMPANY')
 
-    expect((await open('/projets/1')).path()).toBe('/compte')
+    expect((await open('/projets/1')).path()).toBe('/entreprise')
   })
 })

@@ -2,6 +2,7 @@
 
 ## 2027-01-02
 
+- FE-21 : espace « Entreprise » avec l'état de la vérification, et formulaire du profil. Chaque rôle arrive sur sa propre page. Les résultats financiers deviennent FE-31, car ils attendent D-14
 - FE-19 : page des versements et remboursements de chaque investissement, à confirmer ou contester avec un motif
 - FE-30 : rubrique « Mes demandes » dans le portefeuille, avec annulation après confirmation
 - FE-18 : portefeuille avec totaux, état de chaque prêt et prochaine échéance

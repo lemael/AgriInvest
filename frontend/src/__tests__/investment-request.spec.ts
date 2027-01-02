@@ -256,6 +256,6 @@ describe("profil d'investisseur", () => {
     expect(app.findAll('main a')).toHaveLength(0)
 
     await router.push('/compte/profil')
-    expect(path()).toBe('/compte')
+    expect(path()).toBe('/entreprise')
   })
 })

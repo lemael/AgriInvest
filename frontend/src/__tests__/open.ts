@@ -52,6 +52,8 @@ export function fakeServer(role?: Account['role'], answers: Record<string, Answe
     'GET /api/v1/projects': () => json({ items: [], page: 0, size: 20, totalItems: 0 }),
     'GET /api/v1/investors/me/investment-requests': () =>
       json({ items: [], page: 0, size: 5, totalItems: 0 }),
+    'GET /api/v1/companies/me': () =>
+      problem(404, 'company-not-found', "Vous n'avez pas encore créé le profil."),
     ...answers,
   }
   let registered: Account['role'] = 'INVESTOR'
