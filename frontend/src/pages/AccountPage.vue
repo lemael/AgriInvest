@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { useRouter } from 'vue-router'
+import { RouterLink, useRouter } from 'vue-router'
 
 import AlertMessage from '@/components/AlertMessage.vue'
 import AppButton from '@/components/AppButton.vue'
@@ -30,5 +30,11 @@ const { loading, error, submit } = useSubmit(async () => {
       <dd class="font-semibold">{{ roles[session.account.role] }}</dd>
     </div>
   </dl>
+  <RouterLink
+    v-if="session.account?.role === 'INVESTOR'"
+    :to="{ name: 'investor-profile' }"
+    class="self-start py-3 font-semibold text-leaf underline"
+    >Mon profil d'investisseur</RouterLink
+  >
   <AppButton variant="secondary" :loading="loading" @click="submit">Se déconnecter</AppButton>
 </template>

@@ -76,9 +76,11 @@ La barre du bas a trois entrées. « Découverte » s'ajoutera en premier quand 
 | `/` | Renvoie vers `/projets` | |
 | `/projets` | `ProjectsPage` | Projets |
 | `/projets/:id` | `ProjectPage` | Projets |
+| `/projets/:id/investir` | `InvestPage` | Projets |
 | `/entreprises/:id` | `CompanyPage`, ouverte depuis un projet | Projets |
 | `/portefeuille` | `PortfolioPage` | Portefeuille |
 | `/compte` | `AccountPage` | Compte |
+| `/compte/profil` | `InvestorProfilePage` | Compte |
 | `/connexion` | `LoginPage`, sans la barre | Aucune |
 | `/inscription` | `RegistrationPage`, sans la barre | Aucune |
 | Autre adresse | `NotFoundPage` | Aucune |
@@ -123,7 +125,9 @@ Toujours passer par `src/services/api.ts`, par exemple `await send(api.GET('/api
 - Un visiteur arrive sur la connexion, puis revient à la page demandée (`?retour=`). `returnPath` n'accepte qu'un chemin de l'application.
 - L'inscription demande « Je veux investir » ou « Je cherche un financement », puis connecte la personne.
 - Si la session expire, `send` le signale et l'application demande de se reconnecter.
-- Formulaires : `useSubmit` suit l'envoi, son erreur, et empêche un double envoi.
+- Formulaires : `useSubmit` suit l'envoi, son erreur, et empêche un double envoi. `useInvalidFieldFocus` place le curseur sur le premier champ refusé.
+- Lectures : `useLoad` avec `LoadingState`, qui affiche le chargement, ou l'erreur et « Réessayer ».
+- Aides des tests : `src/__tests__/form.ts` (`field`, `click`, `submit`, `value`).
 - Dans les tests, `src/__tests__/open.ts` ouvre l'application avec un faux serveur : `fakeServer('INVESTOR')`, puis `open('/projets')`.
 
 ## Liste des projets
@@ -134,6 +138,12 @@ Toujours passer par `src/services/api.ts`, par exemple `await send(api.GET('/api
 - La part financée est arrondie vers le bas : « 100 % » seulement quand il ne reste rien.
 - Une page dont le titre vient des données, comme `ProjectPage`, met elle-même à jour `document.title`.
 
+## Demande d'investissement
+
+- Trois étapes dans `InvestPage` : montant, récapitulatif, demande envoyée. Sans profil d'investisseur, la personne remplit d'abord `/compte/profil`, puis revient.
+- `projects/checkAmount.ts` reprend les règles du backend pour les limites et l'intérêt prévu. Les changer des deux côtés. Le backend décide toujours.
+- Garder le texte qui précise que l'argent est versé directement à l'entreprise et que le remboursement n'est pas garanti. À faire relire par le juriste (JU-01).
+
 ## Styles et composants
 
 Règles : [ADR-0019](../decisions/ADR-0019-frontend-style.md). Pour voir les couleurs et les composants : `npm run dev`, puis http://localhost:5173/styleguide.html. Cette page n'est pas dans l'application construite.
@@ -143,7 +153,9 @@ Règles : [ADR-0019](../decisions/ADR-0019-frontend-style.md). Pour voir les cou
 | `AppButton` | Bouton `primary` ou `secondary`. `loading` le bloque pendant un envoi |
 | `TextField` | Champ avec nom, aide et erreur. `type`, `autocomplete` ou `required` vont à la zone de saisie |
 | `PasswordField` | Mot de passe, avec une case pour l'afficher |
-| `SelectField` | Liste de choix, avec un premier choix vide |
+| `RadioField` | Un choix parmi quelques-uns, tous visibles |
+| `SelectField` | Liste de choix, avec un premier choix vide facultatif |
+| `LoadingState` | Chargement ou erreur d'une lecture |
 | `AlertMessage` | Message `info`, `success` ou `error`, lu par les lecteurs d'écran |
 
 - Utiliser seulement les couleurs de `src/styles/main.css`, par exemple `bg-leaf`. Une classe comme `bg-green-500` n'a aucun effet.

@@ -3,18 +3,11 @@ import { describe, expect, it } from 'vitest'
 
 import { api, send } from '@/services/api'
 
+import { field } from './form'
 import { fakeServer, json, open, PASSWORD, problem, settle } from './open'
 
 const LOGIN = 'POST /api/v1/auth/login'
 const REGISTER = 'POST /api/v1/auth/register'
-
-function field(app: VueWrapper, name: string) {
-  const label = app.findAll('label').find((candidate) => candidate.text() === name)
-  if (!label) throw new Error(`Champ absent : ${name}`)
-  return label.attributes('for')
-    ? app.get(`[id="${label.attributes('for')}"]`)
-    : label.get('input')
-}
 
 async function signIn(app: VueWrapper, password = PASSWORD) {
   await field(app, 'Adresse e-mail').setValue('awa@example.com')

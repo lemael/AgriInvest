@@ -1,31 +1,14 @@
 import type { VueWrapper } from '@vue/test-utils'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 
+import { button, click, field, plain } from './form'
 import { fakeServer, json, open, problem, settle } from './open'
 import { catalog, project } from './projects'
 
 const LIST = 'GET /api/v1/projects'
-const plain = (text: string) => text.replace(/\s+/g, ' ')
 const many = (count: number) => Array.from({ length: count }, (_, index) => project(`${index + 1}`))
 
 afterEach(() => vi.useRealTimers())
-
-function button(app: VueWrapper, name: string) {
-  const found = app.findAll('main button').find((candidate) => candidate.text() === name)
-  if (!found) throw new Error(`Bouton absent : ${name}`)
-  return found
-}
-
-function field(app: VueWrapper, name: string) {
-  const label = app.findAll('label').find((candidate) => candidate.text() === name)
-  if (!label) throw new Error(`Champ absent : ${name}`)
-  return app.get(`[id="${label.attributes('for')}"]`)
-}
-
-async function click(app: VueWrapper, name: string) {
-  await button(app, name).trigger('click')
-  await settle()
-}
 
 const titles = (app: VueWrapper) => app.findAll('main li h2').map((title) => title.text())
 const lists = (requests: ReturnType<typeof fakeServer>) =>

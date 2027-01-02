@@ -2,6 +2,7 @@
 
 ## 2027-01-02
 
+- FE-16 : demande d'investissement avec récapitulatif ; le profil d'investisseur est demandé avant la première
 - FE-15 : détail d'un projet, avec montants, part financée, conditions et utilisation des fonds
 - FE-14 : liste des projets en cartes, bouton « Voir plus » et filtres gardés dans l'adresse de la page
 - FE-06 : inscription, connexion, déconnexion et pages réservées selon le rôle ; les projets ne se voient qu'après connexion

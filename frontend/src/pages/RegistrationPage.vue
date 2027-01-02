@@ -1,26 +1,25 @@
 <script setup lang="ts">
-import { computed, nextTick, ref, useTemplateRef } from 'vue'
+import { computed, ref, useTemplateRef } from 'vue'
 import { RouterLink, useRoute, useRouter } from 'vue-router'
 
 import AlertMessage from '@/components/AlertMessage.vue'
 import AppButton from '@/components/AppButton.vue'
 import PasswordField from '@/components/PasswordField.vue'
+import RadioField from '@/components/RadioField.vue'
 import TextField from '@/components/TextField.vue'
+import { useInvalidFieldFocus } from '@/composables/useInvalidFieldFocus'
 import { useSubmit } from '@/composables/useSubmit'
 import { ApiError } from '@/services/api'
 import { returnPath } from '@/router/returnPath'
-import { type Account, useSession } from '@/stores/session'
+import { useSession } from '@/stores/session'
 
 const session = useSession()
 const route = useRoute()
 const router = useRouter()
-const form = useTemplateRef('form')
+const focusInvalidField = useInvalidFieldFocus(useTemplateRef<HTMLElement>('form'))
 
-const choices: { role: Account['role']; label: string }[] = [
-  { role: 'INVESTOR', label: 'Je veux investir' },
-  { role: 'COMPANY', label: 'Je cherche un financement' },
-]
-const role = ref<Account['role']>()
+const choices = { INVESTOR: 'Je veux investir', COMPANY: 'Je cherche un financement' }
+const role = ref<keyof typeof choices | ''>('')
 const email = ref('')
 const password = ref('')
 
@@ -46,8 +45,7 @@ const fields = computed<Record<string, string>>(() =>
 
 async function submitThenShowErrors() {
   await submit()
-  await nextTick()
-  form.value?.querySelector<HTMLElement>('[aria-invalid=true]')?.focus()
+  await focusInvalidField()
 }
 </script>
 
@@ -57,24 +55,7 @@ async function submitThenShowErrors() {
     {{ error.message }}
   </AlertMessage>
   <form ref="form" class="flex flex-col gap-4" @submit.prevent="submitThenShowErrors">
-    <fieldset class="flex flex-col gap-2">
-      <legend class="mb-1.5 font-semibold">Que voulez-vous faire ?</legend>
-      <label
-        v-for="choice in choices"
-        :key="choice.role"
-        class="flex min-h-12 cursor-pointer items-center gap-3 rounded-xl border border-outline bg-surface px-4 has-checked:border-leaf has-checked:bg-leaf-soft has-checked:text-leaf-dark"
-      >
-        <input
-          v-model="role"
-          type="radio"
-          name="role"
-          :value="choice.role"
-          required
-          class="size-5 accent-leaf"
-        />
-        {{ choice.label }}
-      </label>
-    </fieldset>
+    <RadioField v-model="role" legend="Que voulez-vous faire ?" :options="choices" />
     <TextField
       v-model="email"
       label="Adresse e-mail"

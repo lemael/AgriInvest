@@ -1,18 +1,11 @@
-import type { VueWrapper } from '@vue/test-utils'
 import { describe, expect, it } from 'vitest'
 
+import { plain, value } from './form'
 import { fakeServer, json, open, problem, settle } from './open'
 import { catalog, project } from './projects'
 
 const READ = 'GET /api/v1/projects/1'
 const need = project('1').fundingNeed
-const plain = (text: string) => text.replace(/\s+/g, ' ')
-
-/** Lit une valeur d'après son nom. */
-function value(app: VueWrapper, name: string) {
-  const term = app.findAll('main dt').find((candidate) => candidate.text() === name)
-  return term && plain(term.element.nextElementSibling?.textContent ?? '').trim()
-}
 
 describe("détail d'un projet", () => {
   it("s'ouvre depuis la liste et permet d'y revenir", async () => {

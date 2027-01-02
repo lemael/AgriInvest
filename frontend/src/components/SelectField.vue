@@ -1,17 +1,19 @@
 <script setup lang="ts">
 import { useId } from 'vue'
 
-const { label, options, empty } = defineProps<{
+const { label, options, empty, error } = defineProps<{
   label: string
   /** Valeur envoyée et texte affiché. */
   options: Record<string, string>
-  /** Texte du premier choix, qui ne sélectionne rien. */
-  empty: string
+  /** Texte d'un premier choix, qui ne sélectionne rien. */
+  empty?: string
+  error?: string
 }>()
 
 const model = defineModel<string>({ required: true })
 
 const id = useId()
+const errorId = `${id}-error`
 </script>
 
 <template>
@@ -20,10 +22,14 @@ const id = useId()
     <select
       :id="id"
       v-model="model"
-      class="min-h-12 w-full rounded-xl border border-outline bg-surface px-3 text-base"
+      :aria-describedby="error ? errorId : undefined"
+      :aria-invalid="error ? true : undefined"
+      class="min-h-12 w-full rounded-xl border bg-surface px-3 text-base"
+      :class="error ? 'border-danger ring-1 ring-danger' : 'border-outline'"
     >
-      <option value="">{{ empty }}</option>
+      <option v-if="empty" value="">{{ empty }}</option>
       <option v-for="(text, value) in options" :key="value" :value="value">{{ text }}</option>
     </select>
+    <p v-if="error" :id="errorId" class="text-sm font-medium text-danger">{{ error }}</p>
   </div>
 </template>

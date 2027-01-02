@@ -45,6 +45,13 @@ export function createAppRouter(history: RouterHistory): Router {
         meta: { title: 'Projet', section: 'projects', role: 'INVESTOR' },
       },
       {
+        path: '/projets/:id/investir',
+        name: 'investment',
+        component: () => import('@/pages/InvestPage.vue'),
+        props: true,
+        meta: { title: 'Investir', section: 'projects', role: 'INVESTOR' },
+      },
+      {
         path: '/entreprises/:id',
         name: 'company',
         component: () => import('@/pages/CompanyPage.vue'),
@@ -61,6 +68,12 @@ export function createAppRouter(history: RouterHistory): Router {
         name: 'account',
         component: () => import('@/pages/AccountPage.vue'),
         meta: { title: 'Mon compte', section: 'account' },
+      },
+      {
+        path: '/compte/profil',
+        name: 'investor-profile',
+        component: () => import('@/pages/InvestorProfilePage.vue'),
+        meta: { title: "Profil d'investisseur", section: 'account', role: 'INVESTOR' },
       },
       {
         path: '/connexion',
