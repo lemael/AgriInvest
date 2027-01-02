@@ -1,5 +1,9 @@
 # Historique
 
+## 2027-01-02
+
+- Correction BE-34 : la documentation ne décrit plus le compte connecté comme un paramètre des routes
+
 ## 2027-01-01
 
 - D-13 : un compte par entreprise et informations du profil visibles par les investisseurs (ADR-0006) ; la visibilité des résultats financiers et des indicateurs devient D-14

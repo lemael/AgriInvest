@@ -113,6 +113,7 @@ Raisons : [ADR-0020](../decisions/ADR-0020-api-documentation.md).
 - `backend/openapi.json` en est la copie versionnée. Le frontend en tire ses types (FE-05). Ne pas le modifier à la main.
 - Après un changement de l'API, `ApiDocumentationIT` échoue. Lancer `./mvnw verify -Dit.test=ApiDocumentationIT`, puis `cp target/openapi.json openapi.json`, et relire la différence.
 - `TestBrowser` compare chaque échange des tests à ce fichier (`ApiContract`) : route ou statut absent, champ de réponse inconnu, champ vide sans `@Nullable`.
+- Des paramètres d'URL réunis dans un `record`, comme `CatalogFilter`, portent aussi `@ParameterObject`.
 - Deux `record` reçus ou renvoyés par l'API ne portent jamais le même nom, même dans deux modules : springdoc les confondrait.
 - Chaque opération porte le nom du contrôleur et de la méthode, par exemple `projectCatalogRead`. Renommer l'un ou l'autre change ce nom dans le frontend.
 - Le rôle est lu dans `@PreAuthorize`. Les erreurs communes et les réglages sont dans `shared/documentation/`.

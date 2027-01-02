@@ -111,6 +111,14 @@ class ApiDocumentationIT {
 						"maxDurationMonths", "repaymentMode", "page", "size");
 	}
 
+	/** Le compte connecté vient de la session : le décrire laisserait croire que le client peut le choisir. */
+	@Test
+	void neverDescribesTheSignedInAccountAsAParameter() {
+		assertThat(operations().flatMap(operation -> operation.path("parameters").valueStream())
+				.map(parameter -> parameter.path("name").asString()))
+				.isNotEmpty().doesNotContain("email", "role", "account");
+	}
+
 	/** Un champ de réponse est toujours envoyé, même vide. */
 	@Test
 	void distinguishesEmptyFieldsFromMissingOnes() {

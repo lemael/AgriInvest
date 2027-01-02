@@ -105,29 +105,6 @@
             "type" : "string",
             "format" : "uuid"
           }
-        }, {
-          "in" : "query",
-          "name" : "id",
-          "required" : false,
-          "schema" : {
-            "type" : "string",
-            "format" : "uuid"
-          }
-        }, {
-          "in" : "query",
-          "name" : "email",
-          "required" : false,
-          "schema" : {
-            "type" : "string"
-          }
-        }, {
-          "in" : "query",
-          "name" : "role",
-          "required" : false,
-          "schema" : {
-            "type" : "string",
-            "enum" : [ "COMPANY", "INVESTOR", "ADMIN" ]
-          }
         } ],
         "requestBody" : {
           "content" : {
@@ -169,29 +146,6 @@
             "type" : "string",
             "format" : "uuid"
           }
-        }, {
-          "in" : "query",
-          "name" : "id",
-          "required" : false,
-          "schema" : {
-            "type" : "string",
-            "format" : "uuid"
-          }
-        }, {
-          "in" : "query",
-          "name" : "email",
-          "required" : false,
-          "schema" : {
-            "type" : "string"
-          }
-        }, {
-          "in" : "query",
-          "name" : "role",
-          "required" : false,
-          "schema" : {
-            "type" : "string",
-            "enum" : [ "COMPANY", "INVESTOR", "ADMIN" ]
-          }
         } ],
         "requestBody" : {
           "content" : {
@@ -226,29 +180,6 @@
         "description" : "Réservé au rôle COMPANY.",
         "operationId" : "mortalityList",
         "parameters" : [ {
-          "in" : "query",
-          "name" : "id",
-          "required" : false,
-          "schema" : {
-            "type" : "string",
-            "format" : "uuid"
-          }
-        }, {
-          "in" : "query",
-          "name" : "email",
-          "required" : false,
-          "schema" : {
-            "type" : "string"
-          }
-        }, {
-          "in" : "query",
-          "name" : "role",
-          "required" : false,
-          "schema" : {
-            "type" : "string",
-            "enum" : [ "COMPANY", "INVESTOR", "ADMIN" ]
-          }
-        }, {
           "in" : "path",
           "name" : "batchId",
           "required" : true,
@@ -300,29 +231,6 @@
         "description" : "Réservé au rôle COMPANY.",
         "operationId" : "mortalityDeclare",
         "parameters" : [ {
-          "in" : "query",
-          "name" : "id",
-          "required" : false,
-          "schema" : {
-            "type" : "string",
-            "format" : "uuid"
-          }
-        }, {
-          "in" : "query",
-          "name" : "email",
-          "required" : false,
-          "schema" : {
-            "type" : "string"
-          }
-        }, {
-          "in" : "query",
-          "name" : "role",
-          "required" : false,
-          "schema" : {
-            "type" : "string",
-            "enum" : [ "COMPANY", "INVESTOR", "ADMIN" ]
-          }
-        }, {
           "in" : "path",
           "name" : "batchId",
           "required" : true,
@@ -364,29 +272,6 @@
         "description" : "Réservé au rôle COMPANY.",
         "operationId" : "productionList",
         "parameters" : [ {
-          "in" : "query",
-          "name" : "id",
-          "required" : false,
-          "schema" : {
-            "type" : "string",
-            "format" : "uuid"
-          }
-        }, {
-          "in" : "query",
-          "name" : "email",
-          "required" : false,
-          "schema" : {
-            "type" : "string"
-          }
-        }, {
-          "in" : "query",
-          "name" : "role",
-          "required" : false,
-          "schema" : {
-            "type" : "string",
-            "enum" : [ "COMPANY", "INVESTOR", "ADMIN" ]
-          }
-        }, {
           "in" : "path",
           "name" : "batchId",
           "required" : true,
@@ -438,29 +323,6 @@
         "description" : "Réservé au rôle COMPANY.",
         "operationId" : "productionRecord",
         "parameters" : [ {
-          "in" : "query",
-          "name" : "id",
-          "required" : false,
-          "schema" : {
-            "type" : "string",
-            "format" : "uuid"
-          }
-        }, {
-          "in" : "query",
-          "name" : "email",
-          "required" : false,
-          "schema" : {
-            "type" : "string"
-          }
-        }, {
-          "in" : "query",
-          "name" : "role",
-          "required" : false,
-          "schema" : {
-            "type" : "string",
-            "enum" : [ "COMPANY", "INVESTOR", "ADMIN" ]
-          }
-        }, {
           "in" : "path",
           "name" : "batchId",
           "required" : true,
@@ -502,29 +364,6 @@
         "description" : "Réservé au rôle COMPANY.",
         "operationId" : "animalBatchRead",
         "parameters" : [ {
-          "in" : "query",
-          "name" : "id",
-          "required" : false,
-          "schema" : {
-            "type" : "string",
-            "format" : "uuid"
-          }
-        }, {
-          "in" : "query",
-          "name" : "email",
-          "required" : false,
-          "schema" : {
-            "type" : "string"
-          }
-        }, {
-          "in" : "query",
-          "name" : "role",
-          "required" : false,
-          "schema" : {
-            "type" : "string",
-            "enum" : [ "COMPANY", "INVESTOR", "ADMIN" ]
-          }
-        }, {
           "in" : "path",
           "name" : "id",
           "required" : true,
@@ -554,29 +393,6 @@
         "description" : "Réservé au rôle COMPANY.",
         "operationId" : "animalBatchUpdate",
         "parameters" : [ {
-          "in" : "query",
-          "name" : "id",
-          "required" : false,
-          "schema" : {
-            "type" : "string",
-            "format" : "uuid"
-          }
-        }, {
-          "in" : "query",
-          "name" : "email",
-          "required" : false,
-          "schema" : {
-            "type" : "string"
-          }
-        }, {
-          "in" : "query",
-          "name" : "role",
-          "required" : false,
-          "schema" : {
-            "type" : "string",
-            "enum" : [ "COMPANY", "INVESTOR", "ADMIN" ]
-          }
-        }, {
           "in" : "path",
           "name" : "id",
           "required" : true,
@@ -685,30 +501,6 @@
     "/api/v1/auth/me" : {
       "get" : {
         "operationId" : "sessionMe",
-        "parameters" : [ {
-          "in" : "query",
-          "name" : "id",
-          "required" : false,
-          "schema" : {
-            "type" : "string",
-            "format" : "uuid"
-          }
-        }, {
-          "in" : "query",
-          "name" : "email",
-          "required" : false,
-          "schema" : {
-            "type" : "string"
-          }
-        }, {
-          "in" : "query",
-          "name" : "role",
-          "required" : false,
-          "schema" : {
-            "type" : "string",
-            "enum" : [ "COMPANY", "INVESTOR", "ADMIN" ]
-          }
-        } ],
         "responses" : {
           "200" : {
             "content" : {
@@ -762,30 +554,6 @@
       "post" : {
         "description" : "Réservé au rôle COMPANY.",
         "operationId" : "companyCreate",
-        "parameters" : [ {
-          "in" : "query",
-          "name" : "id",
-          "required" : false,
-          "schema" : {
-            "type" : "string",
-            "format" : "uuid"
-          }
-        }, {
-          "in" : "query",
-          "name" : "email",
-          "required" : false,
-          "schema" : {
-            "type" : "string"
-          }
-        }, {
-          "in" : "query",
-          "name" : "role",
-          "required" : false,
-          "schema" : {
-            "type" : "string",
-            "enum" : [ "COMPANY", "INVESTOR", "ADMIN" ]
-          }
-        } ],
         "requestBody" : {
           "content" : {
             "application/json" : {
@@ -818,30 +586,6 @@
       "get" : {
         "description" : "Réservé au rôle COMPANY.",
         "operationId" : "companyRead",
-        "parameters" : [ {
-          "in" : "query",
-          "name" : "id",
-          "required" : false,
-          "schema" : {
-            "type" : "string",
-            "format" : "uuid"
-          }
-        }, {
-          "in" : "query",
-          "name" : "email",
-          "required" : false,
-          "schema" : {
-            "type" : "string"
-          }
-        }, {
-          "in" : "query",
-          "name" : "role",
-          "required" : false,
-          "schema" : {
-            "type" : "string",
-            "enum" : [ "COMPANY", "INVESTOR", "ADMIN" ]
-          }
-        } ],
         "responses" : {
           "200" : {
             "content" : {
@@ -862,30 +606,6 @@
       "put" : {
         "description" : "Réservé au rôle COMPANY.",
         "operationId" : "companyUpdate",
-        "parameters" : [ {
-          "in" : "query",
-          "name" : "id",
-          "required" : false,
-          "schema" : {
-            "type" : "string",
-            "format" : "uuid"
-          }
-        }, {
-          "in" : "query",
-          "name" : "email",
-          "required" : false,
-          "schema" : {
-            "type" : "string"
-          }
-        }, {
-          "in" : "query",
-          "name" : "role",
-          "required" : false,
-          "schema" : {
-            "type" : "string",
-            "enum" : [ "COMPANY", "INVESTOR", "ADMIN" ]
-          }
-        } ],
         "requestBody" : {
           "content" : {
             "application/json" : {
@@ -919,29 +639,6 @@
         "description" : "Réservé au rôle COMPANY.",
         "operationId" : "projectList",
         "parameters" : [ {
-          "in" : "query",
-          "name" : "id",
-          "required" : false,
-          "schema" : {
-            "type" : "string",
-            "format" : "uuid"
-          }
-        }, {
-          "in" : "query",
-          "name" : "email",
-          "required" : false,
-          "schema" : {
-            "type" : "string"
-          }
-        }, {
-          "in" : "query",
-          "name" : "role",
-          "required" : false,
-          "schema" : {
-            "type" : "string",
-            "enum" : [ "COMPANY", "INVESTOR", "ADMIN" ]
-          }
-        }, {
           "in" : "query",
           "name" : "page",
           "required" : false,
@@ -984,30 +681,6 @@
       "post" : {
         "description" : "Réservé au rôle COMPANY.",
         "operationId" : "projectCreate",
-        "parameters" : [ {
-          "in" : "query",
-          "name" : "id",
-          "required" : false,
-          "schema" : {
-            "type" : "string",
-            "format" : "uuid"
-          }
-        }, {
-          "in" : "query",
-          "name" : "email",
-          "required" : false,
-          "schema" : {
-            "type" : "string"
-          }
-        }, {
-          "in" : "query",
-          "name" : "role",
-          "required" : false,
-          "schema" : {
-            "type" : "string",
-            "enum" : [ "COMPANY", "INVESTOR", "ADMIN" ]
-          }
-        } ],
         "requestBody" : {
           "content" : {
             "application/json" : {
@@ -1041,29 +714,6 @@
         "description" : "Réservé au rôle COMPANY.",
         "operationId" : "projectRead",
         "parameters" : [ {
-          "in" : "query",
-          "name" : "id",
-          "required" : false,
-          "schema" : {
-            "type" : "string",
-            "format" : "uuid"
-          }
-        }, {
-          "in" : "query",
-          "name" : "email",
-          "required" : false,
-          "schema" : {
-            "type" : "string"
-          }
-        }, {
-          "in" : "query",
-          "name" : "role",
-          "required" : false,
-          "schema" : {
-            "type" : "string",
-            "enum" : [ "COMPANY", "INVESTOR", "ADMIN" ]
-          }
-        }, {
           "in" : "path",
           "name" : "id",
           "required" : true,
@@ -1093,29 +743,6 @@
         "description" : "Réservé au rôle COMPANY.",
         "operationId" : "projectUpdate",
         "parameters" : [ {
-          "in" : "query",
-          "name" : "id",
-          "required" : false,
-          "schema" : {
-            "type" : "string",
-            "format" : "uuid"
-          }
-        }, {
-          "in" : "query",
-          "name" : "email",
-          "required" : false,
-          "schema" : {
-            "type" : "string"
-          }
-        }, {
-          "in" : "query",
-          "name" : "role",
-          "required" : false,
-          "schema" : {
-            "type" : "string",
-            "enum" : [ "COMPANY", "INVESTOR", "ADMIN" ]
-          }
-        }, {
           "in" : "path",
           "name" : "id",
           "required" : true,
@@ -1157,29 +784,6 @@
         "description" : "Réservé au rôle COMPANY.",
         "operationId" : "projectSetFundingNeed",
         "parameters" : [ {
-          "in" : "query",
-          "name" : "id",
-          "required" : false,
-          "schema" : {
-            "type" : "string",
-            "format" : "uuid"
-          }
-        }, {
-          "in" : "query",
-          "name" : "email",
-          "required" : false,
-          "schema" : {
-            "type" : "string"
-          }
-        }, {
-          "in" : "query",
-          "name" : "role",
-          "required" : false,
-          "schema" : {
-            "type" : "string",
-            "enum" : [ "COMPANY", "INVESTOR", "ADMIN" ]
-          }
-        }, {
           "in" : "path",
           "name" : "id",
           "required" : true,
@@ -1221,29 +825,6 @@
         "description" : "Réservé au rôle COMPANY.",
         "operationId" : "projectPublish",
         "parameters" : [ {
-          "in" : "query",
-          "name" : "id",
-          "required" : false,
-          "schema" : {
-            "type" : "string",
-            "format" : "uuid"
-          }
-        }, {
-          "in" : "query",
-          "name" : "email",
-          "required" : false,
-          "schema" : {
-            "type" : "string"
-          }
-        }, {
-          "in" : "query",
-          "name" : "role",
-          "required" : false,
-          "schema" : {
-            "type" : "string",
-            "enum" : [ "COMPANY", "INVESTOR", "ADMIN" ]
-          }
-        }, {
           "in" : "path",
           "name" : "id",
           "required" : true,
@@ -1275,29 +856,6 @@
         "description" : "Réservé au rôle COMPANY.",
         "operationId" : "projectWithdraw",
         "parameters" : [ {
-          "in" : "query",
-          "name" : "id",
-          "required" : false,
-          "schema" : {
-            "type" : "string",
-            "format" : "uuid"
-          }
-        }, {
-          "in" : "query",
-          "name" : "email",
-          "required" : false,
-          "schema" : {
-            "type" : "string"
-          }
-        }, {
-          "in" : "query",
-          "name" : "role",
-          "required" : false,
-          "schema" : {
-            "type" : "string",
-            "enum" : [ "COMPANY", "INVESTOR", "ADMIN" ]
-          }
-        }, {
           "in" : "path",
           "name" : "id",
           "required" : true,
@@ -1329,29 +887,6 @@
         "description" : "Réservé au rôle COMPANY.",
         "operationId" : "requestDecisionList",
         "parameters" : [ {
-          "in" : "query",
-          "name" : "id",
-          "required" : false,
-          "schema" : {
-            "type" : "string",
-            "format" : "uuid"
-          }
-        }, {
-          "in" : "query",
-          "name" : "email",
-          "required" : false,
-          "schema" : {
-            "type" : "string"
-          }
-        }, {
-          "in" : "query",
-          "name" : "role",
-          "required" : false,
-          "schema" : {
-            "type" : "string",
-            "enum" : [ "COMPANY", "INVESTOR", "ADMIN" ]
-          }
-        }, {
           "in" : "path",
           "name" : "projectId",
           "required" : true,
@@ -1413,29 +948,6 @@
         "description" : "Réservé au rôle COMPANY.",
         "operationId" : "requestDecisionAccept",
         "parameters" : [ {
-          "in" : "query",
-          "name" : "id",
-          "required" : false,
-          "schema" : {
-            "type" : "string",
-            "format" : "uuid"
-          }
-        }, {
-          "in" : "query",
-          "name" : "email",
-          "required" : false,
-          "schema" : {
-            "type" : "string"
-          }
-        }, {
-          "in" : "query",
-          "name" : "role",
-          "required" : false,
-          "schema" : {
-            "type" : "string",
-            "enum" : [ "COMPANY", "INVESTOR", "ADMIN" ]
-          }
-        }, {
           "in" : "path",
           "name" : "projectId",
           "required" : true,
@@ -1475,29 +987,6 @@
         "description" : "Réservé au rôle COMPANY.",
         "operationId" : "requestDecisionMarkUnpaid",
         "parameters" : [ {
-          "in" : "query",
-          "name" : "id",
-          "required" : false,
-          "schema" : {
-            "type" : "string",
-            "format" : "uuid"
-          }
-        }, {
-          "in" : "query",
-          "name" : "email",
-          "required" : false,
-          "schema" : {
-            "type" : "string"
-          }
-        }, {
-          "in" : "query",
-          "name" : "role",
-          "required" : false,
-          "schema" : {
-            "type" : "string",
-            "enum" : [ "COMPANY", "INVESTOR", "ADMIN" ]
-          }
-        }, {
           "in" : "path",
           "name" : "projectId",
           "required" : true,
@@ -1537,29 +1026,6 @@
         "description" : "Réservé au rôle COMPANY.",
         "operationId" : "requestDecisionReject",
         "parameters" : [ {
-          "in" : "query",
-          "name" : "id",
-          "required" : false,
-          "schema" : {
-            "type" : "string",
-            "format" : "uuid"
-          }
-        }, {
-          "in" : "query",
-          "name" : "email",
-          "required" : false,
-          "schema" : {
-            "type" : "string"
-          }
-        }, {
-          "in" : "query",
-          "name" : "role",
-          "required" : false,
-          "schema" : {
-            "type" : "string",
-            "enum" : [ "COMPANY", "INVESTOR", "ADMIN" ]
-          }
-        }, {
           "in" : "path",
           "name" : "projectId",
           "required" : true,
@@ -1609,29 +1075,6 @@
         "description" : "Réservé au rôle COMPANY.",
         "operationId" : "receivedLoanStart",
         "parameters" : [ {
-          "in" : "query",
-          "name" : "id",
-          "required" : false,
-          "schema" : {
-            "type" : "string",
-            "format" : "uuid"
-          }
-        }, {
-          "in" : "query",
-          "name" : "email",
-          "required" : false,
-          "schema" : {
-            "type" : "string"
-          }
-        }, {
-          "in" : "query",
-          "name" : "role",
-          "required" : false,
-          "schema" : {
-            "type" : "string",
-            "enum" : [ "COMPANY", "INVESTOR", "ADMIN" ]
-          }
-        }, {
           "in" : "path",
           "name" : "projectId",
           "required" : true,
@@ -1671,29 +1114,6 @@
         "description" : "Réservé au rôle COMPANY.",
         "operationId" : "receivedDisbursementList",
         "parameters" : [ {
-          "in" : "query",
-          "name" : "id",
-          "required" : false,
-          "schema" : {
-            "type" : "string",
-            "format" : "uuid"
-          }
-        }, {
-          "in" : "query",
-          "name" : "email",
-          "required" : false,
-          "schema" : {
-            "type" : "string"
-          }
-        }, {
-          "in" : "query",
-          "name" : "role",
-          "required" : false,
-          "schema" : {
-            "type" : "string",
-            "enum" : [ "COMPANY", "INVESTOR", "ADMIN" ]
-          }
-        }, {
           "in" : "path",
           "name" : "projectId",
           "required" : true,
@@ -1753,29 +1173,6 @@
         "description" : "Réservé au rôle COMPANY.",
         "operationId" : "receivedDisbursementDeclare",
         "parameters" : [ {
-          "in" : "query",
-          "name" : "id",
-          "required" : false,
-          "schema" : {
-            "type" : "string",
-            "format" : "uuid"
-          }
-        }, {
-          "in" : "query",
-          "name" : "email",
-          "required" : false,
-          "schema" : {
-            "type" : "string"
-          }
-        }, {
-          "in" : "query",
-          "name" : "role",
-          "required" : false,
-          "schema" : {
-            "type" : "string",
-            "enum" : [ "COMPANY", "INVESTOR", "ADMIN" ]
-          }
-        }, {
           "in" : "path",
           "name" : "projectId",
           "required" : true,
@@ -1825,29 +1222,6 @@
         "description" : "Réservé au rôle COMPANY.",
         "operationId" : "receivedDisbursementCancel",
         "parameters" : [ {
-          "in" : "query",
-          "name" : "id",
-          "required" : false,
-          "schema" : {
-            "type" : "string",
-            "format" : "uuid"
-          }
-        }, {
-          "in" : "query",
-          "name" : "email",
-          "required" : false,
-          "schema" : {
-            "type" : "string"
-          }
-        }, {
-          "in" : "query",
-          "name" : "role",
-          "required" : false,
-          "schema" : {
-            "type" : "string",
-            "enum" : [ "COMPANY", "INVESTOR", "ADMIN" ]
-          }
-        }, {
           "in" : "path",
           "name" : "projectId",
           "required" : true,
@@ -1895,29 +1269,6 @@
         "description" : "Réservé au rôle COMPANY.",
         "operationId" : "receivedLoanRead",
         "parameters" : [ {
-          "in" : "query",
-          "name" : "id",
-          "required" : false,
-          "schema" : {
-            "type" : "string",
-            "format" : "uuid"
-          }
-        }, {
-          "in" : "query",
-          "name" : "email",
-          "required" : false,
-          "schema" : {
-            "type" : "string"
-          }
-        }, {
-          "in" : "query",
-          "name" : "role",
-          "required" : false,
-          "schema" : {
-            "type" : "string",
-            "enum" : [ "COMPANY", "INVESTOR", "ADMIN" ]
-          }
-        }, {
           "in" : "path",
           "name" : "projectId",
           "required" : true,
@@ -1957,29 +1308,6 @@
         "description" : "Réservé au rôle COMPANY.",
         "operationId" : "receivedLoanList",
         "parameters" : [ {
-          "in" : "query",
-          "name" : "id",
-          "required" : false,
-          "schema" : {
-            "type" : "string",
-            "format" : "uuid"
-          }
-        }, {
-          "in" : "query",
-          "name" : "email",
-          "required" : false,
-          "schema" : {
-            "type" : "string"
-          }
-        }, {
-          "in" : "query",
-          "name" : "role",
-          "required" : false,
-          "schema" : {
-            "type" : "string",
-            "enum" : [ "COMPANY", "INVESTOR", "ADMIN" ]
-          }
-        }, {
           "in" : "path",
           "name" : "projectId",
           "required" : true,
@@ -2039,29 +1367,6 @@
         "description" : "Réservé au rôle COMPANY.",
         "operationId" : "receivedLoanDeclare",
         "parameters" : [ {
-          "in" : "query",
-          "name" : "id",
-          "required" : false,
-          "schema" : {
-            "type" : "string",
-            "format" : "uuid"
-          }
-        }, {
-          "in" : "query",
-          "name" : "email",
-          "required" : false,
-          "schema" : {
-            "type" : "string"
-          }
-        }, {
-          "in" : "query",
-          "name" : "role",
-          "required" : false,
-          "schema" : {
-            "type" : "string",
-            "enum" : [ "COMPANY", "INVESTOR", "ADMIN" ]
-          }
-        }, {
           "in" : "path",
           "name" : "projectId",
           "required" : true,
@@ -2111,29 +1416,6 @@
         "description" : "Réservé au rôle COMPANY.",
         "operationId" : "receivedLoanCancel",
         "parameters" : [ {
-          "in" : "query",
-          "name" : "id",
-          "required" : false,
-          "schema" : {
-            "type" : "string",
-            "format" : "uuid"
-          }
-        }, {
-          "in" : "query",
-          "name" : "email",
-          "required" : false,
-          "schema" : {
-            "type" : "string"
-          }
-        }, {
-          "in" : "query",
-          "name" : "role",
-          "required" : false,
-          "schema" : {
-            "type" : "string",
-            "enum" : [ "COMPANY", "INVESTOR", "ADMIN" ]
-          }
-        }, {
           "in" : "path",
           "name" : "projectId",
           "required" : true,
@@ -2180,30 +1462,6 @@
       "get" : {
         "description" : "Réservé au rôle COMPANY.",
         "operationId" : "subscriberCount",
-        "parameters" : [ {
-          "in" : "query",
-          "name" : "id",
-          "required" : false,
-          "schema" : {
-            "type" : "string",
-            "format" : "uuid"
-          }
-        }, {
-          "in" : "query",
-          "name" : "email",
-          "required" : false,
-          "schema" : {
-            "type" : "string"
-          }
-        }, {
-          "in" : "query",
-          "name" : "role",
-          "required" : false,
-          "schema" : {
-            "type" : "string",
-            "enum" : [ "COMPANY", "INVESTOR", "ADMIN" ]
-          }
-        } ],
         "responses" : {
           "200" : {
             "content" : {
@@ -2227,29 +1485,6 @@
         "description" : "Réservé au rôle INVESTOR.",
         "operationId" : "subscriptionUnsubscribe",
         "parameters" : [ {
-          "in" : "query",
-          "name" : "id",
-          "required" : false,
-          "schema" : {
-            "type" : "string",
-            "format" : "uuid"
-          }
-        }, {
-          "in" : "query",
-          "name" : "email",
-          "required" : false,
-          "schema" : {
-            "type" : "string"
-          }
-        }, {
-          "in" : "query",
-          "name" : "role",
-          "required" : false,
-          "schema" : {
-            "type" : "string",
-            "enum" : [ "COMPANY", "INVESTOR", "ADMIN" ]
-          }
-        }, {
           "in" : "path",
           "name" : "companyId",
           "required" : true,
@@ -2272,29 +1507,6 @@
         "description" : "Réservé au rôle INVESTOR.",
         "operationId" : "subscriptionRead",
         "parameters" : [ {
-          "in" : "query",
-          "name" : "id",
-          "required" : false,
-          "schema" : {
-            "type" : "string",
-            "format" : "uuid"
-          }
-        }, {
-          "in" : "query",
-          "name" : "email",
-          "required" : false,
-          "schema" : {
-            "type" : "string"
-          }
-        }, {
-          "in" : "query",
-          "name" : "role",
-          "required" : false,
-          "schema" : {
-            "type" : "string",
-            "enum" : [ "COMPANY", "INVESTOR", "ADMIN" ]
-          }
-        }, {
           "in" : "path",
           "name" : "companyId",
           "required" : true,
@@ -2324,29 +1536,6 @@
         "description" : "Réservé au rôle INVESTOR.",
         "operationId" : "subscriptionSubscribe",
         "parameters" : [ {
-          "in" : "query",
-          "name" : "id",
-          "required" : false,
-          "schema" : {
-            "type" : "string",
-            "format" : "uuid"
-          }
-        }, {
-          "in" : "query",
-          "name" : "email",
-          "required" : false,
-          "schema" : {
-            "type" : "string"
-          }
-        }, {
-          "in" : "query",
-          "name" : "role",
-          "required" : false,
-          "schema" : {
-            "type" : "string",
-            "enum" : [ "COMPANY", "INVESTOR", "ADMIN" ]
-          }
-        }, {
           "in" : "path",
           "name" : "companyId",
           "required" : true,
@@ -2402,29 +1591,6 @@
         "description" : "Réservé au rôle INVESTOR.",
         "operationId" : "investmentRequestCancel",
         "parameters" : [ {
-          "in" : "query",
-          "name" : "id",
-          "required" : false,
-          "schema" : {
-            "type" : "string",
-            "format" : "uuid"
-          }
-        }, {
-          "in" : "query",
-          "name" : "email",
-          "required" : false,
-          "schema" : {
-            "type" : "string"
-          }
-        }, {
-          "in" : "query",
-          "name" : "role",
-          "required" : false,
-          "schema" : {
-            "type" : "string",
-            "enum" : [ "COMPANY", "INVESTOR", "ADMIN" ]
-          }
-        }, {
           "in" : "path",
           "name" : "id",
           "required" : true,
@@ -2456,29 +1622,6 @@
         "description" : "Réservé au rôle INVESTOR.",
         "operationId" : "sentDisbursementList",
         "parameters" : [ {
-          "in" : "query",
-          "name" : "id",
-          "required" : false,
-          "schema" : {
-            "type" : "string",
-            "format" : "uuid"
-          }
-        }, {
-          "in" : "query",
-          "name" : "email",
-          "required" : false,
-          "schema" : {
-            "type" : "string"
-          }
-        }, {
-          "in" : "query",
-          "name" : "role",
-          "required" : false,
-          "schema" : {
-            "type" : "string",
-            "enum" : [ "COMPANY", "INVESTOR", "ADMIN" ]
-          }
-        }, {
           "in" : "path",
           "name" : "requestId",
           "required" : true,
@@ -2532,29 +1675,6 @@
         "description" : "Réservé au rôle INVESTOR.",
         "operationId" : "sentDisbursementConfirm",
         "parameters" : [ {
-          "in" : "query",
-          "name" : "id",
-          "required" : false,
-          "schema" : {
-            "type" : "string",
-            "format" : "uuid"
-          }
-        }, {
-          "in" : "query",
-          "name" : "email",
-          "required" : false,
-          "schema" : {
-            "type" : "string"
-          }
-        }, {
-          "in" : "query",
-          "name" : "role",
-          "required" : false,
-          "schema" : {
-            "type" : "string",
-            "enum" : [ "COMPANY", "INVESTOR", "ADMIN" ]
-          }
-        }, {
           "in" : "path",
           "name" : "requestId",
           "required" : true,
@@ -2594,29 +1714,6 @@
         "description" : "Réservé au rôle INVESTOR.",
         "operationId" : "sentDisbursementDispute",
         "parameters" : [ {
-          "in" : "query",
-          "name" : "id",
-          "required" : false,
-          "schema" : {
-            "type" : "string",
-            "format" : "uuid"
-          }
-        }, {
-          "in" : "query",
-          "name" : "email",
-          "required" : false,
-          "schema" : {
-            "type" : "string"
-          }
-        }, {
-          "in" : "query",
-          "name" : "role",
-          "required" : false,
-          "schema" : {
-            "type" : "string",
-            "enum" : [ "COMPANY", "INVESTOR", "ADMIN" ]
-          }
-        }, {
           "in" : "path",
           "name" : "requestId",
           "required" : true,
@@ -2666,29 +1763,6 @@
         "description" : "Réservé au rôle INVESTOR.",
         "operationId" : "sentLoanRead",
         "parameters" : [ {
-          "in" : "query",
-          "name" : "id",
-          "required" : false,
-          "schema" : {
-            "type" : "string",
-            "format" : "uuid"
-          }
-        }, {
-          "in" : "query",
-          "name" : "email",
-          "required" : false,
-          "schema" : {
-            "type" : "string"
-          }
-        }, {
-          "in" : "query",
-          "name" : "role",
-          "required" : false,
-          "schema" : {
-            "type" : "string",
-            "enum" : [ "COMPANY", "INVESTOR", "ADMIN" ]
-          }
-        }, {
           "in" : "path",
           "name" : "requestId",
           "required" : true,
@@ -2720,29 +1794,6 @@
         "description" : "Réservé au rôle INVESTOR.",
         "operationId" : "sentLoanList",
         "parameters" : [ {
-          "in" : "query",
-          "name" : "id",
-          "required" : false,
-          "schema" : {
-            "type" : "string",
-            "format" : "uuid"
-          }
-        }, {
-          "in" : "query",
-          "name" : "email",
-          "required" : false,
-          "schema" : {
-            "type" : "string"
-          }
-        }, {
-          "in" : "query",
-          "name" : "role",
-          "required" : false,
-          "schema" : {
-            "type" : "string",
-            "enum" : [ "COMPANY", "INVESTOR", "ADMIN" ]
-          }
-        }, {
           "in" : "path",
           "name" : "requestId",
           "required" : true,
@@ -2796,29 +1847,6 @@
         "description" : "Réservé au rôle INVESTOR.",
         "operationId" : "sentLoanConfirm",
         "parameters" : [ {
-          "in" : "query",
-          "name" : "id",
-          "required" : false,
-          "schema" : {
-            "type" : "string",
-            "format" : "uuid"
-          }
-        }, {
-          "in" : "query",
-          "name" : "email",
-          "required" : false,
-          "schema" : {
-            "type" : "string"
-          }
-        }, {
-          "in" : "query",
-          "name" : "role",
-          "required" : false,
-          "schema" : {
-            "type" : "string",
-            "enum" : [ "COMPANY", "INVESTOR", "ADMIN" ]
-          }
-        }, {
           "in" : "path",
           "name" : "requestId",
           "required" : true,
@@ -2858,29 +1886,6 @@
         "description" : "Réservé au rôle INVESTOR.",
         "operationId" : "sentLoanDispute",
         "parameters" : [ {
-          "in" : "query",
-          "name" : "id",
-          "required" : false,
-          "schema" : {
-            "type" : "string",
-            "format" : "uuid"
-          }
-        }, {
-          "in" : "query",
-          "name" : "email",
-          "required" : false,
-          "schema" : {
-            "type" : "string"
-          }
-        }, {
-          "in" : "query",
-          "name" : "role",
-          "required" : false,
-          "schema" : {
-            "type" : "string",
-            "enum" : [ "COMPANY", "INVESTOR", "ADMIN" ]
-          }
-        }, {
           "in" : "path",
           "name" : "requestId",
           "required" : true,
@@ -2929,30 +1934,6 @@
       "post" : {
         "description" : "Réservé au rôle INVESTOR.",
         "operationId" : "investorCreate",
-        "parameters" : [ {
-          "in" : "query",
-          "name" : "id",
-          "required" : false,
-          "schema" : {
-            "type" : "string",
-            "format" : "uuid"
-          }
-        }, {
-          "in" : "query",
-          "name" : "email",
-          "required" : false,
-          "schema" : {
-            "type" : "string"
-          }
-        }, {
-          "in" : "query",
-          "name" : "role",
-          "required" : false,
-          "schema" : {
-            "type" : "string",
-            "enum" : [ "COMPANY", "INVESTOR", "ADMIN" ]
-          }
-        } ],
         "requestBody" : {
           "content" : {
             "application/json" : {
@@ -2985,30 +1966,6 @@
       "get" : {
         "description" : "Réservé au rôle INVESTOR.",
         "operationId" : "investorRead",
-        "parameters" : [ {
-          "in" : "query",
-          "name" : "id",
-          "required" : false,
-          "schema" : {
-            "type" : "string",
-            "format" : "uuid"
-          }
-        }, {
-          "in" : "query",
-          "name" : "email",
-          "required" : false,
-          "schema" : {
-            "type" : "string"
-          }
-        }, {
-          "in" : "query",
-          "name" : "role",
-          "required" : false,
-          "schema" : {
-            "type" : "string",
-            "enum" : [ "COMPANY", "INVESTOR", "ADMIN" ]
-          }
-        } ],
         "responses" : {
           "200" : {
             "content" : {
@@ -3029,30 +1986,6 @@
       "put" : {
         "description" : "Réservé au rôle INVESTOR.",
         "operationId" : "investorUpdate",
-        "parameters" : [ {
-          "in" : "query",
-          "name" : "id",
-          "required" : false,
-          "schema" : {
-            "type" : "string",
-            "format" : "uuid"
-          }
-        }, {
-          "in" : "query",
-          "name" : "email",
-          "required" : false,
-          "schema" : {
-            "type" : "string"
-          }
-        }, {
-          "in" : "query",
-          "name" : "role",
-          "required" : false,
-          "schema" : {
-            "type" : "string",
-            "enum" : [ "COMPANY", "INVESTOR", "ADMIN" ]
-          }
-        } ],
         "requestBody" : {
           "content" : {
             "application/json" : {
@@ -3086,29 +2019,6 @@
         "description" : "Réservé au rôle INVESTOR.",
         "operationId" : "investmentRequestList",
         "parameters" : [ {
-          "in" : "query",
-          "name" : "id",
-          "required" : false,
-          "schema" : {
-            "type" : "string",
-            "format" : "uuid"
-          }
-        }, {
-          "in" : "query",
-          "name" : "email",
-          "required" : false,
-          "schema" : {
-            "type" : "string"
-          }
-        }, {
-          "in" : "query",
-          "name" : "role",
-          "required" : false,
-          "schema" : {
-            "type" : "string",
-            "enum" : [ "COMPANY", "INVESTOR", "ADMIN" ]
-          }
-        }, {
           "in" : "query",
           "name" : "page",
           "required" : false,
@@ -3155,29 +2065,6 @@
         "operationId" : "portfolioList",
         "parameters" : [ {
           "in" : "query",
-          "name" : "id",
-          "required" : false,
-          "schema" : {
-            "type" : "string",
-            "format" : "uuid"
-          }
-        }, {
-          "in" : "query",
-          "name" : "email",
-          "required" : false,
-          "schema" : {
-            "type" : "string"
-          }
-        }, {
-          "in" : "query",
-          "name" : "role",
-          "required" : false,
-          "schema" : {
-            "type" : "string",
-            "enum" : [ "COMPANY", "INVESTOR", "ADMIN" ]
-          }
-        }, {
-          "in" : "query",
           "name" : "page",
           "required" : false,
           "schema" : {
@@ -3221,30 +2108,6 @@
       "get" : {
         "description" : "Réservé au rôle INVESTOR.",
         "operationId" : "portfolioRead",
-        "parameters" : [ {
-          "in" : "query",
-          "name" : "id",
-          "required" : false,
-          "schema" : {
-            "type" : "string",
-            "format" : "uuid"
-          }
-        }, {
-          "in" : "query",
-          "name" : "email",
-          "required" : false,
-          "schema" : {
-            "type" : "string"
-          }
-        }, {
-          "in" : "query",
-          "name" : "role",
-          "required" : false,
-          "schema" : {
-            "type" : "string",
-            "enum" : [ "COMPANY", "INVESTOR", "ADMIN" ]
-          }
-        } ],
         "responses" : {
           "200" : {
             "content" : {
@@ -3268,29 +2131,6 @@
         "description" : "Réservé au rôle INVESTOR.",
         "operationId" : "subscriptionList",
         "parameters" : [ {
-          "in" : "query",
-          "name" : "id",
-          "required" : false,
-          "schema" : {
-            "type" : "string",
-            "format" : "uuid"
-          }
-        }, {
-          "in" : "query",
-          "name" : "email",
-          "required" : false,
-          "schema" : {
-            "type" : "string"
-          }
-        }, {
-          "in" : "query",
-          "name" : "role",
-          "required" : false,
-          "schema" : {
-            "type" : "string",
-            "enum" : [ "COMPANY", "INVESTOR", "ADMIN" ]
-          }
-        }, {
           "in" : "query",
           "name" : "page",
           "required" : false,
@@ -3337,29 +2177,6 @@
         "operationId" : "livestockFarmList",
         "parameters" : [ {
           "in" : "query",
-          "name" : "id",
-          "required" : false,
-          "schema" : {
-            "type" : "string",
-            "format" : "uuid"
-          }
-        }, {
-          "in" : "query",
-          "name" : "email",
-          "required" : false,
-          "schema" : {
-            "type" : "string"
-          }
-        }, {
-          "in" : "query",
-          "name" : "role",
-          "required" : false,
-          "schema" : {
-            "type" : "string",
-            "enum" : [ "COMPANY", "INVESTOR", "ADMIN" ]
-          }
-        }, {
-          "in" : "query",
           "name" : "page",
           "required" : false,
           "schema" : {
@@ -3401,30 +2218,6 @@
       "post" : {
         "description" : "Réservé au rôle COMPANY.",
         "operationId" : "livestockFarmCreate",
-        "parameters" : [ {
-          "in" : "query",
-          "name" : "id",
-          "required" : false,
-          "schema" : {
-            "type" : "string",
-            "format" : "uuid"
-          }
-        }, {
-          "in" : "query",
-          "name" : "email",
-          "required" : false,
-          "schema" : {
-            "type" : "string"
-          }
-        }, {
-          "in" : "query",
-          "name" : "role",
-          "required" : false,
-          "schema" : {
-            "type" : "string",
-            "enum" : [ "COMPANY", "INVESTOR", "ADMIN" ]
-          }
-        } ],
         "requestBody" : {
           "content" : {
             "application/json" : {
@@ -3458,29 +2251,6 @@
         "description" : "Réservé au rôle COMPANY.",
         "operationId" : "animalBatchList",
         "parameters" : [ {
-          "in" : "query",
-          "name" : "id",
-          "required" : false,
-          "schema" : {
-            "type" : "string",
-            "format" : "uuid"
-          }
-        }, {
-          "in" : "query",
-          "name" : "email",
-          "required" : false,
-          "schema" : {
-            "type" : "string"
-          }
-        }, {
-          "in" : "query",
-          "name" : "role",
-          "required" : false,
-          "schema" : {
-            "type" : "string",
-            "enum" : [ "COMPANY", "INVESTOR", "ADMIN" ]
-          }
-        }, {
           "in" : "path",
           "name" : "farmId",
           "required" : true,
@@ -3532,29 +2302,6 @@
         "description" : "Réservé au rôle COMPANY.",
         "operationId" : "animalBatchCreate",
         "parameters" : [ {
-          "in" : "query",
-          "name" : "id",
-          "required" : false,
-          "schema" : {
-            "type" : "string",
-            "format" : "uuid"
-          }
-        }, {
-          "in" : "query",
-          "name" : "email",
-          "required" : false,
-          "schema" : {
-            "type" : "string"
-          }
-        }, {
-          "in" : "query",
-          "name" : "role",
-          "required" : false,
-          "schema" : {
-            "type" : "string",
-            "enum" : [ "COMPANY", "INVESTOR", "ADMIN" ]
-          }
-        }, {
           "in" : "path",
           "name" : "farmId",
           "required" : true,
@@ -3596,29 +2343,6 @@
         "description" : "Réservé au rôle COMPANY.",
         "operationId" : "livestockSaleList",
         "parameters" : [ {
-          "in" : "query",
-          "name" : "id",
-          "required" : false,
-          "schema" : {
-            "type" : "string",
-            "format" : "uuid"
-          }
-        }, {
-          "in" : "query",
-          "name" : "email",
-          "required" : false,
-          "schema" : {
-            "type" : "string"
-          }
-        }, {
-          "in" : "query",
-          "name" : "role",
-          "required" : false,
-          "schema" : {
-            "type" : "string",
-            "enum" : [ "COMPANY", "INVESTOR", "ADMIN" ]
-          }
-        }, {
           "in" : "path",
           "name" : "farmId",
           "required" : true,
@@ -3670,29 +2394,6 @@
         "description" : "Réservé au rôle COMPANY.",
         "operationId" : "livestockSaleRecord",
         "parameters" : [ {
-          "in" : "query",
-          "name" : "id",
-          "required" : false,
-          "schema" : {
-            "type" : "string",
-            "format" : "uuid"
-          }
-        }, {
-          "in" : "query",
-          "name" : "email",
-          "required" : false,
-          "schema" : {
-            "type" : "string"
-          }
-        }, {
-          "in" : "query",
-          "name" : "role",
-          "required" : false,
-          "schema" : {
-            "type" : "string",
-            "enum" : [ "COMPANY", "INVESTOR", "ADMIN" ]
-          }
-        }, {
           "in" : "path",
           "name" : "farmId",
           "required" : true,
@@ -3734,29 +2435,6 @@
         "description" : "Réservé au rôle COMPANY.",
         "operationId" : "livestockFarmRead",
         "parameters" : [ {
-          "in" : "query",
-          "name" : "id",
-          "required" : false,
-          "schema" : {
-            "type" : "string",
-            "format" : "uuid"
-          }
-        }, {
-          "in" : "query",
-          "name" : "email",
-          "required" : false,
-          "schema" : {
-            "type" : "string"
-          }
-        }, {
-          "in" : "query",
-          "name" : "role",
-          "required" : false,
-          "schema" : {
-            "type" : "string",
-            "enum" : [ "COMPANY", "INVESTOR", "ADMIN" ]
-          }
-        }, {
           "in" : "path",
           "name" : "id",
           "required" : true,
@@ -3786,29 +2464,6 @@
         "description" : "Réservé au rôle COMPANY.",
         "operationId" : "livestockFarmUpdate",
         "parameters" : [ {
-          "in" : "query",
-          "name" : "id",
-          "required" : false,
-          "schema" : {
-            "type" : "string",
-            "format" : "uuid"
-          }
-        }, {
-          "in" : "query",
-          "name" : "email",
-          "required" : false,
-          "schema" : {
-            "type" : "string"
-          }
-        }, {
-          "in" : "query",
-          "name" : "role",
-          "required" : false,
-          "schema" : {
-            "type" : "string",
-            "enum" : [ "COMPANY", "INVESTOR", "ADMIN" ]
-          }
-        }, {
           "in" : "path",
           "name" : "id",
           "required" : true,
@@ -3850,29 +2505,6 @@
         "description" : "Réservé au rôle COMPANY.",
         "operationId" : "livestockSaleCancel",
         "parameters" : [ {
-          "in" : "query",
-          "name" : "id",
-          "required" : false,
-          "schema" : {
-            "type" : "string",
-            "format" : "uuid"
-          }
-        }, {
-          "in" : "query",
-          "name" : "email",
-          "required" : false,
-          "schema" : {
-            "type" : "string"
-          }
-        }, {
-          "in" : "query",
-          "name" : "role",
-          "required" : false,
-          "schema" : {
-            "type" : "string",
-            "enum" : [ "COMPANY", "INVESTOR", "ADMIN" ]
-          }
-        }, {
           "in" : "path",
           "name" : "id",
           "required" : true,
@@ -3904,29 +2536,6 @@
         "description" : "Réservé au rôle COMPANY.",
         "operationId" : "mortalityCancel",
         "parameters" : [ {
-          "in" : "query",
-          "name" : "id",
-          "required" : false,
-          "schema" : {
-            "type" : "string",
-            "format" : "uuid"
-          }
-        }, {
-          "in" : "query",
-          "name" : "email",
-          "required" : false,
-          "schema" : {
-            "type" : "string"
-          }
-        }, {
-          "in" : "query",
-          "name" : "role",
-          "required" : false,
-          "schema" : {
-            "type" : "string",
-            "enum" : [ "COMPANY", "INVESTOR", "ADMIN" ]
-          }
-        }, {
           "in" : "path",
           "name" : "id",
           "required" : true,
@@ -3958,29 +2567,6 @@
         "description" : "Réservé au rôle COMPANY.",
         "operationId" : "mortalityConfirmCause",
         "parameters" : [ {
-          "in" : "query",
-          "name" : "id",
-          "required" : false,
-          "schema" : {
-            "type" : "string",
-            "format" : "uuid"
-          }
-        }, {
-          "in" : "query",
-          "name" : "email",
-          "required" : false,
-          "schema" : {
-            "type" : "string"
-          }
-        }, {
-          "in" : "query",
-          "name" : "role",
-          "required" : false,
-          "schema" : {
-            "type" : "string",
-            "enum" : [ "COMPANY", "INVESTOR", "ADMIN" ]
-          }
-        }, {
           "in" : "path",
           "name" : "id",
           "required" : true,
@@ -4022,29 +2608,6 @@
         "description" : "Réservé au rôle COMPANY.",
         "operationId" : "productionCancel",
         "parameters" : [ {
-          "in" : "query",
-          "name" : "id",
-          "required" : false,
-          "schema" : {
-            "type" : "string",
-            "format" : "uuid"
-          }
-        }, {
-          "in" : "query",
-          "name" : "email",
-          "required" : false,
-          "schema" : {
-            "type" : "string"
-          }
-        }, {
-          "in" : "query",
-          "name" : "role",
-          "required" : false,
-          "schema" : {
-            "type" : "string",
-            "enum" : [ "COMPANY", "INVESTOR", "ADMIN" ]
-          }
-        }, {
           "in" : "path",
           "name" : "id",
           "required" : true,
@@ -4209,29 +2772,6 @@
         "description" : "Réservé au rôle INVESTOR.",
         "operationId" : "investmentRequestCreate",
         "parameters" : [ {
-          "in" : "query",
-          "name" : "id",
-          "required" : false,
-          "schema" : {
-            "type" : "string",
-            "format" : "uuid"
-          }
-        }, {
-          "in" : "query",
-          "name" : "email",
-          "required" : false,
-          "schema" : {
-            "type" : "string"
-          }
-        }, {
-          "in" : "query",
-          "name" : "role",
-          "required" : false,
-          "schema" : {
-            "type" : "string",
-            "enum" : [ "COMPANY", "INVESTOR", "ADMIN" ]
-          }
-        }, {
           "in" : "path",
           "name" : "projectId",
           "required" : true,

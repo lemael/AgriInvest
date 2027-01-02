@@ -9,6 +9,7 @@ import com.agriinvest.shared.pagination.PageResponse;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.Max;
 import jakarta.validation.constraints.Min;
+import org.springdoc.core.annotations.ParameterObject;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
@@ -30,7 +31,7 @@ class ProjectCatalogController {
 	}
 
 	@GetMapping
-	PageResponse<CatalogProject> search(@Valid @ModelAttribute CatalogFilter filter,
+	PageResponse<CatalogProject> search(@Valid @ModelAttribute @ParameterObject CatalogFilter filter,
 			@RequestParam(defaultValue = "0") @Min(0) @Max(10_000) int page,
 			@RequestParam(defaultValue = "20") @Min(1) @Max(100) int size) {
 		return catalog.search(filter, page, size);
