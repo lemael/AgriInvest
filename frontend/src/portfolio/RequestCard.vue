@@ -10,6 +10,8 @@ import { formatInstant, formatMoney } from '@/texts/format'
 import { requestStatuses } from '@/texts/labels'
 import type { components } from '@/types/api'
 
+import PaymentsLink from './PaymentsLink.vue'
+
 type Request = components['schemas']['InvestmentRequestSummary']
 
 const { request } = defineProps<{ request: Request }>()
@@ -76,6 +78,13 @@ const { loading, error, submit } = useSubmit(async () => {
       <strong>Motif : </strong>{{ request.rejectionReason }}
     </p>
 
+    <PaymentsLink
+      v-if="request.status === 'ACCEPTED'"
+      :request-id="request.id"
+      :unconfirmed="request.disbursements.unconfirmed"
+      :currency="request.currency"
+      kind="versements"
+    />
     <div v-if="request.status === 'PENDING'" ref="actions" class="flex flex-col gap-3">
       <AppButton v-if="!confirming" variant="secondary" @click="ask(true)">
         Annuler la demande

@@ -139,7 +139,10 @@ describe('portefeuille', () => {
     ])
     const [withdrawn, unverified] = (await open('/portefeuille')).app.findAll('main li')
 
-    expect(withdrawn!.find('a').exists()).toBe(false)
+    // Seul lien restant : les paiements. Ni le projet ni l'entreprise ne s'ouvrent.
+    expect(withdrawn!.findAll('a').map((link) => link.attributes('href'))).toEqual([
+      '/portefeuille/1',
+    ])
     expect(withdrawn!.text()).toContain("Ce projet n'est plus proposé.")
     expect(unverified!.text()).toContain("Cette entreprise n'est plus vérifiée.")
   })

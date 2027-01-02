@@ -6,6 +6,8 @@ import { formatDay, formatMoney } from '@/texts/format'
 import { loanStatuses } from '@/texts/labels'
 import type { components } from '@/types/api'
 
+import PaymentsLink from './PaymentsLink.vue'
+
 const { investment } = defineProps<{ investment: components['schemas']['Investment'] }>()
 
 const project = computed(() => investment.project)
@@ -62,5 +64,11 @@ const money = (amount: number) => formatMoney(amount, investment.currency)
         </div>
       </template>
     </dl>
+    <PaymentsLink
+      :request-id="investment.requestId"
+      :unconfirmed="loan?.repayments.unconfirmed ?? 0"
+      :currency="investment.currency"
+      kind="remboursements"
+    />
   </article>
 </template>
