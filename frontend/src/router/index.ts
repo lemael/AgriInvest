@@ -38,6 +38,13 @@ export function createAppRouter(history: RouterHistory): Router {
         meta: { title: 'Projets à financer', section: 'projects', role: 'INVESTOR' },
       },
       {
+        path: '/projets/:id',
+        name: 'project',
+        component: () => import('@/pages/ProjectPage.vue'),
+        props: true,
+        meta: { title: 'Projet', section: 'projects', role: 'INVESTOR' },
+      },
+      {
         path: '/entreprises/:id',
         name: 'company',
         component: () => import('@/pages/CompanyPage.vue'),
