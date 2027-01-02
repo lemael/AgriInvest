@@ -100,8 +100,14 @@ const { loading, error, submit } = useSubmit(async () => {
       refuser. Si elle l'accepte, elle verra votre téléphone et votre adresse e-mail pour organiser
       le versement avec vous.
     </AlertMessage>
+    <RouterLink
+      v-if="step === 'sent'"
+      :to="{ name: 'portfolio' }"
+      class="self-start py-3 font-semibold text-leaf underline"
+      >Suivre ma demande</RouterLink
+    >
 
-    <p v-else-if="need.remainingAmount === 0">Ce projet est entièrement financé.</p>
+    <p v-if="step !== 'sent' && need.remainingAmount === 0">Ce projet est entièrement financé.</p>
 
     <form
       v-else-if="step === 'amount'"
@@ -122,7 +128,7 @@ const { loading, error, submit } = useSubmit(async () => {
       <AppButton type="submit">Continuer</AppButton>
     </form>
 
-    <section v-else class="flex flex-col gap-4">
+    <section v-else-if="step === 'summary'" class="flex flex-col gap-4">
       <h2 ref="summary" tabindex="-1" class="text-lg font-bold">Vérifiez votre demande</h2>
       <dl class="details rounded-xl border border-line bg-surface p-4">
         <div>

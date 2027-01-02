@@ -9,6 +9,7 @@ import { useLoad } from '@/composables/useLoad'
 import { usePagedList } from '@/composables/usePagedList'
 import InvestmentCard from '@/portfolio/InvestmentCard.vue'
 import { readPortfolio } from '@/portfolio/readPortfolio'
+import RequestList from '@/portfolio/RequestList.vue'
 import { api, send } from '@/services/api'
 import { formatMoney } from '@/texts/format'
 
@@ -40,20 +41,8 @@ const money = (amount: number) => formatMoney(amount, totals.value!.currency)
   <h1 class="text-2xl font-extrabold tracking-tight">Mon portefeuille</h1>
   <LoadingState v-if="totals === undefined" :error="loadError" @retry="load" />
 
-  <template v-else-if="totals === null">
-    <p>
-      Vous n'avez pas encore d'investissement. Une demande acceptée apparaît ici après votre premier
-      versement confirmé.
-    </p>
-    <RouterLink
-      :to="{ name: 'projects' }"
-      class="self-start py-3 font-semibold text-leaf underline"
-      >Voir les projets à financer</RouterLink
-    >
-  </template>
-
   <template v-else>
-    <dl class="details rounded-xl border border-line bg-surface p-4">
+    <dl v-if="totals" class="details rounded-xl border border-line bg-surface p-4">
       <div>
         <dt>Argent prêté</dt>
         <dd>{{ money(totals.lent) }}</dd>
@@ -80,8 +69,21 @@ const money = (amount: number) => formatMoney(amount, totals.value!.currency)
       </div>
     </dl>
 
+    <RequestList />
+
     <h2 class="text-lg font-bold">Mes investissements</h2>
-    <ul ref="list" class="flex flex-col gap-4">
+    <template v-if="!totals">
+      <p>
+        Vous n'avez pas encore d'investissement. Une demande acceptée apparaît ici après votre premier
+        versement confirmé.
+      </p>
+      <RouterLink
+        :to="{ name: 'projects' }"
+        class="self-start py-3 font-semibold text-leaf underline"
+        >Voir les projets à financer</RouterLink
+      >
+    </template>
+    <ul v-if="totals" ref="list" class="flex flex-col gap-4">
       <li
         v-for="investment in investments"
         :key="investment.requestId"
@@ -91,7 +93,7 @@ const money = (amount: number) => formatMoney(amount, totals.value!.currency)
         <InvestmentCard :investment="investment" />
       </li>
     </ul>
-    <LoadingState v-if="total === undefined" :error="error" @retry="loadInvestments" />
+    <LoadingState v-if="totals && total === undefined" :error="error" @retry="loadInvestments" />
     <template v-else>
       <AlertMessage v-if="error" variant="error">{{ error.message }}</AlertMessage>
       <AppButton v-if="hasMore" variant="secondary" :loading="loading" @click="showMore">

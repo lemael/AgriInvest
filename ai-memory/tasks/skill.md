@@ -133,7 +133,7 @@
 - [x] FE-18 Investissements réalisés
 - [ ] FE-19 Historique des transactions et confirmation des versements et remboursements
 - [ ] FE-20 Remboursements et résultats
-- [ ] FE-30 Suivre ses demandes d'investissement et annuler celles en attente
+- [x] FE-30 Suivre ses demandes d'investissement et annuler celles en attente
 
 ### Espace des entreprises
 

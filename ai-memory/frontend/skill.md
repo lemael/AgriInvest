@@ -102,7 +102,7 @@ La barre du bas a trois entrées. « Découverte » s'ajoutera en premier quand 
 | `composables/` | Logique partagée entre composants |
 | `services/` | Appels à l'API |
 | `projects/` | Liste, filtres et demandes sur les projets |
-| `portfolio/` | Investissements réalisés |
+| `portfolio/` | Demandes et investissements de la personne |
 | `texts/` | Noms français des valeurs de l'API, montants, taux et durées |
 | `stores/` | État partagé |
 | `types/` | Types de l'API, générés : ne pas modifier `api.ts` à la main |
@@ -149,6 +149,7 @@ Toujours passer par `src/services/api.ts`, par exemple `await send(api.GET('/api
 
 - Sans profil d'investisseur, l'API répond 404 `investor-not-found` : afficher un portefeuille vide, pas une erreur.
 - Ne jamais présenter l'argent attendu comme un gain : il est « sans garantie » (ADR-0018).
+- « Mes demandes » est au-dessus des investissements et montre les cinq dernières. Une action qu'on ne peut pas défaire demande une confirmation, et le curseur arrive sur le choix sans conséquence.
 - Un projet qui n'est plus proposé garde son nom, sans lien.
 
 ## Styles et composants

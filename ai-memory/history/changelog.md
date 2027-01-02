@@ -2,6 +2,7 @@
 
 ## 2027-01-02
 
+- FE-30 : rubrique « Mes demandes » dans le portefeuille, avec annulation après confirmation
 - FE-18 : portefeuille avec totaux, état de chaque prêt et prochaine échéance
 - FE-16 : demande d'investissement avec récapitulatif ; le profil d'investisseur est demandé avant la première
 - FE-15 : détail d'un projet, avec montants, part financée, conditions et utilisation des fonds

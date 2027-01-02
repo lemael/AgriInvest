@@ -26,7 +26,7 @@ export function problem(status: number, code: string, detail: string, errors?: o
   return json({ title: 'Erreur', status, code, detail, errors }, status)
 }
 
-/** Imite les routes du compte et un catalogue vide. `answers` en remplace ou en ajoute. */
+/** Imite les routes du compte et des listes vides. `answers` en remplace ou en ajoute. */
 export function fakeServer(role?: Account['role'], answers: Record<string, Answer> = {}) {
   const requests: { route: string; query: string; body: unknown }[] = []
   let account: Account | undefined = role && { id: '1', email: 'awa@example.com', role }
@@ -50,6 +50,8 @@ export function fakeServer(role?: Account['role'], answers: Record<string, Answe
       return new Response(null, { status: 204 })
     },
     'GET /api/v1/projects': () => json({ items: [], page: 0, size: 20, totalItems: 0 }),
+    'GET /api/v1/investors/me/investment-requests': () =>
+      json({ items: [], page: 0, size: 5, totalItems: 0 }),
     ...answers,
   }
   let registered: Account['role'] = 'INVESTOR'
