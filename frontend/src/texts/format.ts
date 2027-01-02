@@ -1,4 +1,5 @@
 const percent = new Intl.NumberFormat('fr-FR', { style: 'percent', maximumFractionDigits: 2 })
+const longDate = new Intl.DateTimeFormat('fr-FR', { dateStyle: 'long', timeZone: 'UTC' })
 
 /** Par exemple « 1 500 000 FCFA ». */
 export function formatMoney(amount: number, currency: string): string {
@@ -8,6 +9,11 @@ export function formatMoney(amount: number, currency: string): string {
 /** Le backend envoie 12 pour 12 %. */
 export function formatPercent(rate: number): string {
   return percent.format(rate / 100)
+}
+
+/** Jour envoyé par l'API (« 2027-03-15 »), écrit « 15 mars 2027 ». Il ne dépend pas du fuseau horaire. */
+export function formatDay(day: string): string {
+  return longDate.format(new Date(`${day}T00:00:00Z`))
 }
 
 export function formatMonths(count: number): string {

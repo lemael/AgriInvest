@@ -279,11 +279,13 @@ describe('session', () => {
   it('si elle expire, demande de se reconnecter puis revient à la page', async () => {
     fakeServer('INVESTOR', {
       'GET /api/v1/investors/me/portfolio': () =>
+        problem(404, 'investor-not-found', "Votre profil n'existe pas."),
+      'GET /api/v1/animal-species': () =>
         problem(401, 'not-authenticated', 'Vous devez être connecté.'),
     })
     const { app, path } = await open('/portefeuille')
 
-    await send(api.GET('/api/v1/investors/me/portfolio')).catch(() => {})
+    await send(api.GET('/api/v1/animal-species')).catch(() => {})
     await settle()
 
     expect(path()).toBe('/connexion?retour=/portefeuille')

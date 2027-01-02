@@ -4,10 +4,11 @@ import { useRoute, useRouter } from 'vue-router'
 
 import AlertMessage from '@/components/AlertMessage.vue'
 import AppButton from '@/components/AppButton.vue'
+import { usePagedList } from '@/composables/usePagedList'
 import FilterForm from '@/projects/FilterForm.vue'
-import { type Filters, readFilters } from '@/projects/filters'
+import { type Filters, readFilters, toApiQuery } from '@/projects/filters'
 import ProjectCard from '@/projects/ProjectCard.vue'
-import { useProjectList } from '@/projects/useProjectList'
+import { api, send } from '@/services/api'
 
 /** App.vue garde cette page en mémoire, pour retrouver la liste en revenant d'un projet. */
 defineOptions({ name: 'ProjectsPage' })
@@ -16,13 +17,27 @@ const MAX_AGE = 5 * 60_000
 
 const route = useRoute()
 const router = useRouter()
-const { projects, total, loading, error, hasMore, load, loadMore, isOlderThan } = useProjectList()
 
 const filters = ref<Filters>({})
+const {
+  items: projects,
+  total,
+  loading,
+  error,
+  hasMore,
+  load,
+  loadMore,
+  showMore,
+} = usePagedList(
+  (page) =>
+    send(api.GET('/api/v1/projects', { params: { query: { ...toApiQuery(filters.value), ...page } } })),
+  ({ id }) => id,
+  useTemplateRef<HTMLElement>('list'),
+)
+let loadedAt = 0
 const count = computed(() => Object.keys(filters.value).length)
 const open = ref(false)
 const toolbar = useTemplateRef('toolbar')
-const list = useTemplateRef('list')
 
 watch(
   () => route.query,
@@ -34,28 +49,25 @@ watch(
     if (unchanged && total.value !== undefined) return
     filters.value = next
     open.value = false
-    void load(next)
+    void reload()
   },
   { immediate: true },
 )
 
 onActivated(() => {
-  if (!loading.value && isOlderThan(MAX_AGE)) void load(filters.value)
+  if (!loading.value && Date.now() - loadedAt > MAX_AGE) void reload()
 })
+
+function reload() {
+  loadedAt = Date.now()
+  return load()
+}
 
 async function show(query: Filters) {
   await router.push({ name: 'projects', query })
   open.value = false
   await nextTick()
   toolbar.value?.querySelector('button')?.focus()
-}
-
-async function showMore() {
-  const firstNew = projects.value.length
-  await loadMore()
-  await nextTick()
-  const item = list.value?.children[firstNew]
-  if (item instanceof HTMLElement) item.focus({ preventScroll: true })
 }
 </script>
 
