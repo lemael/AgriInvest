@@ -137,7 +137,8 @@
 
 ### Espace des entreprises
 
-- [ ] FE-21 Gérer le profil et les résultats financiers
+- [x] FE-21 Gérer le profil de l'entreprise
+- [ ] FE-31 Saisir les résultats financiers, séparée de FE-21 car elle attend BE-11 **(D-14)**
 - [ ] FE-22 Gérer les projets et les besoins de financement
 - [ ] FE-23 Publier des vidéos **(D-11)**
 - [ ] FE-24 Saisir les données d'élevage

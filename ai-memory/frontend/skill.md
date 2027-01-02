@@ -69,17 +69,19 @@ liste d'onglets avec les informations suivantes :
 
 ## Navigation
 
-La barre du bas a trois entrées. « Découverte » s'ajoutera en premier quand les vidéos seront prêtes (D-11).
+La barre du bas dépend du rôle : « Projets », « Portefeuille » et « Compte » pour un investisseur, « Entreprise » et « Compte » pour une entreprise. « Découverte » s'ajoutera en premier quand les vidéos seront prêtes (D-11).
 
 | Adresse | Page | Entrée signalée |
 |---|---|---|
-| `/` | Renvoie vers `/projets` | |
+| `/` | Renvoie vers la première page du rôle (`homes` dans `router/index.ts`) | |
 | `/projets` | `ProjectsPage` | Projets |
 | `/projets/:id` | `ProjectPage` | Projets |
 | `/projets/:id/investir` | `InvestPage` | Projets |
 | `/entreprises/:id` | `CompanyPage`, ouverte depuis un projet | Projets |
 | `/portefeuille` | `PortfolioPage` | Portefeuille |
 | `/portefeuille/:requestId` | `PaymentsPage` | Portefeuille |
+| `/entreprise` | `MyCompanyPage` | Entreprise |
+| `/entreprise/profil` | `CompanyProfilePage` | Entreprise |
 | `/compte` | `AccountPage` | Compte |
 | `/compte/profil` | `InvestorProfilePage` | Compte |
 | `/connexion` | `LoginPage`, sans la barre | Aucune |
@@ -88,7 +90,7 @@ La barre du bas a trois entrées. « Découverte » s'ajoutera en premier quand 
 
 - Les adresses sont en français, car l'utilisateur les voit ; les noms des routes sont en anglais.
 - Toute nouvelle route donne son `meta.title` (titre de l'onglet du navigateur) et, si elle appartient à une entrée de la barre, sa `meta.section`.
-- Une route exige d'être connecté, sauf si `meta.access` vaut `visitor` (avant la connexion) ou `everyone`. `meta.role` la réserve à un rôle ; les autres rôles vont sur `/compte`.
+- Une route exige d'être connecté, sauf si `meta.access` vaut `visitor` (avant la connexion) ou `everyone`. `meta.role` la réserve à un rôle ; les autres rôles vont sur leur première page.
 - Chaque page a un seul `<h1>`. Elle est chargée à sa première ouverture, sauf `ProjectsPage`, chargée au démarrage.
 - Après un changement de page, `App.vue` place le focus sur `<main>`, pour les lecteurs d'écran.
 - Le serveur de production devra renvoyer `index.html` pour toutes ces adresses (DO-10).
@@ -104,6 +106,7 @@ La barre du bas a trois entrées. « Découverte » s'ajoutera en premier quand 
 | `services/` | Appels à l'API |
 | `projects/` | Liste, filtres et demandes sur les projets |
 | `portfolio/` | Demandes et investissements de la personne |
+| `company/` | Profil de l'entreprise |
 | `texts/` | Noms français des valeurs de l'API, montants, taux et durées |
 | `stores/` | État partagé |
 | `types/` | Types de l'API, générés : ne pas modifier `api.ts` à la main |
@@ -156,6 +159,13 @@ Toujours passer par `src/services/api.ts`, par exemple `await send(api.GET('/api
 - Une confirmation est définitive, donc vérifiée avant l'envoi. Un paiement contesté peut encore être confirmé, ou son motif changé (ADR-0016).
 - « À confirmer » compte l'argent déclaré et l'argent contesté (`unconfirmed`).
 - L'API ne lit pas une demande seule : `PaymentsPage` cherche le nom du projet parmi les cent dernières demandes. Au-delà, seul ce nom manque.
+
+## Espace de l'entreprise
+
+- `/entreprise` est la page privée de l'entreprise connectée. `/entreprises/:id` est la présentation vue par les investisseurs.
+- `CompanyFacts` sépare ce que voient les investisseurs du reste (ADR-0006). Il contient des données privées : ne jamais l'utiliser pour un investisseur.
+- `checkForm` contrôle seulement ce que l'API ne peut pas expliquer : un choix absent ou un nombre illisible. Les autres règles restent au backend.
+- Avant de modifier un profil vérifié, la page prévient qu'un changement d'identité relance la vérification (ADR-0007).
 
 ## Styles et composants
 

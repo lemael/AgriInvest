@@ -14,6 +14,7 @@ import { useSubmit } from '@/composables/useSubmit'
 import { returnPath } from '@/router/returnPath'
 import { readInvestorProfile, saveInvestorProfile } from '@/services/investorProfile'
 import { countries } from '@/texts/countries'
+import { cleanPhone } from '@/texts/phone'
 
 const route = useRoute()
 const router = useRouter()
@@ -40,8 +41,7 @@ void load()
 const { loading, error, submit } = useSubmit(async () => {
   const { type, name, firstName, city, country } = values
   if (!type) return
-  // On écrit souvent un numéro avec des espaces, des points ou des tirets.
-  const phone = values.phone.replace(/[\s.()-]/g, '')
+  const phone = cleanPhone(values.phone)
   const details = { type, name, phone, city, country }
   await saveInvestorProfile(
     { ...details, firstName: type === 'INDIVIDUAL' ? firstName : null },

@@ -10,6 +10,16 @@ export const sectors: Record<Company['sector'], string> = {
   LIVESTOCK: 'Élevage',
 }
 
+export const legalForms: Record<components['schemas']['CompanyDetails']['legalForm'], string> = {
+  SOLE_PROPRIETORSHIP: 'Entreprise individuelle',
+  SARL: 'SARL',
+  SA: 'SA',
+  SAS: 'SAS',
+  COOPERATIVE: 'Coopérative',
+  GIC: "Groupe d'initiative commune (GIC)",
+  OTHER: 'Autre',
+}
+
 export const regions: Record<Company['region'], string> = {
   ADAMAWA: 'Adamaoua',
   CENTRE: 'Centre',
