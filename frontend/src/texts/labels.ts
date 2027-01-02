@@ -34,6 +34,15 @@ export const requestStatuses: Record<RequestStatus, string> = {
   UNPAID: "Abandonnée, car l'argent n'a pas été versé",
 }
 
+type PaymentStatus = components['schemas']['RepaymentSummary']['status']
+
+export const paymentStatuses: Record<PaymentStatus, string> = {
+  DECLARED: 'Attend votre réponse',
+  CONFIRMED: 'Confirmé',
+  DISPUTED: 'Contesté',
+  CANCELLED: "Annulé par l'entreprise",
+}
+
 export const loanStatuses: Record<components['schemas']['LoanProgress']['status'], string> = {
   ONGOING: 'En cours',
   LATE: 'En retard',

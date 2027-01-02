@@ -6,6 +6,7 @@ import AppButton from '@/components/AppButton.vue'
 import PasswordField from '@/components/PasswordField.vue'
 import RadioField from '@/components/RadioField.vue'
 import SelectField from '@/components/SelectField.vue'
+import TextAreaField from '@/components/TextAreaField.vue'
 import TextField from '@/components/TextField.vue'
 
 /** Classes écrites en entier : Tailwind ne trouve pas un nom composé pendant l'exécution. */
@@ -27,6 +28,7 @@ const colors = [
 const city = ref('Bafoussam')
 const region = ref('')
 const choice = ref('A')
+const reason = ref('')
 const phone = ref('690000000')
 </script>
 
@@ -67,6 +69,7 @@ const phone = ref('690000000')
       <PasswordField model-value="un-mot-de-passe" hint="12 caractères au minimum." />
       <RadioField v-model="choice" legend="Vous êtes :" :options="{ A: 'Un particulier', B: 'Une organisation' }" />
       <SelectField v-model="region" label="Région" empty="Toutes" :options="{ WEST: 'Ouest' }" />
+      <TextAreaField v-model="reason" label="Motif" error="Le motif est obligatoire." />
     </section>
 
     <section class="flex flex-col gap-4">

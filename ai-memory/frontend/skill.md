@@ -79,6 +79,7 @@ La barre du bas a trois entrées. « Découverte » s'ajoutera en premier quand 
 | `/projets/:id/investir` | `InvestPage` | Projets |
 | `/entreprises/:id` | `CompanyPage`, ouverte depuis un projet | Projets |
 | `/portefeuille` | `PortfolioPage` | Portefeuille |
+| `/portefeuille/:requestId` | `PaymentsPage` | Portefeuille |
 | `/compte` | `AccountPage` | Compte |
 | `/compte/profil` | `InvestorProfilePage` | Compte |
 | `/connexion` | `LoginPage`, sans la barre | Aucune |
@@ -151,6 +152,10 @@ Toujours passer par `src/services/api.ts`, par exemple `await send(api.GET('/api
 - Ne jamais présenter l'argent attendu comme un gain : il est « sans garantie » (ADR-0018).
 - « Mes demandes » est au-dessus des investissements et montre les cinq dernières. Une action qu'on ne peut pas défaire demande une confirmation, et le curseur arrive sur le choix sans conséquence.
 - Un projet qui n'est plus proposé garde son nom, sans lien.
+- `PaymentsPage` montre les versements (« J'ai bien versé cette somme ») et les remboursements (« J'ai bien reçu cette somme »). Les deux partagent `PaymentList` et `PaymentCard` ; leurs textes et leurs routes sont dans `portfolio/payments.ts`.
+- Une confirmation est définitive, donc vérifiée avant l'envoi. Un paiement contesté peut encore être confirmé, ou son motif changé (ADR-0016).
+- « À confirmer » compte l'argent déclaré et l'argent contesté (`unconfirmed`).
+- L'API ne lit pas une demande seule : `PaymentsPage` cherche le nom du projet parmi les cent dernières demandes. Au-delà, seul ce nom manque.
 
 ## Styles et composants
 
@@ -163,6 +168,7 @@ Règles : [ADR-0019](../decisions/ADR-0019-frontend-style.md). Pour voir les cou
 | `PasswordField` | Mot de passe, avec une case pour l'afficher |
 | `RadioField` | Un choix parmi quelques-uns, tous visibles |
 | `SelectField` | Liste de choix, avec un premier choix vide facultatif |
+| `TextAreaField` | Texte long, avec nom et erreur |
 | `LoadingState` | Chargement ou erreur d'une lecture |
 | `AlertMessage` | Message `info`, `success` ou `error`, lu par les lecteurs d'écran |
 

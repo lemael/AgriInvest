@@ -64,6 +64,13 @@ export function createAppRouter(history: RouterHistory): Router {
         meta: { title: 'Mon portefeuille', section: 'portfolio', role: 'INVESTOR' },
       },
       {
+        path: '/portefeuille/:requestId',
+        name: 'payments',
+        component: () => import('@/pages/PaymentsPage.vue'),
+        props: true,
+        meta: { title: 'Versements et remboursements', section: 'portfolio', role: 'INVESTOR' },
+      },
+      {
         path: '/compte',
         name: 'account',
         component: () => import('@/pages/AccountPage.vue'),
