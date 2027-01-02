@@ -101,7 +101,8 @@ La barre du bas a trois entrées. « Découverte » s'ajoutera en premier quand 
 | `router/` | Adresses, pages et accès |
 | `composables/` | Logique partagée entre composants |
 | `services/` | Appels à l'API |
-| `projects/` | Liste et filtres des projets |
+| `projects/` | Liste, filtres et demandes sur les projets |
+| `portfolio/` | Investissements réalisés |
 | `texts/` | Noms français des valeurs de l'API, montants, taux et durées |
 | `stores/` | État partagé |
 | `types/` | Types de l'API, générés : ne pas modifier `api.ts` à la main |
@@ -126,7 +127,7 @@ Toujours passer par `src/services/api.ts`, par exemple `await send(api.GET('/api
 - L'inscription demande « Je veux investir » ou « Je cherche un financement », puis connecte la personne.
 - Si la session expire, `send` le signale et l'application demande de se reconnecter.
 - Formulaires : `useSubmit` suit l'envoi, son erreur, et empêche un double envoi. `useInvalidFieldFocus` place le curseur sur le premier champ refusé.
-- Lectures : `useLoad` avec `LoadingState`, qui affiche le chargement, ou l'erreur et « Réessayer ».
+- Lectures : `useLoad` avec `LoadingState`, qui affiche le chargement, ou l'erreur et « Réessayer ». Liste longue : `usePagedList`, avec « Voir plus ».
 - Aides des tests : `src/__tests__/form.ts` (`field`, `click`, `submit`, `value`).
 - Dans les tests, `src/__tests__/open.ts` ouvre l'application avec un faux serveur : `fakeServer('INVESTOR')`, puis `open('/projets')`.
 
@@ -143,6 +144,12 @@ Toujours passer par `src/services/api.ts`, par exemple `await send(api.GET('/api
 - Trois étapes dans `InvestPage` : montant, récapitulatif, demande envoyée. Sans profil d'investisseur, la personne remplit d'abord `/compte/profil`, puis revient.
 - `projects/checkAmount.ts` reprend les règles du backend pour les limites et l'intérêt prévu. Les changer des deux côtés. Le backend décide toujours.
 - Garder le texte qui précise que l'argent est versé directement à l'entreprise et que le remboursement n'est pas garanti. À faire relire par le juriste (JU-01).
+
+## Portefeuille
+
+- Sans profil d'investisseur, l'API répond 404 `investor-not-found` : afficher un portefeuille vide, pas une erreur.
+- Ne jamais présenter l'argent attendu comme un gain : il est « sans garantie » (ADR-0018).
+- Un projet qui n'est plus proposé garde son nom, sans lien.
 
 ## Styles et composants
 

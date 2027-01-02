@@ -23,6 +23,12 @@ export const regions: Record<Company['region'], string> = {
   SOUTHWEST: 'Sud-Ouest',
 }
 
+export const loanStatuses: Record<components['schemas']['LoanProgress']['status'], string> = {
+  ONGOING: 'En cours',
+  LATE: 'En retard',
+  REPAID: 'Remboursé',
+}
+
 export const repaymentModes: Record<FundingNeed['repaymentMode'], string> = {
   MONTHLY: 'Chaque mois',
   AT_END: 'En une fois, à la fin',
