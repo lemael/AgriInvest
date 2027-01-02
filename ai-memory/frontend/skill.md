@@ -10,7 +10,7 @@
 - Format : PWA, conçue d'abord pour le mobile
 - Code : `frontend/`
 
-Pinia, Playwright et la PWA ne sont pas encore installés : chaque dépendance est ajoutée avec la tâche qui l'utilise.
+Playwright et la PWA ne sont pas encore installés : chaque dépendance est ajoutée avec la tâche qui l'utilise.
 
 ## Commandes
 
@@ -78,10 +78,13 @@ La barre du bas a trois entrées. « Découverte » s'ajoutera en premier quand 
 | `/entreprises/:id` | `CompanyPage`, ouverte depuis un projet | Projets |
 | `/portefeuille` | `PortfolioPage` | Portefeuille |
 | `/compte` | `AccountPage` | Compte |
+| `/connexion` | `LoginPage`, sans la barre | Aucune |
+| `/inscription` | `RegistrationPage`, sans la barre | Aucune |
 | Autre adresse | `NotFoundPage` | Aucune |
 
 - Les adresses sont en français, car l'utilisateur les voit ; les noms des routes sont en anglais.
 - Toute nouvelle route donne son `meta.title` (titre de l'onglet du navigateur) et, si elle appartient à une entrée de la barre, sa `meta.section`.
+- Une route exige d'être connecté, sauf si `meta.access` vaut `visitor` (avant la connexion) ou `everyone`. `meta.role` la réserve à un rôle ; les autres rôles vont sur `/compte`.
 - Chaque page a un seul `<h1>`. Elle est chargée à sa première ouverture, sauf `ProjectsPage`, chargée au démarrage.
 - Après un changement de page, `App.vue` place le focus sur `<main>`, pour les lecteurs d'écran.
 - Le serveur de production devra renvoyer `index.html` pour toutes ces adresses (DO-10).
@@ -92,7 +95,8 @@ La barre du bas a trois entrées. « Découverte » s'ajoutera en premier quand 
 |---|---|
 | `components/` | Composants réutilisables |
 | `pages/` | Écrans de l'application |
-| `router/` | Adresses et pages |
+| `router/` | Adresses, pages et accès |
+| `composables/` | Logique partagée entre composants |
 | `services/` | Appels à l'API |
 | `stores/` | État partagé |
 | `types/` | Types de l'API, générés : ne pas modifier `api.ts` à la main |
@@ -110,6 +114,15 @@ Toujours passer par `src/services/api.ts`, par exemple `await send(api.GET('/api
 - Le navigateur appelle l'API à la même adresse que l'application. En développement, Vite transmet `/api` au backend sur le port 8081. En production, le serveur devra faire de même (DO-10). Aucune variable d'environnement n'est donc nécessaire.
 - `openapi-typescript` n'annonce pas encore TypeScript 6 : `overrides` dans `package.json` le permet. À retirer quand il l'annoncera.
 
+## Compte connecté
+
+- `useSession` (`stores/session.ts`) contient le compte, chargé une seule fois au démarrage.
+- Un visiteur arrive sur la connexion, puis revient à la page demandée (`?retour=`). `returnPath` n'accepte qu'un chemin de l'application.
+- L'inscription demande « Je veux investir » ou « Je cherche un financement », puis connecte la personne.
+- Si la session expire, `send` le signale et l'application demande de se reconnecter.
+- Formulaires : `useSubmit` suit l'envoi, son erreur, et empêche un double envoi.
+- Dans les tests, `src/__tests__/open.ts` ouvre l'application avec un faux serveur : `fakeServer('INVESTOR')`, puis `open('/projets')`.
+
 ## Styles et composants
 
 Règles : [ADR-0019](../decisions/ADR-0019-frontend-style.md). Pour voir les couleurs et les composants : `npm run dev`, puis http://localhost:5173/styleguide.html. Cette page n'est pas dans l'application construite.
@@ -118,6 +131,7 @@ Règles : [ADR-0019](../decisions/ADR-0019-frontend-style.md). Pour voir les cou
 |---|---|
 | `AppButton` | Bouton `primary` ou `secondary`. `loading` le bloque pendant un envoi |
 | `TextField` | Champ avec nom, aide et erreur. `type`, `autocomplete` ou `required` vont à la zone de saisie |
+| `PasswordField` | Mot de passe, avec une case pour l'afficher |
 | `AlertMessage` | Message `info`, `success` ou `error`, lu par les lecteurs d'écran |
 
 - Utiliser seulement les couleurs de `src/styles/main.css`, par exemple `bg-leaf`. Une classe comme `bg-green-500` n'a aucun effet.

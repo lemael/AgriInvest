@@ -3,6 +3,7 @@ import { ref } from 'vue'
 
 import AlertMessage from '@/components/AlertMessage.vue'
 import AppButton from '@/components/AppButton.vue'
+import PasswordField from '@/components/PasswordField.vue'
 import TextField from '@/components/TextField.vue'
 
 /** Classes écrites en entier : Tailwind ne trouve pas un nom composé pendant l'exécution. */
@@ -59,6 +60,7 @@ const phone = ref('690000000')
         hint="Exemple : +237690000000"
         error="Le téléphone doit être au format international, sans espace."
       />
+      <PasswordField model-value="un-mot-de-passe" hint="12 caractères au minimum." />
     </section>
 
     <section class="flex flex-col gap-4">

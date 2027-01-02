@@ -1,6 +1,14 @@
-import { createRouter, type Router, type RouterHistory } from 'vue-router'
+import {
+  createRouter,
+  type RouteLocationNormalized,
+  type RouteLocationRaw,
+  type Router,
+  type RouterHistory,
+} from 'vue-router'
 
 import ProjectsPage from '@/pages/ProjectsPage.vue'
+import { onSignedOut } from '@/services/api'
+import { type Account, useSession } from '@/stores/session'
 
 /** Rubriques de la barre de navigation. */
 export type Section = 'projects' | 'portfolio' | 'account'
@@ -10,6 +18,10 @@ declare module 'vue-router' {
     title: string
     /** Rubrique signalée dans la barre. Absente si la page n'appartient à aucune. */
     section?: Section
+    /** `visitor` : avant la connexion. `everyone` : toujours. Sinon, il faut être connecté. */
+    access?: 'visitor' | 'everyone'
+    /** Réserve la page à ce rôle. */
+    role?: Account['role']
   }
 }
 
@@ -23,19 +35,19 @@ export function createAppRouter(history: RouterHistory): Router {
         path: '/projets',
         name: 'projects',
         component: ProjectsPage,
-        meta: { title: 'Projets à financer', section: 'projects' },
+        meta: { title: 'Projets à financer', section: 'projects', role: 'INVESTOR' },
       },
       {
         path: '/entreprises/:id',
         name: 'company',
         component: () => import('@/pages/CompanyPage.vue'),
-        meta: { title: 'Entreprise', section: 'projects' },
+        meta: { title: 'Entreprise', section: 'projects', role: 'INVESTOR' },
       },
       {
         path: '/portefeuille',
         name: 'portfolio',
         component: () => import('@/pages/PortfolioPage.vue'),
-        meta: { title: 'Mon portefeuille', section: 'portfolio' },
+        meta: { title: 'Mon portefeuille', section: 'portfolio', role: 'INVESTOR' },
       },
       {
         path: '/compte',
@@ -44,14 +56,43 @@ export function createAppRouter(history: RouterHistory): Router {
         meta: { title: 'Mon compte', section: 'account' },
       },
       {
+        path: '/connexion',
+        name: 'login',
+        component: () => import('@/pages/LoginPage.vue'),
+        meta: { title: 'Connexion', access: 'visitor' },
+      },
+      {
+        path: '/inscription',
+        name: 'registration',
+        component: () => import('@/pages/RegistrationPage.vue'),
+        meta: { title: 'Créer un compte', access: 'visitor' },
+      },
+      {
         path: '/:unknown(.*)*',
         name: 'not-found',
         component: () => import('@/pages/NotFoundPage.vue'),
-        meta: { title: 'Page introuvable' },
+        meta: { title: 'Page introuvable', access: 'everyone' },
       },
     ],
     /** Le bouton « Retour » retrouve la position dans la page précédente. */
     scrollBehavior: (_to, _from, savedPosition) => savedPosition ?? { top: 0 },
+  })
+
+  router.beforeEach(async (to) => {
+    const session = useSession()
+    // Si le serveur ne répond pas, la page ne s'ouvre pas : App.vue propose de réessayer.
+    await session.load()
+    if (to.meta.access === 'everyone') return true
+    if (!session.account) return to.meta.access === 'visitor' || signInThenReturnTo(to)
+    if (to.meta.access === 'visitor') return '/'
+    return !to.meta.role || to.meta.role === session.account.role || { name: 'account' }
+  })
+
+  onSignedOut(() => {
+    const session = useSession()
+    if (!session.account) return
+    session.expire()
+    void router.push(signInThenReturnTo(router.currentRoute.value))
   })
 
   router.afterEach((to, _from, failure) => {
@@ -60,4 +101,8 @@ export function createAppRouter(history: RouterHistory): Router {
     }
   })
   return router
+}
+
+function signInThenReturnTo({ fullPath }: RouteLocationNormalized): RouteLocationRaw {
+  return { name: 'login', query: fullPath === '/projets' ? {} : { retour: fullPath } }
 }
